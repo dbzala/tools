@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સ્માર્ટ રજા અરજી અને રજિસ્ટર સિસ્ટમ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;500;600;700&family=Hind+Vadodara:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-mid: #2563eb;
+            --primary-soft: #eff6ff;
+            --teal: #0f766e;
+            --teal-soft: #f0fdfa;
+            --amber: #b45309;
+            --amber-soft: #fffbeb;
+            --danger: #dc2626;
+            --danger-soft: #fef2f2;
+            --success: #15803d;
+            --success-soft: #f0fdf4;
+            --bg: #eef2f7;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --border-light: #e2e8f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Anek Gujarati', 'Noto Sans Gujarati', 'Shruti', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 16px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+
+        /* ટોપ હેડર */
+        .app-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 20px 24px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            backdrop-filter: blur(6px);
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .school-subtitle {
+            font-size: 13.5px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .year-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        .year-pill input {
+            width: 88px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+        }
+        .year-pill input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+        }
+
+        /* નેવિગેશન ટેબ્સ */
+        .nav-tabs {
+            display: flex;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            overflow-x: auto;
+            gap: 4px;
+            padding: 6px 10px 0 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 155px;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: #f8fafc;
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary-mid);
+            background: var(--primary-soft);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 16px 16px;
+            padding: 22px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ગાઇડ બેનર (શિક્ષક ન હોય ત્યારે) */
+        .empty-banner {
+            background: linear-gradient(90deg, #fffbeb, #fef3c7);
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ડેશબોર્ડ સ્ટેટસ કાર્ડ્સ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .stat-card.blue { background: var(--primary-soft); border-color: #bfdbfe; color: #1e40af; }
+        .stat-card.amber { background: var(--amber-soft); border-color: #fde68a; color: var(--amber); }
+        .stat-card.teal { background: var(--teal-soft); border-color: #99f6e4; color: var(--teal); }
+        .stat-card.green { background: var(--success-soft); border-color: #bbf7d0; color: var(--success); }
+        .stat-card.red { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
+
+        .stat-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+
+        .stat-sub {
+            font-size: 11.5px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 99px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: currentColor;
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+
+        /* પેનલ અને ફોર્મ */
+        .panel {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .panel-highlight {
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+        }
+
+        .panel-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 14px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 14px;
+        }
+
+        .form-cell label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+
+        .form-cell input,
+        .form-cell select {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #ffffff;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-cell input:focus,
+        .form-cell select:focus {
+            outline: none;
+            border-color: var(--primary-mid);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .form-cell input[readonly] {
+            background-color: #e2e8f0;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* ક્વિક ચિપ્સ (ઝડપી કારણ / તારીખ) */
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .chip {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 3px 9px;
+            border-radius: 99px;
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .chip:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary-mid);
+            color: var(--primary);
+        }
+
+        .inline-input-btn {
+            display: flex;
+            gap: 6px;
+            align-items: stretch;
+        }
+
+        .inline-input-btn input {
+            flex: 1;
+        }
+
+        .checkbox-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .checkbox-row input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-mid);
+            cursor: pointer;
+        }
+
+        /* બટન્સ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-blue { background: var(--primary-mid); color: #fff; }
+        .btn-success { background: var(--teal); color: #fff; }
+        .btn-whatsapp { background: #16a34a; color: #fff; }
+        .btn-warning { background: #d97706; color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-outline {
+            background: #fff;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 6px; }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 18px 0;
+            padding: 14px;
+            background: linear-gradient(90deg, #eff6ff, #f0fdfa);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+        }
+
+        /* શિક્ષક લિસ્ટ અને વળતર રજા કાર્ડ્સ */
+        .teacher-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 360px;
+            overflow-y: auto;
+            margin-top: 12px;
+        }
+
+        .teacher-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-size: 11.5px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        .badge-ok { background: #dcfce7; color: #166534; }
+        .badge-no { background: #fee2e2; color: #991b1b; }
+        .badge-info { background: #e0e7ff; color: #3730a3; }
+
+        /* ટેબલ */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .data-table th, .data-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 10px;
+            text-align: center;
+        }
+
+        .data-table th {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .data-table tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* ટોસ્ટ નોટિફિકેશન */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0f172a;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(15px);
+            transition: all 0.25s ease;
+            z-index: 9999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==============================
+           A4 પત્ર પ્રિવ્યુ અને પ્રિન્ટ લેઆઉટ
+           ============================== */
+        .preview-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .letter-container[contenteditable="true"] {
+            outline: 2.5px dashed #2563eb;
+            outline-offset: -4px;
+            background-color: #fffef5;
+            cursor: text;
+        }
+
+        .preview-wrapper {
+            background: #cbd5e1;
+            padding: 18px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .print-sheet {
+            width: 100%;
+            max-width: 210mm;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+            border: 1px solid #94a3b8;
+        }
+
+        /* A4 લેન્ડસ્કેપમાં ૨ અડધા A4 (A5 પોર્ટ્રેટ: 148.5mm x 210mm) બાજુ-બાજુમાં */
+        .print-sheet.mode-a5 {
+            max-width: 297mm;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+        }
+
+        .letter-container {
+            font-family: 'Hind Vadodara', 'Noto Sans Gujarati', 'Shruti', sans-serif;
+            width: 100%;
+            background: #ffffff;
+            color: #000000;
+            padding: 28px 36px;
+            font-size: 14.5px;
+            line-height: 1.72;
+        }
+
+        /* A5 પોર્ટ્રેટ (અડધું A4 ઊભું) માટે પરફેક્ટ સાઇઝ અને માર્જિન */
+        .print-sheet.mode-a5 .letter-container {
+            width: 50%;
+            flex: 1;
+            padding: 14px 16px;
+            font-size: 12.2px;
+            line-height: 1.52;
+        }
+        .print-sheet.mode-a5 .letter-main-title {
+            font-size: 15.5px;
+            margin-bottom: 10px;
+        }
+        .print-sheet.mode-a5 .letter-header {
+            margin-bottom: 8px;
+        }
+        .print-sheet.mode-a5 .sender-box {
+            width: 56%;
+            min-width: 0;
+            line-height: 1.45;
+            font-size: 11.8px;
+        }
+        .print-sheet.mode-a5 .recipient-box {
+            line-height: 1.45;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        .print-sheet.mode-a5 .subject-line {
+            font-size: 12.8px;
+            margin: 10px 0;
+            padding: 2px 0;
+        }
+        .print-sheet.mode-a5 .letter-body {
+            line-height: 1.58;
+        }
+        .print-sheet.mode-a5 .indented-para {
+            text-indent: 28px;
+            margin-bottom: 8px;
+        }
+        .print-sheet.mode-a5 .contact-line {
+            margin-top: 5px;
+            font-size: 11.2px;
+        }
+        .print-sheet.mode-a5 .print-leave-summary-box {
+            margin: 10px 0;
+            padding: 6px 7px;
+            font-size: 10.8px;
+        }
+        .print-sheet.mode-a5 .print-leave-summary-box h4 {
+            font-size: 11.5px;
+            margin-bottom: 4px;
+        }
+        .print-sheet.mode-a5 .print-summary-table th,
+        .print-sheet.mode-a5 .print-summary-table td {
+            padding: 3px 3px;
+            font-size: 10.5px;
+        }
+        .print-sheet.mode-a5 .footer-signatures {
+            margin-top: 14px;
+            gap: 10px;
+        }
+        .print-sheet.mode-a5 .sig-col-left,
+        .print-sheet.mode-a5 .sig-col-right {
+            font-size: 11.8px;
+        }
+        .print-sheet.mode-a5 .sig-box {
+            min-height: 40px;
+            margin: 3px 0;
+        }
+        .print-sheet.mode-a5 .sig-box img {
+            max-height: 40px;
+            max-width: 120px;
+        }
+        .print-sheet.mode-a5 .approval-order-box {
+            margin-top: 14px;
+            padding: 8px 10px;
+            font-size: 11.5px;
+            line-height: 1.5;
+        }
+        .print-sheet.mode-a5 .approval-sign-right,
+        .print-sheet.mode-a5 .approval-sign-row {
+            margin-top: 20px;
+            font-size: 11.5px;
+        }
+
+        /* ઊભી કાપવાની લાઇન (વચ્ચે) */
+        .cut-divider {
+            display: none;
+            width: 0;
+            border-left: 1.5px dashed #475569;
+            margin: 12px 0;
+            position: relative;
+        }
+        .cut-divider span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            background: #ffffff;
+            padding: 0 8px;
+            font-size: 11px;
+            color: #475569;
+            white-space: nowrap;
+        }
+        .print-sheet.mode-a5 .cut-divider {
+            display: block;
+        }
+        #letter_copy_2 {
+            display: none;
+        }
+        .print-sheet.mode-a5 #letter_copy_2 {
+            display: block;
+        }
+        .blank-half-placeholder {
+            height: 100%;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            font-style: italic;
+            border: 1.5px dashed #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .enclosure-box {
+            margin-top: 12px;
+            padding-top: 6px;
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+        .print-sheet.mode-a5 .enclosure-box {
+            margin-top: 8px;
+            padding-top: 4px;
+            font-size: 11.2px;
+            line-height: 1.4;
+        }
+        .enclosure-alert {
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #b45309;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .letter-main-title {
+            text-align: center;
+            font-size: 19px;
+            font-weight: 700;
+            text-decoration: underline;
+            margin-bottom: 16px;
+            letter-spacing: 0.4px;
+        }
+
+        .letter-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 14px;
+        }
+
+        .sender-box {
+            width: 48%;
+            min-width: 235px;
+            line-height: 1.6;
+        }
+
+        .recipient-box {
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .subject-line {
+            text-align: center;
+            font-size: 15.5px;
+            font-weight: 700;
+            margin: 14px 0;
+            padding: 4px 0;
+        }
+
+        .letter-body {
+            text-align: justify;
+            line-height: 1.85;
+        }
+
+        .indented-para {
+            text-indent: 48px;
+            margin-bottom: 10px;
+        }
+
+        .contact-line {
+            margin-top: 8px;
+            font-size: 13.5px;
+        }
+
+        .print-leave-summary-box {
+            margin: 14px 0;
+            border: 1px solid #000;
+            padding: 8px 10px;
+            font-size: 12.5px;
+        }
+
+        .print-leave-summary-box h4 {
+            margin: 0 0 6px 0;
+            text-align: center;
+            text-decoration: underline;
+            font-size: 13.5px;
+        }
+
+        .print-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .print-summary-table th, .print-summary-table td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            text-align: center;
+        }
+
+        .footer-signatures {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 18px;
+            gap: 20px;
+        }
+
+        .sig-col-left {
+            width: 52%;
+            font-weight: 600;
+        }
+
+        .sig-col-right {
+            width: 44%;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .sig-box {
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4px 0;
+        }
+
+        .sig-col-left .sig-box {
+            justify-content: flex-start;
+        }
+
+        .sig-box img {
+            max-height: 52px;
+            max-width: 170px;
+            object-fit: contain;
+        }
+
+        .approval-order-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            border: 1px dashed #000;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .approval-sign-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 26px;
+            font-weight: 700;
+        }
+
+        .approval-sign-right {
+            text-align: right;
+            margin-top: 24px;
+            font-weight: 700;
+        }
+
+
+        /* ક્રેડિટ અને વોટ્સએપ ચેનલ ફૂટર (પ્રિન્ટમાં હાઇડ રહેશે) */
+        .app-footer {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        }
+        .footer-credit {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .footer-promo {
+            font-size: 13.5px;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .footer-link-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(0.95);
+        }
+        .btn-blog {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+        }
+        .btn-wa-channel {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        }
+
+        /* મોબાઇલ રિસ્પોન્સિવ */
+        @media (max-width: 640px) {
+            body { padding: 8px; }
+            .app-header { padding: 14px 16px; }
+            .app-header h1 { font-size: 17.5px; }
+            .tab-content { padding: 12px; }
+            .panel { padding: 12px; }
+            .preview-wrapper { padding: 8px; }
+            .letter-container { padding: 18px; font-size: 13.5px; }
+            .sender-box { width: 100%; }
+            .footer-signatures { flex-direction: column; }
+            .sig-col-left, .sig-col-right { width: 100%; text-align: left; }
+            .sig-col-right .sig-box { justify-content: flex-start; }
+        }
+
+        /* પરફેક્ટ A4 પ્રિન્ટ CSS */
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                color: #000000 !important;
+            }
+            .app-header,
+            .nav-tabs,
+            .no-print,
+            .blank-half-placeholder,
+            .toast {
+                display: none !important;
+            }
+            .app-container {
+                max-width: 100% !important;
+            }
+            .tab-content {
+                display: none !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            #tab-apply {
+                display: block !important;
+            }
+            .preview-wrapper {
+                background: none !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .print-sheet {
+                border: none !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+            }
+            .letter-container {
+                font-family: 'Hind Vadodara', 'Noto Sans Gujarati', 'Shruti', sans-serif !important;
+                border: none !important;
+                outline: none !important;
+                background: #ffffff !important;
+                box-shadow: none !important;
+                padding: 6mm 4mm !important;
+                max-width: 100% !important;
+                font-size: 13pt;
+                line-height: 1.65;
+            }
+            .print-sheet.mode-a5 {
+                display: flex !important;
+                flex-direction: row !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            .print-sheet.mode-a5 .letter-container {
+                width: 50% !important;
+                padding: 4mm 6mm !important;
+                font-size: 10.2pt !important;
+                line-height: 1.48 !important;
+                page-break-inside: avoid;
+            }
+            .print-sheet.mode-a5 .cut-divider {
+                margin: 4mm 0 !important;
+                border-left-color: #000 !important;
+            }
+            .print-sheet.mode-a5 .cut-divider span {
+                color: #000 !important;
+            }
+            .sender-box { width: 46% !important; }
+            .footer-signatures { flex-direction: row !important; }
+            .sig-col-left { width: 52% !important; }
+            .sig-col-right { width: 44% !important; text-align: center !important; }
+            .sig-col-right .sig-box { justify-content: center !important; }
+        }
+    </style>
+    <style id="dynamic_page_style">@page { size: A4 landscape; margin: 6mm; }</style>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- ટોપ હેડર -->
+    <div class="app-header no-print">
+        <div class="header-brand">
+            <div class="brand-icon">📄</div>
+            <div>
+                <h1>સ્માર્ટ રજા અરજી અને રજિસ્ટર સિસ્ટમ</h1>
+                <div class="school-subtitle" id="header_school_display">શાળાનું નામ સેટઅપ ટેબમાંથી ઉમેરો</div>
+            </div>
+        </div>
+        <div class="year-pill">
+            <label for="header_academic_year" style="cursor:pointer;">શૈક્ષણિક વર્ષ:</label>
+            <input type="text" id="header_academic_year" list="academic_year_list" value="2026-27" oninput="onAcademicYearChange(this.value, 'header')" title="શૈક્ષણિક વર્ષ બદલવા અહીં ક્લિક કરો">
+            <datalist id="academic_year_list">
+                <option value="2024-25"></option>
+                <option value="2025-26"></option>
+                <option value="2026-27"></option>
+                <option value="2027-28"></option>
+                <option value="2028-29"></option>
+                <option value="2029-30"></option>
+                <option value="2030-31"></option>
+            </datalist>
+        </div>
+    </div>
+
+    <!-- નેવિગેશન ટેબ્સ -->
+    <div class="nav-tabs no-print">
+        <button class="tab-btn active" id="btn_tab_apply" onclick="switchTab('tab-apply', this)">📝 ૧. રજા અરજી અને પ્રિન્ટ</button>
+        <button class="tab-btn" id="btn_tab_comp" onclick="switchTab('tab-comp', this)">🗂️ ૨. વળતર રજા ખાતું</button>
+        <button class="tab-btn" id="btn_tab_history" onclick="switchTab('tab-history', this)">📊 ૩. રજા રજિસ્ટર</button>
+        <button class="tab-btn" id="btn_tab_setup" onclick="switchTab('tab-setup', this)">⚙️ ૪. શાળા અને શિક્ષક સેટઅપ</button>
+    </div>
+
+    <!-- ==========================================
+         ટેબ ૧: રજા અરજી અને પ્રિન્ટ
+         ========================================== -->
+    <div id="tab-apply" class="tab-content active">
+
+        <div id="no_teacher_banner" class="empty-banner no-print">
+            <span>👋 શરૂઆત કરવા માટે પહેલા શાળાની વિગતો અને શિક્ષકોના નામ ઉમેરી લો.</span>
+            <button class="btn btn-primary btn-sm" onclick="switchTab('tab-setup', document.getElementById('btn_tab_setup'))">⚙️ સેટઅપ ખોલો</button>
+        </div>
+
+        <!-- ડેશબોર્ડ સ્ટેટસ કાર્ડ્સ -->
+        <div class="stats-grid no-print">
+            <div class="stat-card blue">
+                <div class="stat-label" id="card_type_label">કેજ્યુઅલ રજા (C.L.) - જમા</div>
+                <div class="stat-value" id="card_granted">12</div>
+                <div class="stat-sub" id="card_teacher_sub">શિક્ષક મુજબ</div>
+            </div>
+            <div class="stat-card amber">
+                <div class="stat-label">અગાઉ ભોગવેલ રજા</div>
+                <div class="stat-value" id="card_prev_used">0</div>
+                <div class="stat-sub">શૈક્ષણિક વર્ષ <span id="card_year_sub">2026-27</span></div>
+            </div>
+            <div class="stat-card teal">
+                <div class="stat-label">હાલની અરજી</div>
+                <div class="stat-value" id="card_curr_used">1</div>
+                <div class="stat-sub">દિવસ</div>
+            </div>
+            <div class="stat-card green" id="card_balance_box">
+                <div class="stat-label">બાકી બચેલ જમા રજા</div>
+                <div class="stat-value" id="card_balance">11</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="card_progress_fill" style="width: 90%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ઇનપુટ ફોર્મ -->
+        <div class="panel no-print">
+            <div class="panel-title">
+                <span>📝 રજા રિપોર્ટની વિગતો ભરો</span>
+                <span id="saved_status_badge" style="font-size: 12.5px; color: #15803d; display: none;">✅ આ અરજી રજિસ્ટરમાં સેવ થઈ ગઈ છે</span>
+            </div>
+            <div class="form-grid">
+                <div class="form-cell">
+                    <label for="input_applicant_name">૧. અરજી કરનાર શિક્ષક:</label>
+                    <select id="input_applicant_name" onchange="onApplicantChange()"></select>
+                </div>
+                <div class="form-cell">
+                    <label for="input_to_whom">૨. પ્રતિ (કોને અરજી કરવી):</label>
+                    <select id="input_to_whom" onchange="onToWhomChange()">
+                        <option value="principal">મહે. આચાર્યશ્રી</option>
+                        <option value="tpeo">મહે. તા.પ્રા.શિ.અધિ. સાહેબશ્રી (TPEO)</option>
+                    </select>
+                </div>
+                <div class="form-cell" id="recommender_cell" style="display: none;">
+                    <label for="input_recommender">૨(અ). ભલામણ કરનાર અધિકારી:</label>
+                    <select id="input_recommender" onchange="onFormChange()">
+                        <option value="આચાર્યશ્રી">આચાર્યશ્રી (શિક્ષક માટે)</option>
+                        <option value="કેન્દ્રશિક્ષકશ્રી">કેન્દ્રશિક્ષકશ્રી (આચાર્ય માટે)</option>
+                        <option value="ગૃપાચાર્યશ્રી">ગૃપાચાર્યશ્રી (આચાર્ય માટે)</option>
+                        <option value="NONE">-- કોઈ નહીં (સીધી મંજૂરી) --</option>
+                    </select>
+                </div>
+                <div class="form-cell">
+                    <label for="input_app_date">૩. અરજી કર્યાની તારીખ:</label>
+                    <input type="date" id="input_app_date" onchange="onFormChange()">
+                </div>
+                <div class="form-cell">
+                    <label for="input_leave_type">૪. રજાનો પ્રકાર:</label>
+                    <select id="input_leave_type" onchange="onLeaveTypeChange()">
+                        <option value="કેજ્યુઅલ રજા (C.L.)">કેજ્યુઅલ રજા (C.L.)</option>
+                        <option value="અડધી રજા">અડધી રજા (0.5 C.L.)</option>
+                        <option value="વળતર રજા">વળતર રજા</option>
+                        <option value="તબીબી રજા">તબીબી રજા</option>
+                        <option value="હક રજા">હક રજા</option>
+                        <option value="અર્ધપગારી રજા">અર્ધપગારી રજા</option>
+                        <option value="પ્રસૂતિ રજા">પ્રસૂતિ રજા (Maternity Leave)</option>
+                        <option value="પિતૃત્વ રજા">પિતૃત્વ રજા (Paternity Leave)</option>
+                    </select>
+                </div>
+
+                <!-- અડધી રજાનો સમય -->
+                <div class="form-cell" id="half_day_session_cell" style="display: none;">
+                    <label for="input_half_session">૪(અ). અડધી રજાનો સમય:</label>
+                    <select id="input_half_session" onchange="onFormChange()">
+                        <option value="પૂર્વાહ્ન (સવારનો સમય)">પૂર્વાહ્ન (સવારનો સમય)</option>
+                        <option value="અપરાહ્ન (બપોરનો સમય)">અપરાહ્ન (બપોરનો સમય)</option>
+                    </select>
+                </div>
+
+                <!-- વળતર રજાની કામગીરીનો પ્રકાર -->
+                <div class="form-cell" id="comp_category_cell" style="display: none;">
+                    <label for="input_comp_category">૪(અ). વળતર રજાની કામગીરીનો પ્રકાર:</label>
+                    <select id="input_comp_category" onchange="onCompCategoryChange()">
+                        <option value="BLO કામગીરી">BLO કામગીરી</option>
+                        <option value="વસ્તીગણતરી">વસ્તીગણતરી</option>
+                        <option value="ચૂંટણી કામગીરી">ચૂંટણી કામગીરી</option>
+                        <option value="તાલીમ / શાળાકીય કામગીરી">તાલીમ / શાળાકીય કામગીરી</option>
+                        <option value="અન્ય વળતર રજા">અન્ય વળતર રજા</option>
+                    </select>
+                </div>
+
+                <div class="form-cell">
+                    <label for="input_start_date">૫. રજા તારીખ થી:</label>
+                    <input type="date" id="input_start_date" onchange="calculateDays()">
+                    <div class="chip-group">
+                        <span class="chip" onclick="setQuickDate(0)">આજે</span>
+                        <span class="chip" onclick="setQuickDate(1)">આવતીકાલે</span>
+                    </div>
+                </div>
+                <div class="form-cell">
+                    <label for="input_end_date">૬. રજા તારીખ સુધી:</label>
+                    <input type="date" id="input_end_date" onchange="calculateDays()">
+                </div>
+                <div class="form-cell">
+                    <label for="input_total_days">૭. કુલ રજાના દિવસ:</label>
+                    <input type="text" id="input_total_days" value="1" readonly>
+                </div>
+                <div class="form-cell">
+                    <label for="input_reason">૮. રજાનું કારણ:</label>
+                    <input type="text" id="input_reason" value="સામાજિક કારણોસર" placeholder="રજાનું કારણ લખો..." oninput="onFormChange()">
+                    <div class="chip-group">
+                        <span class="chip" onclick="setReason('સામાજિક કારણોસર')">સામાજિક</span>
+                        <span class="chip" onclick="setReason('અંગત કારણોસર')">અંગત</span>
+                        <span class="chip" onclick="setReason('તબિયત નાદુરસ્ત હોવાથી')">તબિયત નાદુરસ્ત</span>
+                        <span class="chip" onclick="setReason('કૌટુંબિક પ્રસંગ હોવાથી')">કૌટુંબિક પ્રસંગ</span>
+                    </div>
+                </div>
+                <div class="form-cell">
+                    <label for="input_charge_teacher">૯. ચાર્જ સંભાળનાર શિક્ષક:</label>
+                    <select id="input_charge_teacher" onchange="onFormChange()"></select>
+                </div>
+                <div class="form-cell">
+                    <label for="input_charge_scope">૯(અ). ચાર્જનો પ્રકાર:</label>
+                    <select id="input_charge_scope" onchange="onFormChange()">
+                        <option value="class">વર્ગના શૈક્ષણિક કાર્યનો ચાર્જ</option>
+                        <option value="school">શાળાના વહીવટી તથા શૈક્ષણિક કાર્યનો ચાર્જ</option>
+                    </select>
+                </div>
+                <div class="form-cell">
+                    <label for="input_total_granted_leaves" id="lbl_quota_input">૧૦. આ પ્રકારની કુલ જમા રજા:</label>
+                    <div class="inline-input-btn">
+                        <input type="number" step="0.5" id="input_total_granted_leaves" value="12" oninput="onQuotaManualChange()">
+                        <button type="button" id="btn_manage_comp_shortcut" class="btn btn-outline btn-sm" style="display:none;" onclick="openCompTabForCurrentTeacher()" title="આ શિક્ષકની વળતર રજા જમા ઉમેરો">+ જમા</button>
+                    </div>
+                </div>
+                <div class="form-cell">
+                    <label for="input_leave_address">૧૧. રજા દરમિયાનનું સરનામું (વૈકલ્પિક):</label>
+                    <input type="text" id="input_leave_address" placeholder="દા.ત. મુ.પો. ..." oninput="onFormChange()">
+                </div>
+                <div class="form-cell">
+                    <label for="input_mobile">૧૨. મોબાઇલ નંબર (વૈકલ્પિક):</label>
+                    <input type="tel" id="input_mobile" placeholder="૧૦ અંકનો મોબાઇલ નં." oninput="onFormChange()">
+                </div>
+                <div class="form-cell" style="grid-column: 1 / -1;">
+                    <label for="input_enclosure">૧૩. બિડાણ (સામેલ કરેલ પ્રમાણપત્ર / આધાર - વૈકલ્પિક):</label>
+                    <input type="text" id="input_enclosure" placeholder="દા.ત. તબીબી પ્રમાણપત્ર (Medical Certificate)ની નકલ" oninput="onEnclosureInput()">
+                    <div id="enclosure_required_alert" class="enclosure-alert">
+                        ℹ️ લાંબી તબીબી, પ્રસૂતિ કે પિતૃત્વ રજા માટે તબીબી પ્રમાણપત્રનું બિડાણ કરવું જરૂરી છે.
+                    </div>
+                    <div class="chip-group">
+                        <span class="chip" onclick="appendEnclosure('તબીબી પ્રમાણપત્ર (Medical Certificate)')">+ તબીબી પ્રમાણપત્ર</span>
+                        <span class="chip" onclick="appendEnclosure('પ્રસૂતિ અંગેનું તબીબી પ્રમાણપત્ર')">+ પ્રસૂતિ પ્રમાણપત્ર</span>
+                        <span class="chip" onclick="appendEnclosure('બાળકના જન્મનું પ્રમાણપત્ર (નકલ)')">+ જન્મ પ્રમાણપત્ર</span>
+                        <span class="chip" onclick="appendEnclosure('ફિટનેસ સર્ટિફિકેટ (હાજર થતી વખતે)')">+ ફિટનેસ સર્ટિફિકેટ</span>
+                        <span class="chip" onclick="appendEnclosure('કામગીરીના હુકમની નકલ')">+ હુકમની નકલ</span>
+                        <span class="chip" style="color:#dc2626; border-color:#fecaca;" onclick="clearEnclosure()">✕ સાફ કરો</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border);">
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chk_show_summary" checked onchange="updateLetter()">
+                    પ્રિન્ટમાં 'રજાનો હિસાબી સારાંશ' બોક્સ બતાવો
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="chk_show_approval" checked onchange="updateLetter()">
+                    પ્રિન્ટમાં 'મંજૂરી આદેશ / નોંધ' બોક્સ બતાવો
+                </label>
+                <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <label for="input_print_layout" style="font-size:13.5px; font-weight:700; color:#1e3a8a;">📄 પ્રિન્ટ પેજ સાઇઝ:</label>
+                    <select id="input_print_layout" onchange="updateLetter()" style="padding:6px 10px; border:1px solid #93c5fd; border-radius:8px; font-family:inherit; font-size:13.5px; font-weight:600; color:#1e3a8a; background:#eff6ff;">
+                        <option value="a5_single" selected>A5 પોર્ટ્રેટ – ૧ કોપી (જમણી બાજુ કોરી)</option>
+                        <option value="a5_double">A5 પોર્ટ્રેટ – ૨ કોપી (બાજુ-બાજુમાં)</option>
+                        <option value="a4_full">ફુલ A4 પોર્ટ્રેટ (૧ આખું પેજ)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- એક્શન બટન બાર -->
+        <div class="action-bar no-print">
+            <button type="button" class="btn btn-success" onclick="saveCurrentLeave()">💾 રજિસ્ટરમાં સેવ કરો</button>
+            <button type="button" class="btn btn-primary" onclick="printLetterOnly()">🖨️ પ્રિન્ટ / PDF કાઢો</button>
+            <button type="button" class="btn btn-warning" onclick="saveAndPrint()">💾+🖨️ સેવ અને પ્રિન્ટ</button>
+            <button type="button" class="btn btn-whatsapp" onclick="shareWhatsApp()">📱 WhatsApp શેર</button>
+        </div>
+
+        <!-- A4 પ્રિન્ટિંગ પેપર લેઆઉટ -->
+        <div class="preview-header-bar no-print">
+            <div>
+                <span>👁️ લાઇવ પ્રિન્ટ પ્રિવ્યુ (ફોન્ટ: હિન્દ વડોદરા)</span>
+                <span id="preview_mode_hint" style="font-size: 12px; color: #1e3a8a; margin-left: 8px;"></span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="btn_toggle_live_edit" class="btn btn-outline btn-sm" onclick="toggleLiveEdit()">✏️ લાઇવ પ્રિવ્યુ એડિટ કરો</button>
+                <button type="button" id="btn_reset_live_edit" class="btn btn-outline btn-sm" style="display:none; color:#dc2626;" onclick="resetLiveEdit()">🔄 મૂળ મુજબ રીસેટ</button>
+            </div>
+        </div>
+        <div class="preview-wrapper">
+            <div class="print-sheet mode-a5" id="print_sheet">
+            <div class="letter-container" id="letter_copy_1" oninput="syncCopy2FromLiveEdit()">
+                <div class="letter-main-title">રજા રિપોર્ટ</div>
+
+                <div class="letter-header">
+                    <div class="sender-box">
+                        <strong id="lbl_applicant_name">શિક્ષકનું નામ</strong><br>
+                        <span id="lbl_applicant_desig_line" style="display:none;"><span id="lbl_applicant_desig"></span><br></span>
+                        <span id="lbl_school_name">પ્રાથમિક શાળા</span><br>
+                        તા. <span id="lbl_taluka">તાલુકો</span>, જિ. <span id="lbl_district">જિલ્લો</span><br>
+                        તારીખ: <span id="lbl_app_date">--/--/----</span> (<span id="lbl_app_day">---</span>)
+                    </div>
+                </div>
+
+                <div class="recipient-box">
+                    પ્રતિ,<br>
+                    <strong id="lbl_to_designation">મહે. આચાર્યશ્રી</strong>,<br>
+                    <span id="lbl_to_address">પ્રાથમિક શાળા, તા. તાલુકો, જિ. જિલ્લો</span>
+                </div>
+
+                <div class="subject-line">
+                    વિષય : <span id="lbl_subject_days">1</span> દિવસની <span id="lbl_subject_leave_type">કેજ્યુઅલ રજા (C.L.)</span> મેળવવા બાબત.
+                </div>
+
+                <div class="letter-body">
+                    <div class="indented-para">
+                        સવિનય જય ભારત સાથે આપ સાહેબશ્રીને જણાવવાનું કે, મારે <strong id="lbl_reason">સામાજિક કારણોસર</strong>
+                        <span id="lbl_date_range_text">તારીખ <strong>--/--/----</strong> ના રોજ</span>
+                        એમ કુલ <strong id="lbl_total_days">1</strong> દિવસની <strong id="lbl_body_leave_type">કેજ્યુઅલ રજા (C.L.)</strong><span id="lbl_extra_leave_note"></span>ની જરૂરિયાત હોવાથી હું ફરજ પર હાજર રહી શકું તેમ નથી. તો મારી ઉપરોક્ત <span id="lbl_body_total_days">1</span> દિવસની રજા મંજૂર કરવા આપ સાહેબશ્રીને નમ્ર વિનંતી છે.
+                        <span id="lbl_charge_sentence">મારી ગેરહાજરી દરમિયાન <span id="lbl_charge_scope_text">મારા વર્ગના શૈક્ષણિક કાર્યનો ચાર્જ</span> સહકર્મી શિક્ષક <strong id="lbl_charge_teacher">ચાર્જ શિક્ષક</strong> સંભાળશે.</span><span id="lbl_enclosure_body_note" style="display:none;"> આ અરજી સાથે જરૂરી પ્રમાણપત્રનું બિડાણ સામેલ કરેલ છે.</span> આભાર.
+                    </div>
+                    <div class="contact-line" id="lbl_contact_line" style="display: none;">
+                        <strong>રજા દરમિયાનનું સરનામું / સંપર્ક:</strong> <span id="lbl_contact_details"></span>
+                    </div>
+                </div>
+
+                <!-- રજાની હિસાબી સમરી -->
+                <div class="print-leave-summary-box" id="print_summary_container">
+                    <h4>:: <span id="print_summary_bucket_name">કેજ્યુઅલ રજા (C.L.)</span> - હિસાબી સારાંશ (શૈક્ષણિક વર્ષ: <span id="print_summary_year">2026-27</span>) ::</h4>
+                    <table class="print-summary-table">
+                        <thead>
+                            <tr>
+                                <th>કુલ જમા રજા</th>
+                                <th>અગાઉ ભોગવેલ</th>
+                                <th>હાલની અરજી</th>
+                                <th>કુલ ભોગવેલ</th>
+                                <th>બાકી જમા રજા</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong id="print_total_granted">12</strong></td>
+                                <td><span id="print_prev_used">0</span></td>
+                                <td><span id="print_curr_used">1</span></td>
+                                <td><strong id="print_total_used">1</strong></td>
+                                <td><strong id="print_balance">11</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- સહીઓનો વિભાગ -->
+                <div class="footer-signatures">
+                    <div class="sig-col-left" id="charge_sig_column">
+                        ચાર્જ સંભાળનાર શિક્ષકશ્રીની સહી :
+                        <div id="sig_box_charge" class="sig-box"></div>
+                        <span style="font-size: 13px; font-weight: normal;" id="lbl_sig_charge_name"></span>
+                    </div>
+                    <div class="sig-col-right">
+                        આપનો વિશ્વાસુ,
+                        <div id="sig_box_applicant" class="sig-box"></div>
+                        ( <span id="lbl_sig_applicant_name">શિક્ષકનું નામ</span> )
+                    </div>
+                </div>
+
+                <!-- બિડાણ વિભાગ -->
+                <div class="enclosure-box" id="lbl_enclosure_box" style="display: none;">
+                    <strong>બિડાણ :</strong> <span id="lbl_enclosure_text"></span>
+                </div>
+
+                <!-- મંજૂરી આદેશ બોક્સ -->
+                <div id="approval_box" class="approval-order-box"></div>
+            </div>
+            <div class="cut-divider"><span>✂️ અહીંથી કાપો</span></div>
+            <div class="letter-container" id="letter_copy_2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ટેબ ૨: શિક્ષકવાર વળતર રજા ખાતું (BLO, વસ્તીગણતરી વગેરે)
+         ========================================== -->
+    <div id="tab-comp" class="tab-content no-print">
+        <div class="panel panel-highlight">
+            <div class="panel-title">
+                <span>🗂️ શિક્ષકવાર વળતર રજા જમા ઉમેરો (BLO / વસ્તીગણતરી / ચૂંટણી વગેરે)</span>
+            </div>
+            <p style="font-size: 13.5px; color: #334155; margin-top: 0;">
+                દરેક શિક્ષકને અલગ-અલગ કામગીરી (જેમ કે BLO, વસ્તીગણતરી, ચૂંટણી કામગીરી) મુજબ મળેલ વળતર રજા અહીં જમા કરો. રજા અરજીમાં વળતર રજા પસંદ કરતાં તે શિક્ષકનો જમા હિસાબ આપોઆપ આવી જશે.
+            </p>
+            <div class="form-grid" style="align-items: end;">
+                <div class="form-cell">
+                    <label>શિક્ષક પસંદ કરો:</label>
+                    <select id="comp_add_teacher"></select>
+                </div>
+                <div class="form-cell">
+                    <label>વળતર રજાની કામગીરીનો પ્રકાર:</label>
+                    <select id="comp_add_category">
+                        <option value="BLO કામગીરી">BLO કામગીરી</option>
+                        <option value="વસ્તીગણતરી">વસ્તીગણતરી</option>
+                        <option value="ચૂંટણી કામગીરી">ચૂંટણી કામગીરી</option>
+                        <option value="તાલીમ / શાળાકીય કામગીરી">તાલીમ / શાળાકીય કામગીરી</option>
+                        <option value="અન્ય વળતર રજા">અન્ય વળતર રજા</option>
+                    </select>
+                </div>
+                <div class="form-cell">
+                    <label>જમા દિવસ ઉમેરો:</label>
+                    <input type="number" step="0.5" min="0.5" id="comp_add_days" value="1">
+                </div>
+                <div class="form-cell">
+                    <label>કામગીરીની તારીખ / હુકમ વિગત (વૈકલ્પિક):</label>
+                    <input type="text" id="comp_add_note" placeholder="દા.ત. રવિવાર BLO કેમ્પ / હુકમ નં.">
+                </div>
+                <div class="form-cell">
+                    <button type="button" class="btn btn-success" style="width: 100%;" onclick="addCompCreditEntry()">➕ વળતર રજા જમા કરો</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- શિક્ષકવાર વળતર રજા બેલેન્સ સારાંશ -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>📋 શિક્ષકવાર વળતર રજા જમા / વપરાયેલ / બાકી સારાંશ (શૈક્ષણિક વર્ષ: <span id="comp_matrix_year_display">2026-27</span>)</span>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>શિક્ષકનું નામ</th>
+                            <th>BLO કામગીરી<br><small>(જમા / બાકી)</small></th>
+                            <th>વસ્તીગણતરી<br><small>(જમા / બાકી)</small></th>
+                            <th>ચૂંટણી કામગીરી<br><small>(જમા / બાકી)</small></th>
+                            <th>તાલીમ / અન્ય<br><small>(જમા / બાકી)</small></th>
+                            <th>કુલ બાકી<br>વળતર રજા</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comp_summary_matrix_body">
+                        <tr><td colspan="6">કોઈ શિક્ષક ઉમેરેલ નથી.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- જમા કરેલ વળતર રજાની નોંધો -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>🧾 વળતર રજા જમા કર્યાની નોંધ (લેજર)</span>
+                <select id="comp_ledger_filter_teacher" onchange="renderCompLedger()" style="padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-family: inherit; font-size: 13px;">
+                    <option value="ALL">-- તમામ શિક્ષકો --</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ક્રમ</th>
+                            <th>શિક્ષકનું નામ</th>
+                            <th>કામગીરીનો પ્રકાર</th>
+                            <th>જમા દિવસ</th>
+                            <th>નોંધ / વિગત</th>
+                            <th>શૈક્ષણિક વર્ષ</th>
+                            <th>દૂર કરો</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comp_ledger_body">
+                        <tr><td colspan="7">હજુ સુધી કોઈ વળતર રજા જમા કરેલ નથી.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ટેબ ૩: રજા રજિસ્ટર (હિસ્ટ્રી)
+         ========================================== -->
+    <div id="tab-history" class="tab-content no-print">
+        <div class="panel">
+            <div class="panel-title">
+                <span>📊 શાળાનું રજા રજિસ્ટર (ફિલ્ટર અને એક્સપોર્ટ)</span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn btn-success btn-sm" onclick="exportToExcel()">📥 Excel (.xlsx) ડાઉનલોડ</button>
+                    <button class="btn btn-danger btn-sm" onclick="clearFilteredHistory()">🗑️ પસંદ કરેલ શિક્ષકની હિસ્ટ્રી ડિલીટ</button>
+                </div>
+            </div>
+
+            <div class="form-grid" style="margin-bottom: 14px;">
+                <div class="form-cell">
+                    <label>શિક્ષક મુજબ ફિલ્ટર:</label>
+                    <select id="filter_teacher" onchange="renderRegisterTable()">
+                        <option value="ALL">-- તમામ શિક્ષકો --</option>
+                    </select>
+                </div>
+                <div class="form-cell">
+                    <label>શૈક્ષણિક વર્ષ મુજબ ફિલ્ટર:</label>
+                    <select id="filter_year" onchange="renderRegisterTable()">
+                        <option value="ALL">-- તમામ શૈક્ષણિક વર્ષ --</option>
+                    </select>
+                </div>
+                <div class="form-cell">
+                    <label>રજાના પ્રકાર મુજબ ફિલ્ટર:</label>
+                    <select id="filter_type" onchange="renderRegisterTable()">
+                        <option value="ALL">-- તમામ પ્રકાર --</option>
+                        <option value="કેજ્યુઅલ રજા (C.L.)">કેજ્યુઅલ રજા (C.L.)</option>
+                        <option value="અડધી રજા">અડધી રજા (0.5 C.L.)</option>
+                        <option value="વળતર રજા">વળતર રજા</option>
+                        <option value="તબીબી રજા">તબીબી રજા</option>
+                        <option value="હક રજા">હક રજા</option>
+                        <option value="અર્ધપગારી રજા">અર્ધપગારી રજા</option>
+                        <option value="પ્રસૂતિ રજા">પ્રસૂતિ રજા (Maternity Leave)</option>
+                        <option value="પિતૃત્વ રજા">પિતૃત્વ રજા (Paternity Leave)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ક્રમ</th>
+                            <th>શિક્ષકનું નામ</th>
+                            <th>રજાનો પ્રકાર / વિગત</th>
+                            <th>તારીખ થી</th>
+                            <th>તારીખ સુધી</th>
+                            <th>દિવસ</th>
+                            <th>કારણ</th>
+                            <th>ચાર્જ સંભાળનાર</th>
+                            <th>એક્શન</th>
+                        </tr>
+                    </thead>
+                    <tbody id="register_table_body">
+                        <tr><td colspan="9">કોઈ રજા નોંધાયેલ નથી.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--primary); text-align: right;" id="register_total_summary"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ટેબ ૪: શાળા અને શિક્ષક સેટઅપ
+         ========================================== -->
+    <div id="tab-setup" class="tab-content no-print">
+
+        <!-- શાળાની વિગતો -->
+        <div class="panel">
+            <div class="panel-title">🏫 ૧. શાળાની વિગતો</div>
+            <div class="form-grid">
+                <div class="form-cell">
+                    <label>શાળાનું નામ:</label>
+                    <input type="text" id="setup_school_name" placeholder="દા.ત. કોસાડી આદિ. ફળિયા પ્રા. શાળા" oninput="saveSetupData(); updateLetter();">
+                </div>
+                <div class="form-cell">
+                    <label>તાલુકો:</label>
+                    <input type="text" id="setup_taluka" placeholder="દા.ત. માંગરોળ" oninput="saveSetupData(); updateLetter();">
+                </div>
+                <div class="form-cell">
+                    <label>જિલ્લો:</label>
+                    <input type="text" id="setup_district" placeholder="દા.ત. સુરત" oninput="saveSetupData(); updateLetter();">
+                </div>
+                <div class="form-cell">
+                    <label>શૈક્ષણિક વર્ષ:</label>
+                    <input type="text" id="setup_academic_year" list="academic_year_list" value="2026-27" placeholder="દા.ત. 2026-27" oninput="onAcademicYearChange(this.value, 'setup')">
+                </div>
+            </div>
+        </div>
+
+        <!-- શિક્ષકોની યાદી અને સહી -->
+        <div class="panel">
+            <div class="panel-title">👨‍🏫 ૨. શિક્ષકોના નામ, હોદ્દો અને ડિજિટલ સહી</div>
+            <div class="form-grid" style="align-items: end;">
+                <div class="form-cell">
+                    <label>શિક્ષકનું પૂરું નામ:</label>
+                    <input type="text" id="new_teacher_name" placeholder="દા.ત. શ્રી દિગ્વિજયસિંહ ઝાલા">
+                </div>
+                <div class="form-cell">
+                    <label>હોદ્દો (વૈકલ્પિક):</label>
+                    <input type="text" id="new_teacher_desig" placeholder="દા.ત. મદદનીશ શિક્ષક / મુખ્ય શિક્ષક">
+                </div>
+                <div class="form-cell">
+                    <button type="button" class="btn btn-primary" style="width: 100%;" onclick="addTeacher()">➕ શિક્ષક ઉમેરો</button>
+                </div>
+            </div>
+
+            <div class="teacher-list" id="teacher_list_box"></div>
+        </div>
+
+        <!-- સામાન્ય રજાના પ્રકાર મુજબ ડિફોલ્ટ જમા રજા -->
+        <div class="panel">
+            <div class="panel-title">📅 ૩. વાર્ષિક જમા રજા (ડિફોલ્ટ ક્વોટા)</div>
+            <div class="form-grid">
+                <div class="form-cell">
+                    <label>કેજ્યુઅલ રજા (C.L.):</label>
+                    <input type="number" id="quota_cl" value="12" oninput="saveQuotas()">
+                </div>
+                <div class="form-cell">
+                    <label>તબીબી રજા:</label>
+                    <input type="number" id="quota_med" value="10" oninput="saveQuotas()">
+                </div>
+                <div class="form-cell">
+                    <label>હક રજા:</label>
+                    <input type="number" id="quota_el" value="15" oninput="saveQuotas()">
+                </div>
+                <div class="form-cell">
+                    <label>અર્ધપગારી રજા:</label>
+                    <input type="number" id="quota_hpl" value="20" oninput="saveQuotas()">
+                </div>
+            </div>
+            <p style="font-size: 12.5px; color: var(--muted); margin: 10px 0 0 0;">
+                * નોંધ: વળતર રજા દરેક શિક્ષક મુજબ અલગ-અલગ હોવાથી તેનો હિસાબ <strong>'૨. વળતર રજા ખાતું'</strong> ટેબમાંથી સરળતાથી જાળવી શકાય છે.
+            </p>
+        </div>
+
+        <!-- બેકઅપ અને રીસ્ટોર -->
+        <div class="panel">
+            <div class="panel-title">💾 ૪. ડેટા બેકઅપ અને રીસ્ટોર</div>
+            <p style="font-size: 13.5px; color: var(--muted); margin-top: 0;">
+                તમારો તમામ ડેટા (શિક્ષકો, સહી, વળતર રજા ખાતું અને રજિસ્ટર) સુરક્ષિત રાખવા બેકઅપ ફાઇલ ડાઉનલોડ કરી રાખો.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <button type="button" class="btn btn-primary" onclick="downloadBackup()">⬇️ બેકઅપ ફાઇલ (.json) ડાઉનલોડ કરો</button>
+                <label class="btn btn-outline" style="cursor: pointer;">
+                    ⬆️ બેકઅપ રીસ્ટોર કરો
+                    <input type="file" accept=".json" style="display: none;" onchange="restoreBackup(this)">
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ક્રેડિટ અને વોટ્સએપ ચેનલ ફૂટર (પ્રિન્ટમાં નહીં આવે) -->
+    <footer class="app-footer no-print">
+        <div class="footer-credit">તૈયાર કરનાર : જતીન આર. સુથાર અને દિગ્વિજયસિંહ ઝાલા</div>
+        <div class="footer-promo">આવા જ ઉપયોગી શૈક્ષણિક ટૂલ મેળવવા માટે અમારી વેબસાઇટની મુલાકાત લો અને વોટ્સએપ ચેનલ સબસ્ક્રાઈબ કરો.</div>
+        <div class="footer-links">
+            <a href="https://dbzala.blogspot.com" target="_blank" rel="noopener noreferrer" class="footer-link-btn btn-blog">
+                🌐 dbzala.blogspot.com
+            </a>
+            <a href="https://whatsapp.com/channel/0029VaAvM8w0rGiLYcQmWx2k" target="_blank" rel="noopener noreferrer" class="footer-link-btn btn-wa-channel">
+                📢 વોટ્સએપ ચેનલ સબસ્ક્રાઈબ કરો
+            </a>
+        </div>
+    </footer>
+
+</div>
+
+<!-- ટોસ્ટ મેસેજ -->
+<div id="toast_box" class="toast"></div>
+
+<script>
+    const STORAGE_KEY = 'smart_leave_system_v3';
+    const gujaratiDays = ["રવિવાર", "સોમવાર", "મંગળવાર", "બુધવાર", "ગુરુવાર", "શુક્રવાર", "શનિવાર"];
+    const COMP_CATEGORIES = [
+        "BLO કામગીરી",
+        "વસ્તીગણતરી",
+        "ચૂંટણી કામગીરી",
+        "તાલીમ / શાળાકીય કામગીરી",
+        "અન્ય વળતર રજા"
+    ];
+
+    let appData = {
+        schoolInfo: { school: "પ્રાથમિક શાળા", taluka: "તાલુકો", district: "જિલ્લો", academicYear: "2026-27" },
+        teachers: [], // [{ name, desig }]
+        signatures: {}, // { teacherName: base64 }
+        quotas: {
+            "કેજ્યુઅલ રજા (C.L.)": 12,
+            "તબીબી રજા": 10,
+            "હક રજા": 15,
+            "અર્ધપગારી રજા": 20,
+            "પ્રસૂતિ રજા": 180,
+            "પિતૃત્વ રજા": 15
+        },
+        // શિક્ષકવાર વળતર રજા જમા નોંધો: [{ id, teacher, category, days, note, year }]
+        compCredits: [],
+        // રજા રજિસ્ટર હિસ્ટ્રી: [{ id, teacher, leaveType, compCategory, bucket, startDateISO, endDateISO, totalDays, reason, chargeTeacher, year, halfSession }]
+        history: []
+    };
+
+    let lastSavedSignature = null;
+
+    function showToast(msg) {
+        const t = document.getElementById('toast_box');
+        t.innerText = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function switchTab(tabId, btnEl) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (btnEl) btnEl.classList.add('active');
+
+        if (tabId === 'tab-comp') {
+            populateCompDropdowns();
+            renderCompMatrix();
+            renderCompLedger();
+        } else if (tabId === 'tab-history') {
+            populateHistoryFilters();
+            renderRegisterTable();
+        }
+    }
+
+    function openCompTabForCurrentTeacher() {
+        const currTeacher = document.getElementById('input_applicant_name').value;
+        const currCat = document.getElementById('input_comp_category').value;
+        switchTab('tab-comp', document.getElementById('btn_tab_comp'));
+        if (currTeacher) document.getElementById('comp_add_teacher').value = currTeacher;
+        if (currCat) document.getElementById('comp_add_category').value = currCat;
+    }
+
+    // જૂની જોડણી સુધારવા માટે નોર્મલાઇઝર
+    function normalizeLeaveType(type) {
+        if (!type) return "કેજ્યુઅલ રજા (C.L.)";
+        if (type === "કઝ્યુઅલ રજા (C.L.)") return "કેજ્યુઅલ રજા (C.L.)";
+        if (type === "હક્ક રજા") return "હક રજા";
+        if (type === "પ્રસૂતિ/પિતૃત્વ રજા") return "પ્રસૂતિ / પિતૃત્વ રજા";
+        return type;
+    }
+
+    function getLeaveBucket(leaveType, compCategory) {
+        const norm = normalizeLeaveType(leaveType);
+        if (norm === "અડધી રજા") return "કેજ્યુઅલ રજા (C.L.)";
+        if (norm === "વળતર રજા") return `વળતર રજા - ${compCategory || "BLO કામગીરી"}`;
+        return norm;
+    }
+
+    function formatDateGuj(isoDate) {
+        if (!isoDate) return "--/--/----";
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function getActiveAcademicYear() {
+        const y = (appData.schoolInfo && appData.schoolInfo.academicYear ? appData.schoolInfo.academicYear : "2026-27").trim();
+        return y || "2026-27";
+    }
+
+    function onAcademicYearChange(val, source) {
+        const cleaned = val.trim();
+        appData.schoolInfo.academicYear = cleaned || "2026-27";
+        if (source !== 'header') {
+            document.getElementById('header_academic_year').value = val;
+        }
+        if (source !== 'setup') {
+            document.getElementById('setup_academic_year').value = val;
+        }
+        saveAllData();
+        lastSavedSignature = null;
+        syncQuotaInputField();
+        updateLetter();
+        renderCompMatrix();
+    }
+
+    let enclosureManuallyEdited = false;
+
+    function setReason(text) {
+        document.getElementById('input_reason').value = text;
+        onFormChange();
+    }
+
+    function onEnclosureInput() {
+        enclosureManuallyEdited = true;
+        onFormChange();
+    }
+
+    function appendEnclosure(text) {
+        const el = document.getElementById('input_enclosure');
+        const curr = el.value.trim();
+        if (!curr) {
+            el.value = text;
+        } else if (!curr.includes(text)) {
+            el.value = curr + ", " + text;
+        }
+        enclosureManuallyEdited = true;
+        onFormChange();
+    }
+
+    function clearEnclosure() {
+        document.getElementById('input_enclosure').value = "";
+        enclosureManuallyEdited = true;
+        onFormChange();
+    }
+
+    function setQuickDate(offsetDays) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const iso = d.toISOString().split('T')[0];
+        document.getElementById('input_start_date').value = iso;
+        document.getElementById('input_end_date').value = iso;
+        calculateDays();
+    }
+
+    function saveAllData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function loadAllData() {
+        const rawV3 = localStorage.getItem(STORAGE_KEY);
+        if (rawV3) {
+            try {
+                const parsed = JSON.parse(rawV3);
+                appData = { ...appData, ...parsed };
+            } catch (e) {}
+        } else {
+            migrateOldData();
+        }
+
+        // જોડણી સુધારો સુનિશ્ચિત કરો
+        if (appData.quotas["કઝ્યુઅલ રજા (C.L.)"] !== undefined) {
+            appData.quotas["કેજ્યુઅલ રજા (C.L.)"] = appData.quotas["કઝ્યુઅલ રજા (C.L.)"];
+            delete appData.quotas["કઝ્યુઅલ રજા (C.L.)"];
+        }
+        appData.history = (appData.history || []).map(r => ({
+            ...r,
+            leaveType: normalizeLeaveType(r.leaveType)
+        }));
+        appData.compCredits = appData.compCredits || [];
+
+        if (!appData.schoolInfo.academicYear) {
+            appData.schoolInfo.academicYear = "2026-27";
+        }
+        document.getElementById('setup_school_name').value = appData.schoolInfo.school || "";
+        document.getElementById('setup_taluka').value = appData.schoolInfo.taluka || "";
+        document.getElementById('setup_district').value = appData.schoolInfo.district || "";
+        document.getElementById('setup_academic_year').value = appData.schoolInfo.academicYear;
+        document.getElementById('header_academic_year').value = appData.schoolInfo.academicYear;
+
+        document.getElementById('quota_cl').value = appData.quotas["કેજ્યુઅલ રજા (C.L.)"] ?? 12;
+        document.getElementById('quota_med').value = appData.quotas["તબીબી રજા"] ?? 10;
+        document.getElementById('quota_el').value = appData.quotas["હક રજા"] ?? 15;
+        document.getElementById('quota_hpl').value = appData.quotas["અર્ધપગારી રજા"] ?? 20;
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('input_app_date').value = today;
+        document.getElementById('input_start_date').value = today;
+        document.getElementById('input_end_date').value = today;
+
+        renderTeacherList();
+        updateTeacherDropdowns();
+        onLeaveTypeChange();
+    }
+
+    function migrateOldData() {
+        const rawV2 = localStorage.getItem('smart_leave_system_v2');
+        if (rawV2) {
+            try {
+                const p = JSON.parse(rawV2);
+                appData.schoolInfo = p.schoolInfo || appData.schoolInfo;
+                appData.teachers = p.teachers || [];
+                appData.signatures = p.signatures || {};
+                appData.history = (p.history || []).map(r => ({
+                    ...r,
+                    leaveType: normalizeLeaveType(r.leaveType),
+                    compCategory: r.leaveType === "વળતર રજા" ? (r.compCategory || "અન્ય વળતર રજા") : ""
+                }));
+                saveAllData();
+                return;
+            } catch (e) {}
+        }
+
+        const oldSchool = localStorage.getItem('blank_school_info');
+        if (oldSchool) { try { appData.schoolInfo = JSON.parse(oldSchool); } catch (e) {} }
+        const oldTeachers = localStorage.getItem('blank_teacher_list');
+        if (oldTeachers) {
+            try { appData.teachers = JSON.parse(oldTeachers).map(name => ({ name, desig: "" })); } catch (e) {}
+        }
+        const oldSigs = localStorage.getItem('blank_teacher_signatures');
+        if (oldSigs) { try { appData.signatures = JSON.parse(oldSigs); } catch (e) {} }
+        saveAllData();
+    }
+
+    function saveSetupData() {
+        appData.schoolInfo = {
+            school: document.getElementById('setup_school_name').value.trim(),
+            taluka: document.getElementById('setup_taluka').value.trim(),
+            district: document.getElementById('setup_district').value.trim(),
+            academicYear: document.getElementById('setup_academic_year').value.trim() || "2026-27"
+        };
+        saveAllData();
+    }
+
+    function saveQuotas() {
+        appData.quotas["કેજ્યુઅલ રજા (C.L.)"] = parseFloat(document.getElementById('quota_cl').value) || 0;
+        appData.quotas["તબીબી રજા"] = parseFloat(document.getElementById('quota_med').value) || 0;
+        appData.quotas["હક રજા"] = parseFloat(document.getElementById('quota_el').value) || 0;
+        appData.quotas["અર્ધપગારી રજા"] = parseFloat(document.getElementById('quota_hpl').value) || 0;
+        saveAllData();
+        onLeaveTypeChange();
+    }
+
+    function addTeacher() {
+        const nameEl = document.getElementById('new_teacher_name');
+        const desigEl = document.getElementById('new_teacher_desig');
+        const name = nameEl.value.trim();
+        const desig = desigEl.value.trim();
+
+        if (!name) {
+            showToast("⚠️ કૃપા કરીને શિક્ષકનું નામ લખો.");
+            return;
+        }
+        if (appData.teachers.some(t => t.name === name)) {
+            showToast("⚠️ આ નામ પહેલેથી જ ઉમેરેલ છે.");
+            return;
+        }
+
+        appData.teachers.push({ name, desig });
+        saveAllData();
+        nameEl.value = "";
+        desigEl.value = "";
+        renderTeacherList();
+        updateTeacherDropdowns();
+        updateLetter();
+        showToast("✅ શિક્ષક ઉમેરાઈ ગયા!");
+    }
+
+    function removeTeacher(name) {
+        if (!confirm(`શું "${name}" ને શિક્ષક લિસ્ટમાંથી દૂર કરવા છે?`)) return;
+        appData.teachers = appData.teachers.filter(t => t.name !== name);
+        delete appData.signatures[name];
+        saveAllData();
+        renderTeacherList();
+        updateTeacherDropdowns();
+        updateLetter();
+        showToast("🗑️ શિક્ષક દૂર કરવામાં આવ્યા.");
+    }
+
+    function uploadSignature(teacherName, inputEl) {
+        const file = inputEl.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            appData.signatures[teacherName] = e.target.result;
+            saveAllData();
+            renderTeacherList();
+            updateLetter();
+            showToast("✅ સહી અપલોડ થઈ ગઈ!");
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removeSignature(teacherName) {
+        delete appData.signatures[teacherName];
+        saveAllData();
+        renderTeacherList();
+        updateLetter();
+        showToast("સહી દૂર કરવામાં આવી.");
+    }
+
+    function renderTeacherList() {
+        const box = document.getElementById('teacher_list_box');
+        document.getElementById('no_teacher_banner').style.display = appData.teachers.length === 0 ? 'flex' : 'none';
+
+        if (appData.teachers.length === 0) {
+            box.innerHTML = `<div style="color: var(--muted); font-style: italic; padding: 10px;">હજુ સુધી કોઈ શિક્ષક ઉમેરેલ નથી. ઉપરથી નામ ઉમેરો.</div>`;
+            return;
+        }
+
+        box.innerHTML = appData.teachers.map((t, i) => {
+            const hasSig = !!appData.signatures[t.name];
+            const safeName = t.name.replace(/'/g, "\\'");
+            return `
+                <div class="teacher-item">
+                    <div>
+                        <strong>${i + 1}. ${t.name}</strong>
+                        ${t.desig ? `<span style="color: var(--muted); font-size: 12.5px;"> (${t.desig})</span>` : ''}
+                        <span class="badge ${hasSig ? 'badge-ok' : 'badge-no'}">${hasSig ? '✅ સહી અપલોડ' : 'સહી બાકી'}</span>
+                        <div style="margin-top: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <input type="file" accept="image/*" style="font-size: 12px; max-width: 220px;" onchange="uploadSignature('${safeName}', this)">
+                            ${hasSig ? `<button class="btn btn-outline btn-sm" onclick="removeSignature('${safeName}')">સહી હટાવો</button>` : ''}
+                        </div>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="removeTeacher('${safeName}')">ડિલીટ</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function updateTeacherDropdowns() {
+        const appSel = document.getElementById('input_applicant_name');
+        const prevApp = appSel.value;
+
+        if (appData.teachers.length === 0) {
+            appSel.innerHTML = `<option value="">-- પહેલા સેટઅપમાં શિક્ષક ઉમેરો --</option>`;
+        } else {
+            appSel.innerHTML = appData.teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+            if (prevApp && appData.teachers.some(t => t.name === prevApp)) {
+                appSel.value = prevApp;
+            }
+        }
+        updateChargeDropdown();
+    }
+
+    function updateChargeDropdown() {
+        const applicant = document.getElementById('input_applicant_name').value;
+        const chargeSel = document.getElementById('input_charge_teacher');
+        const prevCharge = chargeSel.value;
+
+        let options = `<option value="NONE">-- કોઈ નહીં (ચાર્જ વિના) --</option>`;
+        appData.teachers.forEach(t => {
+            if (t.name !== applicant) {
+                options += `<option value="${t.name}">${t.name}</option>`;
+            }
+        });
+        chargeSel.innerHTML = options;
+
+        if (prevCharge && prevCharge !== applicant && Array.from(chargeSel.options).some(o => o.value === prevCharge)) {
+            chargeSel.value = prevCharge;
+        } else if (chargeSel.options.length > 1) {
+            chargeSel.selectedIndex = 1;
+        }
+    }
+
+    // ==========================================
+    // શિક્ષકવાર વળતર રજા ખાતું (BLO, વસ્તીગણતરી વગેરે)
+    // ==========================================
+    function getCompCreditedDays(teacherName, category, year) {
+        return appData.compCredits
+            .filter(c => c.teacher === teacherName && c.category === category && (!year || c.year === year))
+            .reduce((sum, c) => sum + (parseFloat(c.days) || 0), 0);
+    }
+
+    function getCompUsedDays(teacherName, category, year) {
+        return appData.history
+            .filter(r => r.teacher === teacherName && r.leaveType === "વળતર રજા" && (r.compCategory || "અન્ય વળતર રજા") === category && (!year || r.year === year))
+            .reduce((sum, r) => sum + (parseFloat(r.totalDays) || 0), 0);
+    }
+
+    function populateCompDropdowns() {
+        const addSel = document.getElementById('comp_add_teacher');
+        const filSel = document.getElementById('comp_ledger_filter_teacher');
+        const prevAdd = addSel.value;
+        const prevFil = filSel.value;
+
+        if (appData.teachers.length === 0) {
+            addSel.innerHTML = `<option value="">-- પહેલા શિક્ષક ઉમેરો --</option>`;
+        } else {
+            addSel.innerHTML = appData.teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+            if (prevAdd && appData.teachers.some(t => t.name === prevAdd)) addSel.value = prevAdd;
+        }
+
+        filSel.innerHTML = `<option value="ALL">-- તમામ શિક્ષકો --</option>` +
+            appData.teachers.map(t => `<option value="${t.name}">${t.name}</option>`).join('');
+        if (prevFil && Array.from(filSel.options).some(o => o.value === prevFil)) filSel.value = prevFil;
+    }
+
+    function addCompCreditEntry() {
+        const teacher = document.getElementById('comp_add_teacher').value;
+        const category = document.getElementById('comp_add_category').value;
+        const days = parseFloat(document.getElementById('comp_add_days').value);
+        const note = document.getElementById('comp_add_note').value.trim();
+        const year = getActiveAcademicYear();
+
+        if (!teacher) {
+            showToast("⚠️ પહેલા સેટઅપમાં જઈને શિક્ષક ઉમેરો.");
+            return;
+        }
+        if (!days || days <= 0) {
+            showToast("⚠️ સાચા જમા દિવસ લખો.");
+            return;
+        }
+
+        appData.compCredits.push({
+            id: Date.now().toString(),
+            teacher,
+            category,
+            days,
+            note: note || "-",
+            year
+        });
+        saveAllData();
+        document.getElementById('comp_add_note').value = "";
+        renderCompMatrix();
+        renderCompLedger();
+        syncQuotaInputField();
+        updateLetter();
+        showToast(`✅ ${teacher} ના ખાતામાં ${days} દિવસ (${category}) જમા થયા!`);
+    }
+
+    function deleteCompCredit(id) {
+        if (!confirm("શું આ વળતર રજા જમા નોંધ દૂર કરવી છે?")) return;
+        appData.compCredits = appData.compCredits.filter(c => c.id !== id);
+        saveAllData();
+        renderCompMatrix();
+        renderCompLedger();
+        syncQuotaInputField();
+        updateLetter();
+        showToast("🗑️ જમા નોંધ દૂર કરવામાં આવી.");
+    }
+
+    function renderCompMatrix() {
+        const tbody = document.getElementById('comp_summary_matrix_body');
+        const year = getActiveAcademicYear();
+        const yearLbl = document.getElementById('comp_matrix_year_display');
+        if (yearLbl) yearLbl.innerText = year;
+
+        if (appData.teachers.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="color: var(--muted); padding: 16px;">કોઈ શિક્ષક ઉમેરેલ નથી.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = appData.teachers.map(t => {
+            const bloCr = getCompCreditedDays(t.name, "BLO કામગીરી", year);
+            const bloBal = bloCr - getCompUsedDays(t.name, "BLO કામગીરી", year);
+
+            const cenCr = getCompCreditedDays(t.name, "વસ્તીગણતરી", year);
+            const cenBal = cenCr - getCompUsedDays(t.name, "વસ્તીગણતરી", year);
+
+            const eleCr = getCompCreditedDays(t.name, "ચૂંટણી કામગીરી", year);
+            const eleBal = eleCr - getCompUsedDays(t.name, "ચૂંટણી કામગીરી", year);
+
+            const othCr = getCompCreditedDays(t.name, "તાલીમ / શાળાકીય કામગીરી", year) + getCompCreditedDays(t.name, "અન્ય વળતર રજા", year);
+            const othBal = othCr - (getCompUsedDays(t.name, "તાલીમ / શાળાકીય કામગીરી", year) + getCompUsedDays(t.name, "અન્ય વળતર રજા", year));
+
+            const totalBal = bloBal + cenBal + eleBal + othBal;
+
+            return `
+                <tr>
+                    <td style="text-align:left; font-weight:600;">${t.name}</td>
+                    <td>${bloCr} / <strong style="color:${bloBal < 0 ? '#dc2626' : '#0f766e'};">${bloBal}</strong></td>
+                    <td>${cenCr} / <strong style="color:${cenBal < 0 ? '#dc2626' : '#0f766e'};">${cenBal}</strong></td>
+                    <td>${eleCr} / <strong style="color:${eleBal < 0 ? '#dc2626' : '#0f766e'};">${eleBal}</strong></td>
+                    <td>${othCr} / <strong style="color:${othBal < 0 ? '#dc2626' : '#0f766e'};">${othBal}</strong></td>
+                    <td><span class="badge ${totalBal > 0 ? 'badge-ok' : 'badge-info'}" style="font-size:13px;">${totalBal} દિવસ</span></td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderCompLedger() {
+        const tbody = document.getElementById('comp_ledger_body');
+        const filterT = document.getElementById('comp_ledger_filter_teacher').value;
+        const rows = appData.compCredits.filter(c => filterT === "ALL" || c.teacher === filterT);
+
+        if (rows.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="color: var(--muted); padding: 16px;">કોઈ વળતર રજા જમા નોંધાયેલ નથી.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = rows.map((c, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td style="text-align:left; font-weight:600;">${c.teacher}</td>
+                <td><span class="badge badge-info">${c.category}</span></td>
+                <td><strong>${c.days}</strong></td>
+                <td style="text-align:left;">${c.note}</td>
+                <td>${c.year}</td>
+                <td><button class="btn btn-danger btn-sm" onclick="deleteCompCredit('${c.id}')">🗑️</button></td>
+            </tr>
+        `).join('');
+    }
+
+    // ==========================================
+    // અરજી ફોર્મ અને ગણતરી લોજિક
+    // ==========================================
+    function getCurrentFormSignature() {
+        return JSON.stringify({
+            teacher: document.getElementById('input_applicant_name').value,
+            leaveType: document.getElementById('input_leave_type').value,
+            compCategory: document.getElementById('input_comp_category').value,
+            start: document.getElementById('input_start_date').value,
+            end: document.getElementById('input_end_date').value,
+            days: document.getElementById('input_total_days').value
+        });
+    }
+
+    function checkSavedFlag() {
+        const isSaved = (lastSavedSignature !== null && lastSavedSignature === getCurrentFormSignature());
+        document.getElementById('saved_status_badge').style.display = isSaved ? 'inline' : 'none';
+        return isSaved;
+    }
+
+    function syncQuotaInputField() {
+        const teacher = document.getElementById('input_applicant_name').value;
+        const leaveType = document.getElementById('input_leave_type').value;
+        const compCat = document.getElementById('input_comp_category').value;
+        const year = getActiveAcademicYear();
+        const quotaInput = document.getElementById('input_total_granted_leaves');
+        const quotaLabel = document.getElementById('lbl_quota_input');
+        const compShortcut = document.getElementById('btn_manage_comp_shortcut');
+
+        if (leaveType === "વળતર રજા") {
+            const credited = getCompCreditedDays(teacher, compCat, year);
+            quotaInput.value = credited;
+            quotaInput.readOnly = true;
+            quotaLabel.innerText = `૧૦. ${compCat} - કુલ જમા રજા:`;
+            compShortcut.style.display = "inline-flex";
+        } else {
+            const bucket = getLeaveBucket(leaveType);
+            quotaInput.value = appData.quotas[bucket] ?? 12;
+            quotaInput.readOnly = false;
+            quotaLabel.innerText = "૧૦. આ પ્રકારની કુલ જમા રજા:";
+            compShortcut.style.display = "none";
+        }
+    }
+
+    function onApplicantChange() {
+        updateChargeDropdown();
+        // જો અરજદારનો હોદ્દો આચાર્ય/મુખ્ય શિક્ષક હોય તો ભલામણ કરનારમાં કેન્દ્રશિક્ષકશ્રી ઓટો-સિલેક્ટ કરો
+        const applicantName = document.getElementById('input_applicant_name').value;
+        const teacherObj = appData.teachers.find(t => t.name === applicantName);
+        const desig = (teacherObj && teacherObj.desig) ? teacherObj.desig : "";
+        const recSel = document.getElementById('input_recommender');
+        if (desig.includes("આચાર્ય") || desig.includes("મુખ્ય શિક્ષક") || desig.includes("HTAT")) {
+            recSel.value = "કેન્દ્રશિક્ષકશ્રી";
+        } else {
+            recSel.value = "આચાર્યશ્રી";
+        }
+        lastSavedSignature = null;
+        syncQuotaInputField();
+        updateLetter();
+    }
+
+    function onLeaveTypeChange() {
+        const leaveType = document.getElementById('input_leave_type').value;
+        document.getElementById('half_day_session_cell').style.display = leaveType === "અડધી રજા" ? "block" : "none";
+        document.getElementById('comp_category_cell').style.display = leaveType === "વળતર રજા" ? "block" : "none";
+
+        if (leaveType === "અડધી રજા") {
+            document.getElementById('input_end_date').value = document.getElementById('input_start_date').value;
+        }
+
+        // તબીબી, પ્રસૂતિ કે પિતૃત્વ રજા માટે બિડાણની ઓટો-સૂચના અને ઓટો-ફિલ
+        const encInput = document.getElementById('input_enclosure');
+        const encAlert = document.getElementById('enclosure_required_alert');
+        const layoutSel = document.getElementById('input_print_layout');
+        const needsMedCert = (leaveType === "તબીબી રજા" || leaveType === "પ્રસૂતિ રજા" || leaveType === "પિતૃત્વ રજા");
+
+        encAlert.style.display = needsMedCert ? "block" : "none";
+
+        if (leaveType === "તબીબી રજા") {
+            encInput.value = "તબીબી પ્રમાણપત્ર (Medical Certificate)";
+            enclosureManuallyEdited = false;
+            layoutSel.value = "a4_full";
+        } else if (leaveType === "પ્રસૂતિ રજા") {
+            encInput.value = "પ્રસૂતિ અંગેનું તબીબી પ્રમાણપત્ર (Medical Certificate)";
+            enclosureManuallyEdited = false;
+            layoutSel.value = "a4_full";
+        } else if (leaveType === "પિતૃત્વ રજા") {
+            encInput.value = "તબીબી પ્રમાણપત્ર / બાળકના જન્મનું પ્રમાણપત્ર (નકલ)";
+            enclosureManuallyEdited = false;
+            layoutSel.value = "a4_full";
+        } else if (!enclosureManuallyEdited) {
+            encInput.value = "";
+            if (document.getElementById('input_to_whom').value === 'principal') {
+                layoutSel.value = "a5_single";
+            }
+        }
+
+        lastSavedSignature = null;
+        syncQuotaInputField();
+        calculateDays();
+    }
+
+    function onCompCategoryChange() {
+        lastSavedSignature = null;
+        syncQuotaInputField();
+        updateLetter();
+    }
+
+    function onQuotaManualChange() {
+        const leaveType = document.getElementById('input_leave_type').value;
+        if (leaveType === "વળતર રજા") return;
+        const bucket = getLeaveBucket(leaveType);
+        appData.quotas[bucket] = parseFloat(document.getElementById('input_total_granted_leaves').value) || 0;
+        saveAllData();
+        updateLetter();
+    }
+
+    function onToWhomChange() {
+        const toWhom = document.getElementById('input_to_whom').value;
+        const layoutSel = document.getElementById('input_print_layout');
+        document.getElementById('recommender_cell').style.display = (toWhom === 'tpeo') ? 'block' : 'none';
+        // આચાર્યશ્રીને અરજી માટે A5 (૧ કોપી, જમણી બાજુ કોરી), TPEO માટે ફુલ A4 પેજ
+        layoutSel.value = (toWhom === 'principal') ? 'a5_single' : 'a4_full';
+        onFormChange();
+    }
+
+    function onFormChange() {
+        lastSavedSignature = null;
+        updateLetter();
+    }
+
+    function calculateDays() {
+        const leaveType = document.getElementById('input_leave_type').value;
+        const startEl = document.getElementById('input_start_date');
+        const endEl = document.getElementById('input_end_date');
+
+        if (leaveType === "અડધી રજા") {
+            endEl.value = startEl.value;
+            document.getElementById('input_total_days').value = 0.5;
+        } else if (startEl.value && endEl.value) {
+            const s = new Date(startEl.value);
+            const e = new Date(endEl.value);
+            if (e < s) {
+                endEl.value = startEl.value;
+                document.getElementById('input_total_days').value = 1;
+            } else {
+                const diff = Math.round((e - s) / (1000 * 60 * 60 * 24)) + 1;
+                document.getElementById('input_total_days').value = diff;
+            }
+        }
+        lastSavedSignature = null;
+        syncQuotaInputField();
+        updateLetter();
+    }
+
+    function calculateSummaryStats(teacherName, leaveType, compCategory, year) {
+        const bucket = getLeaveBucket(leaveType, compCategory);
+        const granted = parseFloat(document.getElementById('input_total_granted_leaves').value) || 0;
+        const currentDays = parseFloat(document.getElementById('input_total_days').value) || 0;
+        const isCurrentAlreadySaved = checkSavedFlag();
+
+        const matchingRecords = appData.history.filter(r =>
+            r.teacher === teacherName &&
+            getLeaveBucket(r.leaveType, r.compCategory) === bucket &&
+            r.year === year
+        );
+
+        const recordsForPrev = isCurrentAlreadySaved ? matchingRecords.slice(0, -1) : matchingRecords;
+
+        let prevUsed = 0;
+
+        recordsForPrev.forEach(r => {
+            const d = parseFloat(r.totalDays) || 0;
+            prevUsed += d;
+        });
+
+        const totalUsed = prevUsed + currentDays;
+        const balance = granted - totalUsed;
+
+        return { bucket, granted, prevUsed, currentDays, totalUsed, balance };
+    }
+
+    function updateLetter() {
+        const school = appData.schoolInfo.school || "પ્રાથમિક શાળા";
+        const taluka = appData.schoolInfo.taluka || "તાલુકો";
+        const district = appData.schoolInfo.district || "જિલ્લો";
+
+        document.getElementById('header_school_display').innerText = `${school}, તા. ${taluka}, જિ. ${district}`;
+
+        const applicantName = document.getElementById('input_applicant_name').value || "________________";
+        const teacherObj = appData.teachers.find(t => t.name === applicantName);
+        const desig = teacherObj ? teacherObj.desig : "";
+
+        document.getElementById('lbl_applicant_name').innerText = applicantName;
+        document.getElementById('lbl_sig_applicant_name').innerText = applicantName;
+
+        const desigLine = document.getElementById('lbl_applicant_desig_line');
+        if (desig) {
+            document.getElementById('lbl_applicant_desig').innerText = desig;
+            desigLine.style.display = "inline";
+        } else {
+            desigLine.style.display = "none";
+        }
+
+        document.getElementById('lbl_school_name').innerText = school;
+        document.getElementById('lbl_taluka').innerText = taluka;
+        document.getElementById('lbl_district').innerText = district;
+
+        // અરજીની તારીખ
+        const appDateISO = document.getElementById('input_app_date').value;
+        document.getElementById('lbl_app_date').innerText = formatDateGuj(appDateISO);
+        if (appDateISO) {
+            const d = new Date(appDateISO + 'T00:00:00');
+            document.getElementById('lbl_app_day').innerText = gujaratiDays[d.getDay()];
+        }
+
+        // પ્રતિ
+        const toWhom = document.getElementById('input_to_whom').value;
+        if (toWhom === "principal") {
+            document.getElementById('lbl_to_designation').innerText = "મહે. આચાર્યશ્રી";
+            document.getElementById('lbl_to_address').innerText = `${school}, તા. ${taluka}, જિ. ${district}`;
+        } else {
+            document.getElementById('lbl_to_designation').innerText = "મહે. તાલુકા પ્રાથમિક શિક્ષણાધિકારીશ્રી";
+            document.getElementById('lbl_to_address').innerText = `તા. ${taluka}, જિ. ${district}`;
+        }
+
+        // રજાની વિગતો
+        const leaveType = document.getElementById('input_leave_type').value;
+        const compCategory = document.getElementById('input_comp_category').value;
+        const startISO = document.getElementById('input_start_date').value;
+        const endISO = document.getElementById('input_end_date').value;
+        const totalDays = document.getElementById('input_total_days').value;
+        const reason = document.getElementById('input_reason').value.trim() || "અંગત કારણોસર";
+        const year = getActiveAcademicYear();
+
+        const displayLeaveTitle = leaveType === "વળતર રજા" ? `વળતર રજા (${compCategory})` : leaveType;
+
+        document.getElementById('card_year_sub').innerText = year;
+        document.getElementById('lbl_subject_days').innerText = totalDays;
+        document.getElementById('lbl_subject_leave_type').innerText = displayLeaveTitle;
+        document.getElementById('lbl_reason').innerText = reason;
+        document.getElementById('lbl_total_days').innerText = totalDays;
+        document.getElementById('lbl_body_total_days').innerText = totalDays;
+        document.getElementById('lbl_body_leave_type').innerText = displayLeaveTitle;
+
+        if (startISO === endISO) {
+            document.getElementById('lbl_date_range_text').innerHTML = `તારીખ <strong>${formatDateGuj(startISO)}</strong> ના રોજ`;
+        } else {
+            document.getElementById('lbl_date_range_text').innerHTML = `તારીખ <strong>${formatDateGuj(startISO)}</strong> થી તારીખ <strong>${formatDateGuj(endISO)}</strong> સુધી`;
+        }
+
+        if (leaveType === "અડધી રજા") {
+            const session = document.getElementById('input_half_session').value;
+            document.getElementById('lbl_extra_leave_note').innerText = ` (${session})`;
+        } else {
+            document.getElementById('lbl_extra_leave_note').innerText = "";
+        }
+
+        // ચાર્જ શિક્ષક અને ચાર્જનો પ્રકાર
+        const chargeTeacher = document.getElementById('input_charge_teacher').value;
+        const chargeScope = document.getElementById('input_charge_scope').value;
+        const scopeText = chargeScope === "school"
+            ? "શાળાના વહીવટી તથા શૈક્ષણિક કાર્યનો ચાર્જ"
+            : "મારા વર્ગના શૈક્ષણિક કાર્યનો ચાર્જ";
+        document.getElementById('lbl_charge_scope_text').innerText = scopeText;
+
+        if (chargeTeacher && chargeTeacher !== "NONE") {
+            document.getElementById('lbl_charge_sentence').style.display = "inline";
+            document.getElementById('lbl_charge_teacher').innerText = chargeTeacher;
+            document.getElementById('charge_sig_column').style.visibility = "visible";
+            document.getElementById('lbl_sig_charge_name').innerText = `( ${chargeTeacher} )`;
+            document.getElementById('sig_box_charge').innerHTML = appData.signatures[chargeTeacher]
+                ? `<img src="${appData.signatures[chargeTeacher]}" alt="Charge Signature">`
+                : "";
+        } else {
+            document.getElementById('lbl_charge_sentence').style.display = "none";
+            document.getElementById('charge_sig_column').style.visibility = "hidden";
+        }
+
+        document.getElementById('sig_box_applicant').innerHTML = appData.signatures[applicantName]
+            ? `<img src="${appData.signatures[applicantName]}" alt="Applicant Signature">`
+            : "";
+
+        // સરનામું અને મોબાઇલ
+        const addr = document.getElementById('input_leave_address').value.trim();
+        const mob = document.getElementById('input_mobile').value.trim();
+        const contactParts = [];
+        if (addr) contactParts.push(addr);
+        if (mob) contactParts.push(`મો. ${mob}`);
+        if (contactParts.length > 0) {
+            document.getElementById('lbl_contact_details').innerText = contactParts.join(" | ");
+            document.getElementById('lbl_contact_line').style.display = "block";
+        } else {
+            document.getElementById('lbl_contact_line').style.display = "none";
+        }
+
+        // બિડાણ (સામેલ કરેલ પ્રમાણપત્ર)
+        const encText = document.getElementById('input_enclosure').value.trim();
+        if (encText) {
+            document.getElementById('lbl_enclosure_text').innerText = encText;
+            document.getElementById('lbl_enclosure_box').style.display = "block";
+            document.getElementById('lbl_enclosure_body_note').style.display = "inline";
+        } else {
+            document.getElementById('lbl_enclosure_box').style.display = "none";
+            document.getElementById('lbl_enclosure_body_note').style.display = "none";
+        }
+
+        // હિસાબી સારાંશ
+        const stats = calculateSummaryStats(applicantName, leaveType, compCategory, year);
+
+        document.getElementById('card_type_label').innerText = `${stats.bucket} (જમા)`;
+        document.getElementById('card_teacher_sub').innerText = applicantName === "________________" ? "શિક્ષક પસંદ કરો" : applicantName;
+        document.getElementById('card_granted').innerText = stats.granted;
+        document.getElementById('card_prev_used').innerText = stats.prevUsed;
+        document.getElementById('card_curr_used').innerText = stats.currentDays;
+        document.getElementById('card_balance').innerText = stats.balance;
+
+        const balBox = document.getElementById('card_balance_box');
+        balBox.className = stats.balance < 0 ? 'stat-card red' : 'stat-card green';
+        const pct = stats.granted > 0 ? Math.max(0, Math.min(100, (stats.balance / stats.granted) * 100)) : 0;
+        document.getElementById('card_progress_fill').style.width = `${pct}%`;
+
+        document.getElementById('print_summary_bucket_name').innerText = stats.bucket;
+        document.getElementById('print_summary_year').innerText = year;
+        document.getElementById('print_total_granted').innerText = stats.granted;
+        document.getElementById('print_prev_used').innerText = stats.prevUsed;
+        document.getElementById('print_curr_used').innerText = stats.currentDays;
+        document.getElementById('print_total_used').innerText = stats.totalUsed;
+        document.getElementById('print_balance').innerText = stats.balance;
+
+        document.getElementById('print_summary_container').style.display =
+            document.getElementById('chk_show_summary').checked ? 'block' : 'none';
+
+        // મંજૂરી આદેશ બોક્સ
+        const approvalBox = document.getElementById('approval_box');
+        if (!document.getElementById('chk_show_approval').checked) {
+            approvalBox.style.display = 'none';
+        } else {
+            approvalBox.style.display = 'block';
+            const datePhrase = startISO === endISO
+                ? `તારીખ ${formatDateGuj(startISO)} ના રોજની`
+                : `તારીખ ${formatDateGuj(startISO)} થી ${formatDateGuj(endISO)} સુધીની`;
+
+            if (toWhom === "principal") {
+                approvalBox.innerHTML = `
+                    <strong><u>આચાર્યશ્રીની મંજૂરી નોંધ:</u></strong><br>
+                    શિક્ષક શ્રી/શ્રીમતી <strong>${applicantName}</strong> ની ${datePhrase} કુલ <strong>${totalDays}</strong> દિવસની <strong>${displayLeaveTitle}</strong> મંજૂર / નામંજૂર કરવામાં આવે છે.
+                    <div class="approval-sign-right">
+                        આચાર્યશ્રીની સહી અને સિક્કો<br>
+                        ${school}
+                    </div>
+                `;
+            } else {
+                const recommender = document.getElementById('input_recommender').value;
+                let leftRecHtml = "";
+                if (recommender && recommender !== "NONE") {
+                    const subPlace = recommender === "આચાર્યશ્રી" ? school : `તા. ${taluka}, જિ. ${district}`;
+                    leftRecHtml = `<div>${recommender}ની ભલામણ અને સહી<br><span style="font-weight:normal; font-size:12.5px;">${subPlace}</span></div>`;
+                } else {
+                    leftRecHtml = `<div></div>`;
+                }
+                approvalBox.innerHTML = `
+                    <strong><u>મંજૂરી હુકમ / આદેશ:</u></strong><br>
+                    આથી આદેશ કરવામાં આવે છે કે શિક્ષક શ્રી/શ્રીમતી <strong>${applicantName}</strong> ની ${datePhrase} કુલ <strong>${totalDays}</strong> દિવસની <strong>${displayLeaveTitle}</strong> મંજૂર કરવામાં આવે છે.
+                    <div class="approval-sign-row">
+                        ${leftRecHtml}
+                        <div style="text-align:right;">તાલુકા પ્રાથમિક શિક્ષણાધિકારીશ્રીની સહી<br><span style="font-weight:normal; font-size:12.5px;">તા. ${taluka}, જિ. ${district}</span></div>
+                    </div>
+                `;
+            }
+        }
+
+        // ૩ પ્રિન્ટ મોડ: A5 ૧ કોપી (કોરી બાજુ), A5 ૨ કોપી, અથવા ફુલ A4
+        const layoutMode = document.getElementById('input_print_layout').value;
+        const sheet = document.getElementById('print_sheet');
+        const hint = document.getElementById('preview_mode_hint');
+        const pageStyleEl = document.getElementById('dynamic_page_style');
+        const copy2El = document.getElementById('letter_copy_2');
+
+        if (layoutMode === 'a5_double') {
+            sheet.classList.add('mode-a5');
+            hint.innerText = "A4 લેન્ડસ્કેપમાં ૨ A5 પોર્ટ્રેટ કોપી (બાજુ-બાજુમાં) સેટ છે";
+            if (pageStyleEl) pageStyleEl.innerHTML = "@page { size: A4 landscape; margin: 6mm; }";
+            const copy1Html = document.getElementById('letter_copy_1').innerHTML.replace(/\sid="[^"]*"/g, '');
+            copy2El.innerHTML = copy1Html;
+        } else if (layoutMode === 'a5_single') {
+            sheet.classList.add('mode-a5');
+            hint.innerText = "A5 પોર્ટ્રેટ – ૧ કોપી (જમણી બાજુ પ્રિન્ટમાં કોરી રહેશે)";
+            if (pageStyleEl) pageStyleEl.innerHTML = "@page { size: A4 landscape; margin: 6mm; }";
+            copy2El.innerHTML = '<div class="blank-half-placeholder">📄 પ્રિન્ટમાં આ જમણી બાજુ સંપૂર્ણ કોરી રહેશે.<br>(કાપીને બીજી વખત ઉપયોગ કરી શકાય)</div>';
+        } else {
+            sheet.classList.remove('mode-a5');
+            hint.innerText = "એક ફુલ A4 પોર્ટ્રેટ પેજ સેટ છે";
+            if (pageStyleEl) pageStyleEl.innerHTML = "@page { size: A4 portrait; margin: 10mm; }";
+            copy2El.innerHTML = "";
+        }
+    }
+
+    function saveCurrentLeave() {
+        const teacher = document.getElementById('input_applicant_name').value;
+        if (!teacher) {
+            showToast("⚠️ પહેલા સેટઅપ ટેબમાં જઈને શિક્ષકનું નામ ઉમેરો.");
+            return false;
+        }
+
+        const sig = getCurrentFormSignature();
+        if (lastSavedSignature === sig) {
+            showToast("ℹ️ આ અરજી પહેલેથી જ રજિસ્ટરમાં સેવ છે.");
+            return true;
+        }
+
+        const startDateISO = document.getElementById('input_start_date').value;
+        const endDateISO = document.getElementById('input_end_date').value;
+        const leaveType = document.getElementById('input_leave_type').value;
+        const compCategory = leaveType === "વળતર રજા" ? document.getElementById('input_comp_category').value : "";
+
+        const duplicate = appData.history.some(r =>
+            r.teacher === teacher &&
+            r.startDateISO === startDateISO &&
+            r.endDateISO === endDateISO &&
+            r.leaveType === leaveType &&
+            (r.compCategory || "") === compCategory
+        );
+
+        if (duplicate && !confirm("આ જ તારીખ અને પ્રકારની રજા પહેલેથી નોંધાયેલ છે. શું ફરી સેવ કરવી છે?")) {
+            return false;
+        }
+
+        const chargeVal = document.getElementById('input_charge_teacher').value;
+        const record = {
+            id: Date.now().toString(),
+            teacher,
+            leaveType,
+            compCategory,
+            bucket: getLeaveBucket(leaveType, compCategory),
+            startDateISO,
+            endDateISO,
+            totalDays: parseFloat(document.getElementById('input_total_days').value) || 1,
+            reason: document.getElementById('input_reason').value.trim() || "સામાજિક કારણોસર",
+            chargeTeacher: chargeVal === "NONE" ? "-" : chargeVal,
+            year: getActiveAcademicYear(),
+            halfSession: leaveType === "અડધી રજા" ? document.getElementById('input_half_session').value : ""
+        };
+
+        appData.history.push(record);
+        saveAllData();
+        lastSavedSignature = sig;
+        updateLetter();
+        showToast("✅ રજા રજિસ્ટરમાં સુરક્ષિત સેવ થઈ ગઈ!");
+        return true;
+    }
+
+    let isLiveEditMode = false;
+
+    function toggleLiveEdit() {
+        isLiveEditMode = !isLiveEditMode;
+        const copy1 = document.getElementById('letter_copy_1');
+        const btn = document.getElementById('btn_toggle_live_edit');
+        const resetBtn = document.getElementById('btn_reset_live_edit');
+
+        if (isLiveEditMode) {
+            copy1.setAttribute('contenteditable', 'true');
+            copy1.focus();
+            btn.innerText = '✅ એડિટ પૂર્ણ કરો';
+            btn.className = 'btn btn-blue btn-sm';
+            resetBtn.style.display = 'inline-flex';
+            showToast('✏️ હવે તમે પત્રમાં કોઈ પણ જગ્યાએ ક્લિક કરીને સીધો ફેરફાર કરી શકો છો.');
+        } else {
+            copy1.removeAttribute('contenteditable');
+            btn.innerText = '✏️ લાઇવ પ્રિવ્યુ એડિટ કરો';
+            btn.className = 'btn btn-outline btn-sm';
+            syncCopy2FromLiveEdit();
+            showToast('✅ તમારા ફેરફારો પ્રિવ્યુમાં સેટ થઈ ગયા છે.');
+        }
+    }
+
+    function syncCopy2FromLiveEdit() {
+        const layoutMode = document.getElementById('input_print_layout').value;
+        if (layoutMode === 'a5_double') {
+            const copy1Html = document.getElementById('letter_copy_1').innerHTML.replace(/\sid="[^"]*"/g, '');
+            document.getElementById('letter_copy_2').innerHTML = copy1Html;
+        }
+    }
+
+    function resetLiveEdit() {
+        if (isLiveEditMode) {
+            isLiveEditMode = false;
+            document.getElementById('letter_copy_1').removeAttribute('contenteditable');
+            const btn = document.getElementById('btn_toggle_live_edit');
+            btn.innerText = '✏️ લાઇવ પ્રિવ્યુ એડિટ કરો';
+            btn.className = 'btn btn-outline btn-sm';
+        }
+        document.getElementById('btn_reset_live_edit').style.display = 'none';
+        updateLetter();
+        showToast('🔄 પત્ર મૂળ ફોર્મ મુજબ રીસેટ થઈ ગયો.');
+    }
+
+    function printLetterOnly() {
+        if (isLiveEditMode) {
+            document.getElementById('letter_copy_1').removeAttribute('contenteditable');
+            syncCopy2FromLiveEdit();
+        }
+        window.print();
+        if (isLiveEditMode) {
+            document.getElementById('letter_copy_1').setAttribute('contenteditable', 'true');
+        }
+    }
+
+    function saveAndPrint() {
+        const ok = saveCurrentLeave();
+        if (ok) {
+            setTimeout(() => window.print(), 150);
+        }
+    }
+
+    function shareWhatsApp() {
+        const teacher = document.getElementById('input_applicant_name').value;
+        if (!teacher) {
+            showToast("⚠️ શિક્ષકનું નામ પસંદ કરો.");
+            return;
+        }
+        const school = appData.schoolInfo.school || "પ્રાથમિક શાળા";
+        const leaveType = document.getElementById('input_leave_type').value;
+        const compCat = document.getElementById('input_comp_category').value;
+        const displayType = leaveType === "વળતર રજા" ? `વળતર રજા (${compCat})` : leaveType;
+        const startISO = document.getElementById('input_start_date').value;
+        const endISO = document.getElementById('input_end_date').value;
+        const totalDays = document.getElementById('input_total_days').value;
+        const reason = document.getElementById('input_reason').value.trim() || "સામાજિક કારણોસર";
+        const charge = document.getElementById('input_charge_teacher').value;
+        const dateStr = startISO === endISO ? formatDateGuj(startISO) : `${formatDateGuj(startISO)} થી ${formatDateGuj(endISO)}`;
+
+        let msg = `📄 *રજા રિપોર્ટની જાણ*\n`;
+        msg += `🏫 શાળા: ${school}\n`;
+        msg += `👨‍🏫 નામ: ${teacher}\n`;
+        msg += `📌 રજાનો પ્રકાર: ${displayType}\n`;
+        msg += `📅 તારીખ: ${dateStr} (કુલ ${totalDays} દિવસ)\n`;
+        msg += `📝 કારણ: ${reason}\n`;
+        if (charge && charge !== "NONE") {
+            msg += `🤝 વર્ગ ચાર્જ: ${charge}\n`;
+        }
+        msg += `\nકૃપા કરીને રજા મંજૂર કરવા વિનંતી છે. આભાર.`;
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ==========================================
+    // રજિસ્ટર ટેબ (હિસ્ટ્રી અને Excel)
+    // ==========================================
+    function populateHistoryFilters() {
+        const tSel = document.getElementById('filter_teacher');
+        const ySel = document.getElementById('filter_year');
+        const prevT = tSel.value;
+        const prevY = ySel.value;
+
+        const teacherNames = new Set(appData.teachers.map(t => t.name));
+        appData.history.forEach(r => teacherNames.add(r.teacher));
+
+        tSel.innerHTML = `<option value="ALL">-- તમામ શિક્ષકો --</option>` +
+            Array.from(teacherNames).map(n => `<option value="${n}">${n}</option>`).join('');
+        if (prevT && Array.from(tSel.options).some(o => o.value === prevT)) tSel.value = prevT;
+
+        const years = new Set([getActiveAcademicYear()]);
+        appData.history.forEach(r => years.add(r.year));
+
+        ySel.innerHTML = `<option value="ALL">-- તમામ શૈક્ષણિક વર્ષ --</option>` +
+            Array.from(years).sort().reverse().map(y => `<option value="${y}">${y}</option>`).join('');
+        if (prevY && Array.from(ySel.options).some(o => o.value === prevY)) ySel.value = prevY;
+    }
+
+    function getFilteredRecords() {
+        const ft = document.getElementById('filter_teacher').value;
+        const fy = document.getElementById('filter_year').value;
+        const ftype = document.getElementById('filter_type').value;
+
+        return appData.history.filter(r => {
+            if (ft !== "ALL" && r.teacher !== ft) return false;
+            if (fy !== "ALL" && r.year !== fy) return false;
+            if (ftype !== "ALL" && r.leaveType !== ftype) return false;
+            return true;
+        });
+    }
+
+    function renderRegisterTable() {
+        const tbody = document.getElementById('register_table_body');
+        const records = getFilteredRecords();
+
+        if (records.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="9" style="color: var(--muted); padding: 18px;">પસંદ કરેલ ફિલ્ટર મુજબ કોઈ રજા નોંધાયેલ નથી.</td></tr>`;
+            document.getElementById('register_total_summary').innerText = "";
+            return;
+        }
+
+        let totalDaysSum = 0;
+        tbody.innerHTML = records.map((r, i) => {
+            totalDaysSum += parseFloat(r.totalDays) || 0;
+            const typeText = r.leaveType === "વળતર રજા" && r.compCategory
+                ? `${r.leaveType}<br><small style="color:#0f766e;">(${r.compCategory})</small>`
+                : r.leaveType;
+            return `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td style="text-align:left; font-weight:600;">${r.teacher}</td>
+                    <td>${typeText}</td>
+                    <td>${formatDateGuj(r.startDateISO)}</td>
+                    <td>${formatDateGuj(r.endDateISO)}</td>
+                    <td><strong>${r.totalDays}</strong></td>
+                    <td style="text-align:left;">${r.reason}</td>
+                    <td>${r.chargeTeacher}</td>
+                    <td><button class="btn btn-danger btn-sm" onclick="deleteSingleRecord('${r.id}')">🗑️</button></td>
+                </tr>
+            `;
+        }).join('');
+
+        document.getElementById('register_total_summary').innerText =
+            `કુલ એન્ટ્રી: ${records.length} | કુલ રજાના દિવસ: ${totalDaysSum}`;
+    }
+
+    function deleteSingleRecord(id) {
+        if (!confirm("શું આ રજાની એન્ટ્રી ડિલીટ કરવી છે?")) return;
+        appData.history = appData.history.filter(r => r.id !== id);
+        saveAllData();
+        lastSavedSignature = null;
+        renderRegisterTable();
+        updateLetter();
+        showToast("🗑️ એન્ટ્રી ડિલીટ થઈ ગઈ.");
+    }
+
+    function clearFilteredHistory() {
+        const ft = document.getElementById('filter_teacher').value;
+        if (ft === "ALL") {
+            if (!confirm("⚠️ શું તમામ શિક્ષકોની આખી રજા હિસ્ટ્રી ડિલીટ કરવી છે?")) return;
+            appData.history = [];
+        } else {
+            if (!confirm(`⚠️ શું "${ft}" ની તમામ રજા હિસ્ટ્રી ડિલીટ કરવી છે?`)) return;
+            appData.history = appData.history.filter(r => r.teacher !== ft);
+        }
+        saveAllData();
+        lastSavedSignature = null;
+        renderRegisterTable();
+        updateLetter();
+        showToast("🗑️ હિસ્ટ્રી ડિલીટ થઈ ગઈ.");
+    }
+
+    function exportToExcel() {
+        const records = getFilteredRecords();
+        if (records.length === 0) {
+            showToast("⚠️ એક્સપોર્ટ કરવા માટે કોઈ ડેટા નથી.");
+            return;
+        }
+
+        const school = appData.schoolInfo.school || "પ્રાથમિક શાળા";
+        const academicYear = getActiveAcademicYear();
+        const dateTag = new Date().toISOString().split('T')[0];
+
+        const headers = [
+            "ક્રમ",
+            "શિક્ષકનું નામ",
+            "રજાનો પ્રકાર",
+            "તારીખ થી",
+            "તારીખ સુધી",
+            "કુલ દિવસ",
+            "કારણ",
+            "ચાર્જ સંભાળનાર",
+            "શૈક્ષણિક વર્ષ"
+        ];
+
+        const rows = records.map((r, i) => {
+            const typeDisplay = r.leaveType === "વળતર રજા" && r.compCategory
+                ? `${r.leaveType} (${r.compCategory})`
+                : r.leaveType;
+            return [
+                i + 1,
+                r.teacher,
+                typeDisplay,
+                formatDateGuj(r.startDateISO),
+                formatDateGuj(r.endDateISO),
+                parseFloat(r.totalDays) || 0,
+                r.reason,
+                r.chargeTeacher,
+                r.year || academicYear
+            ];
+        });
+
+        // ૧. જો ઓનલાઇન હોય (SheetJS લોડ થયેલ હોય) તો અસલી .xlsx ફાઇલ બનાવો (કોઈ corrupted એરર નહીં આવે)
+        if (typeof XLSX !== 'undefined') {
+            const sheetData = [
+                [`${school} - રજા રજિસ્ટર (શૈક્ષણિક વર્ષ: ${academicYear})`],
+                [],
+                headers,
+                ...rows
+            ];
+
+            const ws = XLSX.utils.aoa_to_sheet(sheetData);
+            ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: headers.length - 1 } }];
+            ws['!cols'] = [
+                { wch: 6 },
+                { wch: 26 },
+                { wch: 24 },
+                { wch: 13 },
+                { wch: 13 },
+                { wch: 10 },
+                { wch: 28 },
+                { wch: 24 },
+                { wch: 14 }
+            ];
+
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "રજા રજિસ્ટર");
+            XLSX.writeFile(wb, `રજા_રજિસ્ટર_${dateTag}.xlsx`);
+            showToast("📥 અસલી Excel (.xlsx) ફાઇલ ડાઉનલોડ થઈ ગઈ!");
+            return;
+        }
+
+        // ૨. ઓફલાઇન ફોલબેક: શુદ્ધ UTF-8 BOM .csv ફાઇલ (જે Excel માં કોઈ પણ એરર વગર ખુલે છે)
+        const escapeCsv = (val) => {
+            const s = String(val ?? "");
+            if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+                return '"' + s.replace(/"/g, '""') + '"';
+            }
+            return s;
+        };
+
+        const csvLines = [
+            headers.map(escapeCsv).join(','),
+            ...rows.map(row => row.map(escapeCsv).join(','))
+        ].join('\r\n');
+
+        const blob = new Blob(['\ufeff' + csvLines], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `રજા_રજિસ્ટર_${dateTag}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("📥 ઓફલાઇન Excel (.csv) ફાઇલ ડાઉનલોડ થઈ ગઈ!");
+    }
+
+    // ==========================================
+    // JSON બેકઅપ અને રીસ્ટોર
+    // ==========================================
+    function downloadBackup() {
+        const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `રજા_સિસ્ટમ_બેકઅપ_${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("⬇️ બેકઅપ ફાઇલ ડાઉનલોડ થઈ ગઈ!");
+    }
+
+    function restoreBackup(inputEl) {
+        const file = inputEl.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (!parsed.schoolInfo || !Array.isArray(parsed.teachers)) {
+                    throw new Error("Invalid format");
+                }
+                appData = { ...appData, ...parsed };
+                saveAllData();
+                loadAllData();
+                showToast("✅ બેકઅપ સફળતાપૂર્વક રીસ્ટોર થઈ ગયો!");
+            } catch (err) {
+                showToast("❌ અમાન્ય બેકઅપ ફાઇલ!");
+            }
+            inputEl.value = "";
+        };
+        reader.readAsText(file);
+    }
+
+    window.onload = loadAllData;
+</script>
+
+</body>
+</html>
