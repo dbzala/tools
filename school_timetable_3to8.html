@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>શાળા સમયપત્રક (૪૫ તાસ) - ધોરણ ૩ થી ૮ | dbzala.blogspot.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-mid: #2563eb;
+      --primary-bg: #eff6ff;
+      --teal: #0f766e;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --border: #cbd5e1;
+      --table-line: #334155;
+      --text: #0f172a;
+      --muted: #64748b;
+      --card: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px rgba(30, 58, 138, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Vadodara', 'Noto Sans Gujarati', 'Shruti', sans-serif;
+      background: linear-gradient(160deg, #e0e7ff 0%, #f1f5f9 45%, #e2e8f0 100%);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 14px;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* Compact Sleek Header */
+    .top-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.22);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .top-banner h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .top-banner p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary-bg);
+      padding-bottom: 6px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .form-group input,
+    .form-group select {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: var(--text);
+      transition: all 0.18s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--primary-mid);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Auto Timing Strip inside Settings */
+    .auto-time-box {
+      background: #f8fafc;
+      border: 1.5px solid #dbeafe;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .auto-time-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .auto-time-header span {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .auto-time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-sm {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+
+    .btn-success {
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.22);
+    }
+    .btn-success:hover { filter: brightness(1.06); }
+
+    .btn-excel {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+    }
+    .btn-excel:hover { filter: brightness(1.06); }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #fff;
+    }
+    .btn-warning:hover { filter: brightness(1.05); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary-mid);
+    }
+    .btn-outline:hover { background: var(--primary-bg); }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border: 1.5px solid #fca5a5;
+    }
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hint-badge {
+      font-size: 0.78rem;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* Subject Counter Pills */
+    .counter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .counter-pill.match {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .counter-pill.mismatch {
+      background: var(--accent-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .counter-pill.extra {
+      background: #ede9fe;
+      border-color: #c4b5fd;
+      color: #5b21b6;
+    }
+
+    .counter-pill .count-num {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 0 7px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    /* Printable Sheet Area */
+    .sheet-wrapper {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      border: 1px solid #cbd5e1;
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+    }
+
+    .sheet-header {
+      text-align: center;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .sheet-line-1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .sheet-line-1 .udise-tag {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-left: 10px;
+    }
+
+    .sheet-line-2 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .sheet-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      padding: 6px 14px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Timetable Table - border-collapse: separate prevents missing lines in PDF/Print */
+    table.tt-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      min-width: 840px;
+      border-top: 1px solid var(--table-line);
+      border-left: 1px solid var(--table-line);
+    }
+
+    table.tt-table th,
+    table.tt-table td {
+      border-right: 1px solid var(--table-line);
+      border-bottom: 1px solid var(--table-line);
+      text-align: center;
+      vertical-align: middle;
+      padding: 5px 4px;
+    }
+
+    table.tt-table thead th {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 8px 4px;
+    }
+
+    table.tt-table th.col-tas { width: 86px; }
+    table.tt-table th.col-time { width: 128px; }
+
+    table.tt-table td.tas-cell {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.88rem;
+    }
+
+    table.tt-table td.time-cell {
+      background-color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    table.tt-table td.time-cell:hover {
+      background-color: #dbeafe;
+    }
+
+    table.tt-table td.period-cell {
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+      height: 46px;
+      position: relative;
+      user-select: none;
+    }
+
+    table.tt-table td.period-cell:hover {
+      box-shadow: inset 0 0 0 2px var(--primary-mid);
+    }
+
+    table.tt-table td.period-cell.swap-selected {
+      box-shadow: inset 0 0 0 3px #d97706 !important;
+      background-color: #fef3c7 !important;
+    }
+
+    table.tt-table td.off-cell {
+      background: repeating-linear-gradient(
+        -45deg,
+        #f1f5f9,
+        #f1f5f9 6px,
+        #e2e8f0 6px,
+        #e2e8f0 12px
+      );
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: default;
+    }
+
+    /* Prayer & Recess Rows */
+    .prayer-row td {
+      background-color: #e0f2fe !important;
+      color: #0369a1 !important;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 4px !important;
+    }
+
+    .recess-small-row td {
+      background-color: #fef9c3 !important;
+      color: #854d0e !important;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 4px !important;
+    }
+
+    .recess-big-row td {
+      background-color: #ffedd5 !important;
+      color: #9a3412 !important;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 4px !important;
+    }
+
+    .slot-time-click {
+      cursor: pointer;
+      font-size: 0.78rem !important;
+    }
+
+    .subj-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .teacher-name {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #475569;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Pastel Subject Colors */
+    .c-guj { background-color: #eff6ff; }
+    .c-mat { background-color: #fef2f2; }
+    .c-env { background-color: #f0fdf4; }
+    .c-eng { background-color: #faf5ff; }
+    .c-hin { background-color: #fff7ed; }
+    .c-san { background-color: #fdf4ff; }
+    .c-sci { background-color: #ecfeff; }
+    .c-ss  { background-color: #fefce8; }
+    .c-pt  { background-color: #d1fae5; }
+    .c-art { background-color: #fce7f3; }
+    .c-mus { background-color: #e0e7ff; }
+    .c-wrk { background-color: #ffedd5; }
+    .c-lib { background-color: #f3e8ff; }
+    .c-ext { background-color: #fef9c3; }
+
+    /* Bottom Printable Area */
+    .sheet-bottom {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Summary Table - border-collapse: separate for uniform PDF lines */
+    .summary-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.78rem;
+      border-top: 1px solid var(--table-line);
+      border-left: 1px solid var(--table-line);
+    }
+
+    .summary-table th,
+    .summary-table td {
+      border-right: 1px solid var(--table-line);
+      border-bottom: 1px solid var(--table-line);
+      padding: 3px 5px;
+      text-align: center;
+    }
+
+    .summary-table th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .circular-note {
+      background-color: #fef9c3;
+      border: 1px solid #d97706;
+      color: #991b1b;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: center;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .sign-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 26px;
+      padding: 0 24px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .sign-box {
+      text-align: center;
+      min-width: 165px;
+      border-top: 1px solid #334155;
+      padding-top: 4px;
+    }
+
+    .print-credit {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .app-footer {
+      text-align: center;
+      margin-top: 14px;
+      padding: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .app-footer a {
+      color: var(--primary-mid);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 450px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-box.wide { max-width: 820px; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.06rem;
+      color: var(--primary);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .ref-table th, .ref-table td {
+      border: 1px solid #64748b;
+      padding: 5px 6px;
+      text-align: center;
+    }
+    .ref-table th {
+      background: var(--primary);
+      color: #fff;
+    }
+    .ref-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Print Styles - Crisp Uniform Borders & Single-Page A4 Landscape */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 6mm 7.5mm;
+      }
+
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print { display: none !important; }
+
+      .app-container {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      .sheet-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .sheet-header {
+        margin-bottom: 4px;
+        padding-bottom: 3px;
+        border-bottom: 1.5pt solid #1e3a8a !important;
+      }
+
+      .sheet-line-1 { font-size: 14.5pt; }
+      .sheet-line-1 .udise-tag { font-size: 11pt; }
+      .sheet-line-2 { font-size: 10pt; }
+
+      .sheet-meta-bar {
+        background: #eff6ff !important;
+        border: 0.75pt solid #1e3a8a !important;
+        padding: 3px 10px;
+        margin-bottom: 5px;
+        font-size: 9pt;
+      }
+
+      table.tt-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        border-top: 0.8pt solid #1e293b !important;
+        border-left: 0.8pt solid #1e293b !important;
+      }
+
+      table.tt-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      table.tt-table th,
+      table.tt-table td {
+        border-top: none !important;
+        border-left: none !important;
+        border-right: 0.8pt solid #1e293b !important;
+        border-bottom: 0.8pt solid #1e293b !important;
+      }
+
+      table.tt-table thead th {
+        background-color: #1e3a8a !important;
+        color: #ffffff !important;
+        font-size: 9pt;
+        padding: 4px 3px;
+      }
+
+      table.tt-table td.period-cell {
+        height: 29px;
+        padding: 2px;
+      }
+
+      table.tt-table td.off-cell {
+        background: #f1f5f9 !important;
+        color: #475569 !important;
+      }
+
+      .subj-name { font-size: 8.6pt; }
+      .teacher-name { font-size: 7pt; }
+      table.tt-table td.time-cell { font-size: 7.2pt; }
+      table.tt-table td.tas-cell { font-size: 8.2pt; }
+
+      .prayer-row td,
+      .recess-small-row td,
+      .recess-big-row td {
+        font-size: 7.8pt;
+        padding: 2px 3px !important;
+      }
+
+      .slot-time-click { font-size: 7.2pt !important; }
+
+      .sheet-bottom {
+        margin-top: 5px;
+        gap: 4px;
+      }
+
+      .summary-table {
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        border-top: 0.75pt solid #1e293b !important;
+        border-left: 0.75pt solid #1e293b !important;
+        font-size: 7.3pt;
+      }
+
+      .summary-table th,
+      .summary-table td {
+        border-top: none !important;
+        border-left: none !important;
+        border-right: 0.75pt solid #1e293b !important;
+        border-bottom: 0.75pt solid #1e293b !important;
+        padding: 2px 3px;
+      }
+
+      .circular-note {
+        font-size: 8pt;
+        padding: 2.5px 8px;
+        border: 0.75pt solid #b45309 !important;
+      }
+
+      .sign-row {
+        margin-top: 18px;
+        font-size: 8.8pt;
+      }
+
+      .sign-box {
+        border-top: 0.75pt solid #1e293b !important;
+      }
+
+      .print-credit { font-size: 7.5pt; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 8px; }
+      .top-banner { padding: 14px; }
+      .top-banner h1 { font-size: 1.15rem; }
+      .sheet-wrapper { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Header Banner -->
+    <div class="top-banner no-print">
+      <div class="brand-block">
+        <div class="brand-icon">📅</div>
+        <div>
+          <h1>શાળા સમયપત્રક (ટાઇમટેબલ) — ૪૫ તાસ</h1>
+          <p>પ્રાર્થના + ૮ તાસ + નાની/મોટી રિસેસ ઓટો ગણતરી | ધોરણ ૩ થી ૮ | A4 લેન્ડસ્કેપ PDF & Excel</p>
+        </div>
+      </div>
+      <div class="banner-actions">
+        <button class="btn btn-light" onclick="openRefModal()">📋 પરિપત્ર કોષ્ટક</button>
+        <button class="btn btn-light" onclick="openTimeModal()">⏰ સમય એડિટ</button>
+      </div>
+    </div>
+
+    <!-- School, Class & Auto-Timing Card -->
+    <div class="card no-print">
+      <div class="card-title">
+        <span>⚙️ ૧. શાળા, વર્ગ અને સમયનું સેટિંગ</span>
+        <span class="hint-badge">✓ તમામ વિગતો ઓટો-સેવ થાય છે</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group" style="grid-column: span 2;">
+          <label for="schoolName">શાળાનું નામ (ટાઇટલ લાઇન ૧)</label>
+          <input type="text" id="schoolName" placeholder="દા.ત. શ્રી પ્રાથમિક શાળા..." oninput="syncHeader()">
+        </div>
+        <div class="form-group">
+          <label for="udiseCode">ડાયસ કોડ (UDISE)</label>
+          <input type="text" id="udiseCode" placeholder="દા.ત. 2422..." maxlength="15" oninput="syncHeader()">
+        </div>
+        <div class="form-group">
+          <label for="villageName">ગામનું નામ (લાઇન ૨)</label>
+          <input type="text" id="villageName" placeholder="ગામનું નામ" oninput="syncHeader()">
+        </div>
+        <div class="form-group">
+          <label for="talukaName">તાલુકો (લાઇન ૨)</label>
+          <input type="text" id="talukaName" placeholder="તાલુકાનું નામ" oninput="syncHeader()">
+        </div>
+        <div class="form-group">
+          <label for="districtName">જિલ્લો (લાઇન ૨)</label>
+          <input type="text" id="districtName" placeholder="જિલ્લાનું નામ" oninput="syncHeader()">
+        </div>
+        <div class="form-group">
+          <label for="stdSelect">ધોરણ પસંદ કરો</label>
+          <select id="stdSelect" onchange="onClassContextChange()">
+            <option value="3">ધોરણ ૩</option>
+            <option value="4">ધોરણ ૪</option>
+            <option value="5">ધોરણ ૫</option>
+            <option value="6">ધોરણ ૬</option>
+            <option value="7">ધોરણ ૭</option>
+            <option value="8">ધોરણ ૮</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="divSelect">વર્ગ (Division)</label>
+          <select id="divSelect" onchange="onClassContextChange()">
+            <option value="અ">વર્ગ - અ</option>
+            <option value="બ">વર્ગ - બ</option>
+            <option value="ક">વર્ગ - ક</option>
+            <option value="ડ">વર્ગ - ડ</option>
+            <option value="">(વર્ગ વગર)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="semSelect">સત્ર (Semester)</label>
+          <select id="semSelect" onchange="onClassContextChange()">
+            <option value="1">પ્રથમ સત્ર</option>
+            <option value="2">દ્વિતીય સત્ર</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="acadYear">શૈક્ષણિક વર્ષ</label>
+          <input type="text" id="acadYear" value="૨૦૨૬-૨૭" oninput="syncHeader()">
+        </div>
+        <div class="form-group">
+          <label for="classTeacher">વર્ગશિક્ષકનું નામ</label>
+          <input type="text" id="classTeacher" placeholder="શિક્ષકનું નામ (વૈકલ્પિક)" oninput="syncHeader()">
+        </div>
+      </div>
+
+      <!-- Auto Time Calculator Box -->
+      <div class="auto-time-box">
+        <div class="auto-time-header">
+          <span>⏰ ઓટો સમય સેટિંગ (પ્રાર્થના ➔ ૨ તાસ ➔ નાની રિસેસ ૧ ➔ ૨ તાસ ➔ મોટી રિસેસ ➔ ૨ તાસ ➔ નાની રિસેસ ૨ ➔ ૨ તાસ)</span>
+          <button class="btn btn-outline btn-sm" onclick="openTimeModal()">✏️ મેન્યુઅલ સમય ફેરફાર</button>
+        </div>
+        <div class="auto-time-grid">
+          <div class="form-group">
+            <label for="regStartTime">સોમ-શુક્ર પ્રાર્થના શરૂ સમય</label>
+            <input type="time" id="regStartTime" value="11:00" onchange="recalculateAllTimings(true)">
+          </div>
+          <div class="form-group">
+            <label for="prayerMin">પ્રાર્થના સમય (મિનિટ)</label>
+            <input type="number" id="prayerMin" value="20" min="0" max="60" onchange="recalculateAllTimings(true)">
+          </div>
+          <div class="form-group">
+            <label for="periodDuration">એક તાસ (મિનિટ)</label>
+            <input type="number" id="periodDuration" value="35" min="15" max="90" onchange="recalculateAllTimings(true)">
+          </div>
+          <div class="form-group">
+            <label for="smallRecess1Min">નાની રિસેસ ૧ (૨ તાસ પછી, મિ.)</label>
+            <input type="number" id="smallRecess1Min" value="10" min="0" max="45" onchange="recalculateAllTimings(true)">
+          </div>
+          <div class="form-group">
+            <label for="bigRecessMin">મોટી રિસેસ (૪ તાસ પછી, મિ.)</label>
+            <input type="number" id="bigRecessMin" value="40" min="0" max="90" onchange="recalculateAllTimings(true)">
+          </div>
+          <div class="form-group">
+            <label for="smallRecess2Min">નાની રિસેસ ૨ (૬ તાસ પછી, મિ.)</label>
+            <input type="number" id="smallRecess2Min" value="10" min="0" max="45" onchange="recalculateAllTimings(true)">
+          </div>
+          <div class="form-group">
+            <label for="satStartTime">શનિવાર પ્રાર્થના શરૂ સમય</label>
+            <input type="time" id="satStartTime" value="07:30" onchange="recalculateAllTimings(true)">
+          </div>
+          <div class="form-group">
+            <label for="satRecessMin">શનિવાર રિસેસ (૨ તાસ પછી, મિ.)</label>
+            <input type="number" id="satRecessMin" value="20" min="0" max="60" onchange="recalculateAllTimings(true)">
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-group">
+          <button class="btn btn-primary" onclick="generateTimetable(false)">⚡ ટાઇમટેબલ જનરેટ કરો</button>
+          <button class="btn btn-warning" onclick="generateTimetable(true)">🔀 નવી ગોઠવણી</button>
+          <button class="btn btn-outline" id="swapModeBtn" onclick="toggleSwapMode()">🔁 અદલાબદલી મોડ: બંધ</button>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-success" onclick="downloadPDF()">🖨️ PDF / પ્રિન્ટ (A4 લેન્ડસ્કેપ)</button>
+          <button class="btn btn-excel" onclick="downloadExcel()">📊 Excel ડાઉનલોડ (.xls)</button>
+          <button class="btn btn-danger-outline" onclick="resetCurrentTimetable()">🗑️ રીસેટ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Subject Allocation Status -->
+    <div class="card no-print" style="padding: 13px 18px;">
+      <div class="card-title" style="margin-bottom: 8px; padding-bottom: 5px;">
+        <span>📊 ૨. વિષયવાર તાસ ગણતરી (કુલ ૪૫ તાસ)</span>
+        <span style="font-size: 0.78rem; font-weight: 500; color: var(--muted);">
+          કોઈપણ ખાના પર ક્લિક કરીને વિષય કે શિક્ષકનું નામ બદલી શકાશે
+        </span>
+      </div>
+      <div id="counterStrip" class="counter-strip"></div>
+    </div>
+
+    <!-- Printable Timetable Sheet -->
+    <div class="sheet-wrapper" id="printableSheet">
+      <div class="sheet-header">
+        <div class="sheet-line-1">
+          <span id="viewSchoolName">શાળાનું નામ</span>
+          <span class="udise-tag" id="viewUdise"></span>
+        </div>
+        <div class="sheet-line-2" id="viewLocation">
+          ગામ: ________ &nbsp;|&nbsp; તાલુકો: ________ &nbsp;|&nbsp; જિલ્લો: ________
+        </div>
+      </div>
+
+      <div class="sheet-meta-bar">
+        <span id="viewStdDiv">ધોરણ: ૩ | વર્ગ: અ</span>
+        <span id="viewSem">પ્રથમ સત્ર (શૈક્ષણિક વર્ષ: ૨૦૨૬-૨૭)</span>
+        <span id="viewTeacher">વર્ગશિક્ષક: ________</span>
+        <span>કુલ અઠવાડિક તાસ: ૪૫</span>
+      </div>
+
+      <table class="tt-table" id="timetableGrid">
+        <thead>
+          <tr>
+            <th class="col-tas">તાસ</th>
+            <th class="col-time">સમય (સોમ-શુક્ર)<br><small style="font-weight:400;">[શનિવારનો સમય]</small></th>
+            <th>સોમવાર</th>
+            <th>મંગળવાર</th>
+            <th>બુધવાર</th>
+            <th>ગુરુવાર</th>
+            <th>શુક્રવાર</th>
+            <th>શનિવાર</th>
+          </tr>
+        </thead>
+        <tbody id="ttBody"></tbody>
+      </table>
+
+      <div class="sheet-bottom">
+        <table class="summary-table" id="printSummaryTable"></table>
+        <!-- Shown ONLY for Standards 6 to 8 -->
+        <div class="circular-note" id="circularNoteBox" style="display: none;">
+          નોંધ: ઉપરોક્ત તાસ ફાળવણીમાં કોમ્પ્યુટરનો ૧ અને શ્રીમદ ભગવદગીતાનો ૧ તાસ શિક્ષકે પોતાની અનુકૂળતા મુજબ ઉમેરવાનો રહેશે.
+        </div>
+        <div class="sign-row">
+          <div class="sign-box">વર્ગશિક્ષકની સહી</div>
+          <div class="print-credit">તૈયાર કરનાર: dbzala.blogspot.com</div>
+          <div class="sign-box">આચાર્યશ્રીની સહી અને સિક્કો</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Footer -->
+    <div class="app-footer no-print">
+      તૈયાર કરનાર: <a href="https://dbzala.blogspot.com" target="_blank" rel="noopener">dbzala.blogspot.com</a>
+    </div>
+
+  </div>
+
+  <!-- Edit Cell Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="editModalTitle">તાસ એડિટ કરો</h3>
+        <button class="close-btn" onclick="closeModal('editModal')">&times;</button>
+      </div>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label for="editSubjectSelect">વિષય પસંદ કરો</label>
+        <select id="editSubjectSelect" onchange="onSubjectSelectChange()"></select>
+      </div>
+      <div class="form-group" id="customSubjGroup" style="margin-bottom: 12px; display: none;">
+        <label for="editCustomSubject">અન્ય વિષયનું નામ લખો</label>
+        <input type="text" id="editCustomSubject" placeholder="દા.ત. કોમ્પ્યુટર / પ્રાર્થના / પ્રોજેક્ટ">
+      </div>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label for="editTeacherInput">શિક્ષકનું નામ / ટૂંકું નામ (વૈકલ્પિક)</label>
+        <input type="text" id="editTeacherInput" placeholder="દા.ત. શ્રી પટેલ સાહેબ / D.B.Z.">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('editModal')">રદ કરો</button>
+        <button class="btn btn-primary" onclick="saveCellEdit()">✔️ સાચવો</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Edit Timing Modal -->
+  <div class="modal-backdrop" id="timeModal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3>⏰ પ્રાર્થના, તાસ અને રિસેસનો મેન્યુઅલ સમય એડિટ કરો</h3>
+        <button class="close-btn" onclick="closeModal('timeModal')">&times;</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+        નોંધ: ડેશબોર્ડ પર પ્રાર્થના શરૂ સમય કે મિનિટ બદલતા બધા તાસ ઓટોમેટિક ગણાઈ જાય છે. અહીંથી કોઈ ચોક્કસ તાસ કે રિસેસનો સમય અલગથી એડિટ કરી શકો છો.
+      </p>
+      <div id="timeFieldsContainer" style="display: grid; gap: 8px;"></div>
+      <div class="modal-actions">
+        <button class="btn btn-danger-outline" onclick="resetDefaultTimes()">ડિફોલ્ટ સમય (૧૧:૦૦ થી ૦૫:૦૦)</button>
+        <button class="btn btn-outline" onclick="closeModal('timeModal')">બંધ કરો</button>
+        <button class="btn btn-primary" onclick="saveTimings()">✔️ સમય સાચવો</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reference Circular Modal -->
+  <div class="modal-backdrop" id="refModal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3>📋 નવા પરિપત્ર મુજબ વર્ગીકૃત તાસ ફાળવણી (કુલ ૪૫ તાસ)</h3>
+        <button class="close-btn" onclick="closeModal('refModal')">&times;</button>
+      </div>
+
+      <h4 style="color: var(--primary); margin-bottom: 6px;">ધોરણ ૩ થી ૫ (સહઅભ્યાસિક ૮ તાસ: શા.શિ. ૨, ચિત્ર ૨, સંગીત ૨, કાર્યાનુભવ ૨)</h4>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th rowspan="2">વિષય</th>
+            <th colspan="2">ધોરણ ૩</th>
+            <th colspan="2">ધોરણ ૪</th>
+            <th colspan="2">ધોરણ ૫</th>
+          </tr>
+          <tr>
+            <th>પ્રથમ સત્ર</th><th>દ્વિતીય સત્ર</th>
+            <th>પ્રથમ સત્ર</th><th>દ્વિતીય સત્ર</th>
+            <th>પ્રથમ સત્ર</th><th>દ્વિતીય સત્ર</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ગુજરાતી</td><td>૧૨</td><td>૧૨</td><td>૧૨</td><td>૧૧</td><td>૧૦</td><td>૧૦</td></tr>
+          <tr><td>ગણિત</td><td>૧૨</td><td>૧૨</td><td>૧૨</td><td>૧૧</td><td>૧૦</td><td>૧૦</td></tr>
+          <tr><td>પર્યાવરણ</td><td>૧૦</td><td>૧૦</td><td>૧૦</td><td>૧૦</td><td>૮</td><td>૮</td></tr>
+          <tr><td>અંગ્રેજી</td><td>૩</td><td>૩</td><td>૩</td><td>૩</td><td>૫</td><td>૫</td></tr>
+          <tr><td>હિન્દી</td><td>૦</td><td>૦</td><td>૦</td><td>૨</td><td>૪</td><td>૪</td></tr>
+          <tr><td>શા.શિ. (કુલ ૮ માંથી)</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td></tr>
+          <tr><td>ચિત્ર (કુલ ૮ માંથી)</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td></tr>
+          <tr><td>સંગીત (કુલ ૮ માંથી)</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td></tr>
+          <tr><td>કાર્યાનુભવ (કુલ ૮ માંથી)</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td><td>૨</td></tr>
+          <tr style="font-weight:700; background:#e2e8f0;"><td>કુલ</td><td>૪૫</td><td>૪૫</td><td>૪૫</td><td>૪૫</td><td>૪૫</td><td>૪૫</td></tr>
+        </tbody>
+      </table>
+
+      <h4 style="color: var(--primary); margin-bottom: 6px;">ધોરણ ૬ થી ૮ (ચિત્ર ૧, સંગીત ૧, કાર્યાનુભવ ૧ = ૩ તાસ + પુસ્તકાલય ૧ તાસ)</h4>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>વિષય</th>
+            <th>ધોરણ ૬ (પ્રથમ / દ્વિતીય સત્ર)</th>
+            <th>ધોરણ ૭ (પ્રથમ / દ્વિતીય સત્ર)</th>
+            <th>ધોરણ ૮ (પ્રથમ / દ્વિતીય સત્ર)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ગુજરાતી</td><td>૭</td><td>૭</td><td>૭</td></tr>
+          <tr><td>હિન્દી</td><td>૫</td><td>૫</td><td>૫</td></tr>
+          <tr><td>અંગ્રેજી</td><td>૬</td><td>૬</td><td>૬</td></tr>
+          <tr><td>સંસ્કૃત</td><td>૨</td><td>૨</td><td>૨</td></tr>
+          <tr><td>ગણિત</td><td>૭</td><td>૭</td><td>૭</td></tr>
+          <tr><td>વિજ્ઞાન</td><td>૬</td><td>૬</td><td>૬</td></tr>
+          <tr><td>સામાજિક વિજ્ઞાન</td><td>૬</td><td>૬</td><td>૬</td></tr>
+          <tr><td>શા.શિ.</td><td>૨</td><td>૨</td><td>૨</td></tr>
+          <tr><td>ચિત્ર (કુલ ૩ માંથી)</td><td>૧</td><td>૧</td><td>૧</td></tr>
+          <tr><td>સંગીત (કુલ ૩ માંથી)</td><td>૧</td><td>૧</td><td>૧</td></tr>
+          <tr><td>કાર્યાનુભવ (કુલ ૩ માંથી)</td><td>૧</td><td>૧</td><td>૧</td></tr>
+          <tr><td>પુસ્તકાલય</td><td>૧</td><td>૧</td><td>૧</td></tr>
+          <tr style="font-weight:700; background:#e2e8f0;"><td>કુલ</td><td>૪૫</td><td>૪૫</td><td>૪૫</td></tr>
+        </tbody>
+      </table>
+
+      <div class="circular-note">
+        નોંધ (માત્ર ધોરણ ૬ થી ૮ માટે): ઉપરોક્ત તાસ ફાળવણીમાં કોમ્પ્યુટરનો ૧ અને શ્રીમદ ભગવદગીતાનો ૧ તાસ શિક્ષકે પોતાની અનુકૂળતા મુજબ ઉમેરવાનો રહેશે.
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // 1. Classified Official Period Allocation (Strictly 45)
+    // =========================================================
+    const STD_6_8_SEM = {
+      'ગુજરાતી': 7,
+      'હિન્દી': 5,
+      'અંગ્રેજી': 6,
+      'સંસ્કૃત': 2,
+      'ગણિત': 7,
+      'વિજ્ઞાન': 6,
+      'સામાજિક વિજ્ઞાન': 6,
+      'શા.શિ.': 2,
+      'ચિત્ર': 1,
+      'સંગીત': 1,
+      'કાર્યાનુભવ': 1,
+      'પુસ્તકાલય': 1
+    };
+
+    const ALLOCATIONS = {
+      '3': {
+        '1': {
+          'ગુજરાતી': 12, 'ગણિત': 12, 'પર્યાવરણ': 10, 'અંગ્રેજી': 3,
+          'શા.શિ.': 2, 'ચિત્ર': 2, 'સંગીત': 2, 'કાર્યાનુભવ': 2
+        },
+        '2': {
+          'ગુજરાતી': 12, 'ગણિત': 12, 'પર્યાવરણ': 10, 'અંગ્રેજી': 3,
+          'શા.શિ.': 2, 'ચિત્ર': 2, 'સંગીત': 2, 'કાર્યાનુભવ': 2
+        }
+      },
+      '4': {
+        '1': {
+          'ગુજરાતી': 12, 'ગણિત': 12, 'પર્યાવરણ': 10, 'અંગ્રેજી': 3,
+          'શા.શિ.': 2, 'ચિત્ર': 2, 'સંગીત': 2, 'કાર્યાનુભવ': 2
+        },
+        '2': {
+          'ગુજરાતી': 11, 'ગણિત': 11, 'પર્યાવરણ': 10, 'અંગ્રેજી': 3, 'હિન્દી': 2,
+          'શા.શિ.': 2, 'ચિત્ર': 2, 'સંગીત': 2, 'કાર્યાનુભવ': 2
+        }
+      },
+      '5': {
+        '1': {
+          'ગુજરાતી': 10, 'ગણિત': 10, 'પર્યાવરણ': 8, 'અંગ્રેજી': 5, 'હિન્દી': 4,
+          'શા.શિ.': 2, 'ચિત્ર': 2, 'સંગીત': 2, 'કાર્યાનુભવ': 2
+        },
+        '2': {
+          'ગુજરાતી': 10, 'ગણિત': 10, 'પર્યાવરણ': 8, 'અંગ્રેજી': 5, 'હિન્દી': 4,
+          'શા.શિ.': 2, 'ચિત્ર': 2, 'સંગીત': 2, 'કાર્યાનુભવ': 2
+        }
+      },
+      '6': { '1': { ...STD_6_8_SEM }, '2': { ...STD_6_8_SEM } },
+      '7': { '1': { ...STD_6_8_SEM }, '2': { ...STD_6_8_SEM } },
+      '8': { '1': { ...STD_6_8_SEM }, '2': { ...STD_6_8_SEM } }
+    };
+
+    const EXTRA_SUBJECTS_6_TO_8 = ['કોમ્પ્યુટર', 'શ્રીમદ ભગવદગીતા'];
+    const DAYS = ['સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર'];
+    const DAY_PERIOD_LIMITS = [8, 8, 8, 8, 8, 5];
+
+    const DEFAULT_TIME_CONFIG = {
+      regStart: '11:00',
+      prayerMin: 20,
+      periodMin: 35,
+      smallRecess1Min: 10,
+      bigRecessMin: 40,
+      smallRecess2Min: 10,
+      satStart: '07:30',
+      satRecessMin: 20
+    };
+
+    const GUJ_DIGITS = ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'];
+    function toGujNum(n) {
+      return String(n).replace(/\d/g, d => GUJ_DIGITS[Number(d)]);
+    }
+
+    function parseTimeToMinutes(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return 660;
+      const [h, m] = hhmm.split(':').map(Number);
+      return (isNaN(h) ? 11 : h) * 60 + (isNaN(m) ? 0 : m);
+    }
+
+    function formatTimeGuj12(totalMins) {
+      let h24 = Math.floor(totalMins / 60) % 24;
+      let m = totalMins % 60;
+      let h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      const hh = String(h12).padStart(2, '0');
+      const mm = String(m).padStart(2, '0');
+      return `${toGujNum(hh)}:${toGujNum(mm)}`;
+    }
+
+    function computeTimingsFromConfig(cfg) {
+      const prayDur = Math.max(0, Number(cfg.prayerMin) || 0);
+      const pDur = Math.max(10, Number(cfg.periodMin) || 35);
+      const smallRec1 = Math.max(0, Number(cfg.smallRecess1Min) || 0);
+      const bigRec = Math.max(0, Number(cfg.bigRecessMin) || 0);
+      const smallRec2 = Math.max(0, Number(cfg.smallRecess2Min) || 0);
+      const satRec = Math.max(0, Number(cfg.satRecessMin) || 0);
+
+      let regCursor = parseTimeToMinutes(cfg.regStart || '11:00');
+      let satCursor = parseTimeToMinutes(cfg.satStart || '07:30');
+
+      const prayer = { regular: '', sat: '' };
+      if (prayDur > 0) {
+        prayer.regular = `${formatTimeGuj12(regCursor)} થી ${formatTimeGuj12(regCursor + prayDur)}`;
+        regCursor += prayDur;
+
+        prayer.sat = `${formatTimeGuj12(satCursor)} થી ${formatTimeGuj12(satCursor + prayDur)}`;
+        satCursor += prayDur;
+      }
+
+      const periods = [];
+      const recessAfter2 = { regular: '', sat: '' };
+      const recessAfter4 = { regular: '', sat: '-' };
+      const recessAfter6 = { regular: '', sat: '-' };
+
+      for (let i = 0; i < 8; i++) {
+        // Regular Mon-Fri
+        const regFrom = regCursor;
+        const regTo = regCursor + pDur;
+        regCursor = regTo;
+
+        if (i === 1 && smallRec1 > 0) {
+          recessAfter2.regular = `${formatTimeGuj12(regCursor)} થી ${formatTimeGuj12(regCursor + smallRec1)}`;
+          regCursor += smallRec1;
+        }
+        if (i === 3 && bigRec > 0) {
+          recessAfter4.regular = `${formatTimeGuj12(regCursor)} થી ${formatTimeGuj12(regCursor + bigRec)}`;
+          regCursor += bigRec;
+        }
+        if (i === 5 && smallRec2 > 0) {
+          recessAfter6.regular = `${formatTimeGuj12(regCursor)} થી ${formatTimeGuj12(regCursor + smallRec2)}`;
+          regCursor += smallRec2;
+        }
+
+        // Saturday (5 periods, recess after period 2)
+        let satStr = '-';
+        if (i < 5) {
+          const satFrom = satCursor;
+          const satTo = satCursor + pDur;
+          satStr = `${formatTimeGuj12(satFrom)} થી ${formatTimeGuj12(satTo)}`;
+          satCursor = satTo;
+          if (i === 1 && satRec > 0) {
+            recessAfter2.sat = `${formatTimeGuj12(satCursor)} થી ${formatTimeGuj12(satCursor + satRec)}`;
+            satCursor += satRec;
+          }
+        }
+
+        periods.push({
+          num: i + 1,
+          regular: `${formatTimeGuj12(regFrom)} થી ${formatTimeGuj12(regTo)}`,
+          sat: satStr
+        });
+      }
+
+      return {
+        prayer,
+        periods,
+        recessAfter2,
+        recessAfter4,
+        recessAfter6
+      };
+    }
+
+    function getSubjectClass(subj) {
+      if (!subj) return '';
+      if (subj.includes('ગુજરાતી')) return 'c-guj';
+      if (subj.includes('ગણિત')) return 'c-mat';
+      if (subj.includes('પર્યાવરણ')) return 'c-env';
+      if (subj.includes('અંગ્રેજી')) return 'c-eng';
+      if (subj.includes('હિન્દી')) return 'c-hin';
+      if (subj.includes('સંસ્કૃત')) return 'c-san';
+      if (subj.includes('વિજ્ઞાન') && !subj.includes('સામાજિક')) return 'c-sci';
+      if (subj.includes('સામાજિક')) return 'c-ss';
+      if (subj.includes('શા.શિ')) return 'c-pt';
+      if (subj.includes('ચિત્ર')) return 'c-art';
+      if (subj.includes('સંગીત')) return 'c-mus';
+      if (subj.includes('કાર્યાનુભવ')) return 'c-wrk';
+      if (subj.includes('પુસ્તકાલય')) return 'c-lib';
+      return 'c-ext';
+    }
+
+    // =========================================================
+    // 2. State Management & LocalStorage
+    // =========================================================
+    const STORAGE_KEY = 'guj_school_tt_45_v5';
+
+    let appState = {
+      school: {
+        name: '',
+        udise: '',
+        village: '',
+        taluka: '',
+        district: '',
+        acadYear: '૨૦૨૬-૨૭'
+      },
+      timeConfig: { ...DEFAULT_TIME_CONFIG },
+      timings: computeTimingsFromConfig(DEFAULT_TIME_CONFIG),
+      timetables: {}
+    };
+
+    let swapMode = false;
+    let swapSource = null;
+    let editingCell = null;
+
+    function loadState() {
+      try {
+        const rawV5 = localStorage.getItem(STORAGE_KEY);
+        if (rawV5) {
+          const parsed = JSON.parse(rawV5);
+          if (parsed.school) appState.school = { ...appState.school, ...parsed.school };
+          if (parsed.timeConfig) appState.timeConfig = { ...DEFAULT_TIME_CONFIG, ...parsed.timeConfig };
+          if (parsed.timings && parsed.timings.recessAfter2 && typeof parsed.timings.recessAfter2 === 'object') {
+            appState.timings = parsed.timings;
+          } else {
+            appState.timings = computeTimingsFromConfig(appState.timeConfig);
+          }
+          if (parsed.timetables) appState.timetables = parsed.timetables;
+        } else {
+          const oldRaw = localStorage.getItem('guj_school_tt_45_v4')
+            || localStorage.getItem('guj_school_tt_45_v3')
+            || localStorage.getItem('guj_school_tt_45_v2')
+            || localStorage.getItem('guj_school_tt_45_v1');
+          if (oldRaw) {
+            const oldParsed = JSON.parse(oldRaw);
+            if (oldParsed.school) appState.school = { ...appState.school, ...oldParsed.school };
+            if (oldParsed.timetables && (localStorage.getItem('guj_school_tt_45_v4') || localStorage.getItem('guj_school_tt_45_v3') || localStorage.getItem('guj_school_tt_45_v2'))) {
+              appState.timetables = oldParsed.timetables;
+            }
+          }
+          appState.timings = computeTimingsFromConfig(appState.timeConfig);
+        }
+      } catch (e) {
+        console.warn('LocalStorage load failed:', e);
+        appState.timings = computeTimingsFromConfig(DEFAULT_TIME_CONFIG);
+      }
+
+      document.getElementById('schoolName').value = appState.school.name || '';
+      document.getElementById('udiseCode').value = appState.school.udise || '';
+      document.getElementById('villageName').value = appState.school.village || '';
+      document.getElementById('talukaName').value = appState.school.taluka || '';
+      document.getElementById('districtName').value = appState.school.district || '';
+      document.getElementById('acadYear').value = appState.school.acadYear || '૨૦૨૬-૨૭';
+
+      document.getElementById('regStartTime').value = appState.timeConfig.regStart || '11:00';
+      document.getElementById('prayerMin').value = appState.timeConfig.prayerMin ?? 20;
+      document.getElementById('periodDuration').value = appState.timeConfig.periodMin ?? 35;
+      document.getElementById('smallRecess1Min').value = appState.timeConfig.smallRecess1Min ?? 10;
+      document.getElementById('bigRecessMin').value = appState.timeConfig.bigRecessMin ?? 40;
+      document.getElementById('smallRecess2Min').value = appState.timeConfig.smallRecess2Min ?? 10;
+      document.getElementById('satStartTime').value = appState.timeConfig.satStart || '07:30';
+      document.getElementById('satRecessMin').value = appState.timeConfig.satRecessMin ?? 20;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('LocalStorage save failed:', e);
+      }
+    }
+
+    function recalculateAllTimings(showMsg = false) {
+      appState.timeConfig = {
+        regStart: document.getElementById('regStartTime').value || '11:00',
+        prayerMin: Math.max(0, Number(document.getElementById('prayerMin').value) || 0),
+        periodMin: Math.max(10, Number(document.getElementById('periodDuration').value) || 35),
+        smallRecess1Min: Math.max(0, Number(document.getElementById('smallRecess1Min').value) || 0),
+        bigRecessMin: Math.max(0, Number(document.getElementById('bigRecessMin').value) || 0),
+        smallRecess2Min: Math.max(0, Number(document.getElementById('smallRecess2Min').value) || 0),
+        satStart: document.getElementById('satStartTime').value || '07:30',
+        satRecessMin: Math.max(0, Number(document.getElementById('satRecessMin').value) || 0)
+      };
+      appState.timings = computeTimingsFromConfig(appState.timeConfig);
+      saveState();
+      renderTimetable();
+      if (showMsg) showToast('પ્રાર્થના, તાસ અને નાની/મોટી રિસેસનો સમય અપડેટ થઈ ગયો!');
+    }
+
+    function getCurrentKey() {
+      const std = document.getElementById('stdSelect').value;
+      const div = document.getElementById('divSelect').value;
+      const sem = document.getElementById('semSelect').value;
+      return `${std}_${div}_${sem}`;
+    }
+
+    function isUpperPrimary() {
+      return Number(document.getElementById('stdSelect').value) >= 6;
+    }
+
+    function getCurrentAllocation() {
+      const std = document.getElementById('stdSelect').value;
+      const sem = document.getElementById('semSelect').value;
+      return ALLOCATIONS[std][sem];
+    }
+
+    function getCurrentGrid() {
+      const key = getCurrentKey();
+      if (!appState.timetables[key]) {
+        appState.timetables[key] = {
+          teacher: '',
+          grid: buildBalancedGrid(getCurrentAllocation(), false)
+        };
+        saveState();
+      }
+      return appState.timetables[key];
+    }
+
+    // =========================================================
+    // 3. Smart Balanced 45-Period Timetable Generator
+    // =========================================================
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildBalancedGrid(allocation, randomize = false) {
+      const grid = Array.from({ length: 8 }, () => Array(6).fill(null));
+      const activityKeywords = ['શા.શિ', 'ચિત્ર', 'સંગીત', 'કાર્યાનુભવ', 'પુસ્તકાલય'];
+      const isActivity = s => activityKeywords.some(k => s.includes(k));
+
+      const subjects = Object.keys(allocation);
+      const coreSubjects = subjects.filter(s => !isActivity(s));
+      const actSubjects = subjects.filter(s => isActivity(s));
+
+      const dayCoreBuckets = [[], [], [], [], [], []];
+      const dayActBuckets = [[], [], [], [], [], []];
+
+      const orderedActs = randomize ? shuffleArray(actSubjects) : actSubjects.slice();
+      let actDayCursor = randomize ? Math.floor(Math.random() * 6) : 0;
+
+      for (const subj of orderedActs) {
+        let rem = allocation[subj];
+        let safety = 0;
+        while (rem > 0 && safety < 100) {
+          safety++;
+          let bestDay = -1;
+          let bestScore = Infinity;
+          for (let offset = 0; offset < 6; offset++) {
+            const d = (actDayCursor + offset) % 6;
+            const totalInDay = dayActBuckets[d].length;
+            if (totalInDay >= DAY_PERIOD_LIMITS[d]) continue;
+            const sameCount = dayActBuckets[d].filter(x => x === subj).length;
+            const satPenalty = (d === 5 && totalInDay >= 1) ? 3 : 0;
+            const score = sameCount * 20 + totalInDay * 3 + satPenalty;
+            if (score < bestScore) {
+              bestScore = score;
+              bestDay = d;
+            }
+          }
+          if (bestDay === -1) break;
+          dayActBuckets[bestDay].push(subj);
+          actDayCursor = (bestDay + 1) % 6;
+          rem--;
+        }
+      }
+
+      const orderedCores = randomize
+        ? shuffleArray(coreSubjects)
+        : coreSubjects.slice().sort((a, b) => allocation[b] - allocation[a]);
+      let coreDayCursor = randomize ? Math.floor(Math.random() * 6) : 0;
+
+      for (const subj of orderedCores) {
+        let rem = allocation[subj];
+        let safety = 0;
+        while (rem > 0 && safety < 250) {
+          safety++;
+          let bestDay = -1;
+          let bestScore = Infinity;
+          for (let offset = 0; offset < 6; offset++) {
+            const d = (coreDayCursor + offset) % 6;
+            const used = dayCoreBuckets[d].length + dayActBuckets[d].length;
+            if (used >= DAY_PERIOD_LIMITS[d]) continue;
+            const sameCount = dayCoreBuckets[d].filter(x => x === subj).length;
+            const fillRatio = used / DAY_PERIOD_LIMITS[d];
+            const score = sameCount * 10 + fillRatio;
+            if (score < bestScore) {
+              bestScore = score;
+              bestDay = d;
+            }
+          }
+          if (bestDay === -1) break;
+          dayCoreBuckets[bestDay].push(subj);
+          coreDayCursor = (bestDay + 1) % 6;
+          rem--;
+        }
+      }
+
+      for (let d = 0; d < 6; d++) {
+        const arrangedCores = avoidConsecutive(randomize ? shuffleArray(dayCoreBuckets[d]) : dayCoreBuckets[d]);
+        const arrangedActs = avoidConsecutive(randomize ? shuffleArray(dayActBuckets[d]) : dayActBuckets[d]);
+        const finalDay = [...arrangedCores, ...arrangedActs];
+
+        for (let p = 0; p < DAY_PERIOD_LIMITS[d]; p++) {
+          grid[p][d] = {
+            subject: finalDay[p] || '',
+            teacher: ''
+          };
+        }
+      }
+
+      return grid;
+    }
+
+    function avoidConsecutive(items) {
+      if (items.length <= 1) return items;
+      const counts = {};
+      for (const item of items) counts[item] = (counts[item] || 0) + 1;
+      const result = [];
+      let prev = null;
+
+      while (result.length < items.length) {
+        const candidates = Object.keys(counts)
+          .filter(k => counts[k] > 0)
+          .sort((a, b) => counts[b] - counts[a]);
+        let pick = candidates.find(c => c !== prev) || candidates[0];
+        result.push(pick);
+        counts[pick]--;
+        prev = pick;
+      }
+      return result;
+    }
+
+    // =========================================================
+    // 4. Rendering Functions
+    // =========================================================
+    function syncHeader() {
+      appState.school.name = document.getElementById('schoolName').value.trim();
+      appState.school.udise = document.getElementById('udiseCode').value.trim();
+      appState.school.village = document.getElementById('villageName').value.trim();
+      appState.school.taluka = document.getElementById('talukaName').value.trim();
+      appState.school.district = document.getElementById('districtName').value.trim();
+      appState.school.acadYear = document.getElementById('acadYear').value.trim();
+
+      const currentObj = getCurrentGrid();
+      currentObj.teacher = document.getElementById('classTeacher').value.trim();
+      saveState();
+
+      const nameTxt = appState.school.name || 'શાળાનું નામ';
+      document.getElementById('viewSchoolName').textContent = nameTxt;
+      document.getElementById('viewUdise').textContent = appState.school.udise
+        ? `| ડાયસ કોડ: ${appState.school.udise}`
+        : '| ડાયસ કોડ: ___________';
+
+      const v = appState.school.village || '________';
+      const t = appState.school.taluka || '________';
+      const dist = appState.school.district || '________';
+      document.getElementById('viewLocation').textContent = `ગામ: ${v}   |   તાલુકો: ${t}   |   જિલ્લો: ${dist}`;
+
+      const std = document.getElementById('stdSelect').value;
+      const div = document.getElementById('divSelect').value;
+      const sem = document.getElementById('semSelect').value;
+      const divTxt = div ? ` | વર્ગ: ${div}` : '';
+      const semTxt = sem === '1' ? 'પ્રથમ સત્ર' : 'દ્વિતીય સત્ર';
+      const yrTxt = appState.school.acadYear ? ` (શૈક્ષણિક વર્ષ: ${appState.school.acadYear})` : '';
+
+      document.getElementById('viewStdDiv').textContent = `ધોરણ: ${toGujNum(std)}${divTxt}`;
+      document.getElementById('viewSem').textContent = `${semTxt}${yrTxt}`;
+      document.getElementById('viewTeacher').textContent = `વર્ગશિક્ષક: ${currentObj.teacher || '________'}`;
+
+      // Show Computer & Bhagavad Gita note ONLY for Standards 6 to 8
+      const noteEl = document.getElementById('circularNoteBox');
+      noteEl.style.display = isUpperPrimary() ? 'block' : 'none';
+    }
+
+    function createBreakRow(cssClass, col1Label, regTime, satTime, bannerText) {
+      const tr = document.createElement('tr');
+      tr.className = cssClass;
+      const satPart = (satTime && satTime !== '-')
+        ? `<br><span style="font-size:0.72rem; opacity:0.88;">[${satTime}]</span>`
+        : '';
+      tr.innerHTML = `
+        <td>${col1Label}</td>
+        <td class="slot-time-click" onclick="openTimeModal()" title="સમય બદલવા ક્લિક કરો">${regTime}${satPart}</td>
+        <td colspan="6">${bannerText}</td>
+      `;
+      return tr;
+    }
+
+    function renderTimetable() {
+      const currentObj = getCurrentGrid();
+      const grid = currentObj.grid;
+      const tbody = document.getElementById('ttBody');
+      tbody.innerHTML = '';
+
+      // 1. Prayer Row (પ્રાર્થના)
+      if (appState.timings.prayer && appState.timings.prayer.regular) {
+        tbody.appendChild(createBreakRow(
+          'prayer-row',
+          'પ્રાર્થના',
+          appState.timings.prayer.regular,
+          appState.timings.prayer.sat,
+          '🙏 પ્રાર્થના સભા / સમૂહ પ્રાર્થના અને દૈનિક પ્રવૃત્તિ'
+        ));
+      }
+
+      // 2. Periods 1 to 8 + Structured Small/Big Recess Rows
+      for (let p = 0; p < 8; p++) {
+        const tr = document.createElement('tr');
+        const tInfo = appState.timings.periods[p];
+
+        const tdTas = document.createElement('td');
+        tdTas.className = 'tas-cell';
+        tdTas.textContent = `તાસ ${toGujNum(p + 1)}`;
+        tr.appendChild(tdTas);
+
+        const tdTime = document.createElement('td');
+        tdTime.className = 'time-cell';
+        tdTime.title = 'મેન્યુઅલ સમય બદલવા માટે ક્લિક કરો';
+        tdTime.onclick = openTimeModal;
+        const satTxt = tInfo.sat && tInfo.sat !== '-' ? `<br><span style="color:#1e3a8a; font-size:0.74rem;">[${tInfo.sat}]</span>` : '';
+        tdTime.innerHTML = `${tInfo.regular}${satTxt}`;
+        tr.appendChild(tdTime);
+
+        for (let d = 0; d < 6; d++) {
+          const td = document.createElement('td');
+          if (p >= DAY_PERIOD_LIMITS[d]) {
+            td.className = 'off-cell';
+            td.textContent = 'રજા (સવારની પાળી)';
+          } else {
+            const cell = grid[p][d] || { subject: '', teacher: '' };
+            td.className = `period-cell ${getSubjectClass(cell.subject)}`;
+            if (swapSource && swapSource.pIdx === p && swapSource.dIdx === d) {
+              td.classList.add('swap-selected');
+            }
+            td.onclick = () => onCellClick(p, d);
+
+            const subjSpan = document.createElement('span');
+            subjSpan.className = 'subj-name';
+            subjSpan.textContent = cell.subject || '—';
+            td.appendChild(subjSpan);
+
+            if (cell.teacher) {
+              const tSpan = document.createElement('span');
+              tSpan.className = 'teacher-name';
+              tSpan.textContent = cell.teacher;
+              td.appendChild(tSpan);
+            }
+          }
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+
+        // Small Recess 1 (after Period 2)
+        if (p === 1 && appState.timings.recessAfter2 && (appState.timings.recessAfter2.regular || appState.timings.recessAfter2.sat)) {
+          tbody.appendChild(createBreakRow(
+            'recess-small-row',
+            'નાની રિસેસ',
+            appState.timings.recessAfter2.regular || '-',
+            appState.timings.recessAfter2.sat,
+            '☕ નાની રિસેસ (વિશ્રાંતિ)'
+          ));
+        }
+
+        // Big Recess (after Period 4)
+        if (p === 3 && appState.timings.recessAfter4 && appState.timings.recessAfter4.regular) {
+          tbody.appendChild(createBreakRow(
+            'recess-big-row',
+            'મોટી રિસેસ',
+            appState.timings.recessAfter4.regular,
+            '-',
+            '🍽️ મોટી રિસેસ (મધ્યાહન ભોજન)'
+          ));
+        }
+
+        // Small Recess 2 (after Period 6)
+        if (p === 5 && appState.timings.recessAfter6 && appState.timings.recessAfter6.regular) {
+          tbody.appendChild(createBreakRow(
+            'recess-small-row',
+            'નાની રિસેસ',
+            appState.timings.recessAfter6.regular,
+            '-',
+            '☕ નાની રિસેસ (વિશ્રાંતિ)'
+          ));
+        }
+      }
+
+      renderCounters();
+    }
+
+    function renderCounters() {
+      const allocation = getCurrentAllocation();
+      const grid = getCurrentGrid().grid;
+
+      const actual = {};
+      let totalAssigned = 0;
+      for (let p = 0; p < 8; p++) {
+        for (let d = 0; d < 6; d++) {
+          if (p >= DAY_PERIOD_LIMITS[d]) continue;
+          const s = (grid[p][d] && grid[p][d].subject) ? grid[p][d].subject.trim() : '';
+          if (s) {
+            actual[s] = (actual[s] || 0) + 1;
+            totalAssigned++;
+          }
+        }
+      }
+
+      const strip = document.getElementById('counterStrip');
+      strip.innerHTML = '';
+
+      const allSubjects = Array.from(new Set([...Object.keys(allocation), ...Object.keys(actual)]));
+
+      allSubjects.forEach(subj => {
+        const target = allocation[subj] || 0;
+        const count = actual[subj] || 0;
+        const pill = document.createElement('div');
+        let cls = 'counter-pill ';
+        if (target === 0) cls += 'extra';
+        else if (count === target) cls += 'match';
+        else cls += 'mismatch';
+        pill.className = cls;
+
+        const targetStr = target > 0 ? `${toGujNum(count)} / ${toGujNum(target)}` : `${toGujNum(count)} (વધારાનો)`;
+        pill.innerHTML = `<span>${subj}</span><span class="count-num">${targetStr}</span>`;
+        strip.appendChild(pill);
+      });
+
+      const totalPill = document.createElement('div');
+      totalPill.className = `counter-pill ${totalAssigned === 45 ? 'match' : 'mismatch'}`;
+      totalPill.innerHTML = `<span>કુલ તાસ</span><span class="count-num">${toGujNum(totalAssigned)} / ૪૫</span>`;
+      strip.appendChild(totalPill);
+
+      const sumTable = document.getElementById('printSummaryTable');
+      let hRow = '<tr><th>વિષય</th>';
+      let cRow = '<tr><td style="font-weight:700; background:#f8fafc;">તાસ</td>';
+
+      allSubjects.forEach(subj => {
+        const count = actual[subj] || 0;
+        hRow += `<th>${subj}</th>`;
+        cRow += `<td style="font-weight:700;">${toGujNum(count)}</td>`;
+      });
+      hRow += '<th style="background:#1e3a8a; color:#fff;">કુલ</th></tr>';
+      cRow += `<td style="font-weight:700; background:#eff6ff; color:#1e3a8a;">${toGujNum(totalAssigned)}</td></tr>`;
+      sumTable.innerHTML = hRow + cRow;
+    }
+
+    // =========================================================
+    // 5. User Actions
+    // =========================================================
+    function onClassContextChange() {
+      swapSource = null;
+      const currentObj = getCurrentGrid();
+      document.getElementById('classTeacher').value = currentObj.teacher || '';
+      syncHeader();
+      renderTimetable();
+    }
+
+    function generateTimetable(randomize) {
+      const key = getCurrentKey();
+      const existingTeacher = appState.timetables[key] ? appState.timetables[key].teacher : '';
+      appState.timetables[key] = {
+        teacher: existingTeacher,
+        grid: buildBalancedGrid(getCurrentAllocation(), randomize)
+      };
+      swapSource = null;
+      saveState();
+      renderTimetable();
+      showToast(randomize ? 'નવી ગોઠવણી સાથે ૪૫ તાસનું ટાઇમટેબલ તૈયાર!' : 'વિષયવાર વર્ગીકરણ સાથે ૪૫ તાસનું ટાઇમટેબલ જનરેટ થયું!');
+    }
+
+    function resetCurrentTimetable() {
+      if (!confirm('શું તમે આ વર્ગનું ટાઇમટેબલ મૂળ પરિપત્ર મુજબ રીસેટ કરવા માંગો છો?')) return;
+      generateTimetable(false);
+    }
+
+    function toggleSwapMode() {
+      swapMode = !swapMode;
+      swapSource = null;
+      const btn = document.getElementById('swapModeBtn');
+      if (swapMode) {
+        btn.textContent = '🔁 અદલાબદલી મોડ: ચાલુ';
+        btn.className = 'btn btn-warning';
+        showToast('કોઈપણ બે તાસ પર ક્લિક કરીને તેમની અદલાબદલી કરો.');
+      } else {
+        btn.textContent = '🔁 અદલાબદલી મોડ: બંધ';
+        btn.className = 'btn btn-outline';
+      }
+      renderTimetable();
+    }
+
+    function onCellClick(pIdx, dIdx) {
+      const grid = getCurrentGrid().grid;
+
+      if (swapMode) {
+        if (!swapSource) {
+          swapSource = { pIdx, dIdx };
+          renderTimetable();
+          return;
+        }
+        if (swapSource.pIdx === pIdx && swapSource.dIdx === dIdx) {
+          swapSource = null;
+          renderTimetable();
+          return;
+        }
+        const temp = grid[swapSource.pIdx][swapSource.dIdx];
+        grid[swapSource.pIdx][swapSource.dIdx] = grid[pIdx][dIdx];
+        grid[pIdx][dIdx] = temp;
+        swapSource = null;
+        saveState();
+        renderTimetable();
+        showToast('બંને તાસની અદલાબદલી થઈ ગઈ!');
+        return;
+      }
+
+      editingCell = { pIdx, dIdx };
+      const cell = grid[pIdx][dIdx] || { subject: '', teacher: '' };
+      document.getElementById('editModalTitle').textContent = `${DAYS[dIdx]} — તાસ ${toGujNum(pIdx + 1)} એડિટ કરો`;
+
+      const select = document.getElementById('editSubjectSelect');
+      select.innerHTML = '';
+
+      const allocSubjects = Object.keys(getCurrentAllocation());
+      const extraOpts = isUpperPrimary() ? EXTRA_SUBJECTS_6_TO_8 : [];
+      const options = [...allocSubjects, ...extraOpts, '__CUSTOM__'];
+
+      options.forEach(opt => {
+        const el = document.createElement('option');
+        el.value = opt;
+        el.textContent = opt === '__CUSTOM__' ? '➕ અન્ય વિષય લખો...' : opt;
+        select.appendChild(el);
+      });
+
+      if (allocSubjects.includes(cell.subject) || extraOpts.includes(cell.subject)) {
+        select.value = cell.subject;
+        document.getElementById('customSubjGroup').style.display = 'none';
+        document.getElementById('editCustomSubject').value = '';
+      } else {
+        select.value = '__CUSTOM__';
+        document.getElementById('customSubjGroup').style.display = 'flex';
+        document.getElementById('editCustomSubject').value = cell.subject || '';
+      }
+
+      document.getElementById('editTeacherInput').value = cell.teacher || '';
+      openModal('editModal');
+    }
+
+    function onSubjectSelectChange() {
+      const val = document.getElementById('editSubjectSelect').value;
+      document.getElementById('customSubjGroup').style.display = val === '__CUSTOM__' ? 'flex' : 'none';
+    }
+
+    function saveCellEdit() {
+      if (!editingCell) return;
+      const selectVal = document.getElementById('editSubjectSelect').value;
+      let subject = selectVal;
+      if (selectVal === '__CUSTOM__') {
+        subject = document.getElementById('editCustomSubject').value.trim();
+        if (!subject) {
+          alert('કૃપા કરીને વિષયનું નામ લખો.');
+          return;
+        }
+      }
+      const teacher = document.getElementById('editTeacherInput').value.trim();
+      const grid = getCurrentGrid().grid;
+      grid[editingCell.pIdx][editingCell.dIdx] = { subject, teacher };
+      saveState();
+      closeModal('editModal');
+      renderTimetable();
+      showToast('તાસ અપડેટ થઈ ગયો!');
+    }
+
+    // Manual Timings Modal
+    function openTimeModal() {
+      const container = document.getElementById('timeFieldsContainer');
+      container.innerHTML = '';
+
+      const makeRow = (label, color, regId, regVal, satId, satVal, satDisabled = false) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:grid; grid-template-columns: 95px 1fr 1fr; gap:8px; align-items:center;';
+        row.innerHTML = `
+          <strong style="color:${color}; font-size:0.86rem;">${label}</strong>
+          <input type="text" id="${regId}" value="${regVal || ''}" placeholder="સોમ-શુક્ર સમય" style="padding:7px 9px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
+          <input type="text" id="${satId}" value="${satVal || ''}" placeholder="શનિવાર સમય" ${satDisabled ? 'disabled style="padding:7px 9px; border:1px solid #e2e8f0; border-radius:8px; background:#f1f5f9;"' : 'style="padding:7px 9px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;"'}>
+        `;
+        container.appendChild(row);
+      };
+
+      makeRow('પ્રાર્થના', '#0369a1', 'prayRegTime', appState.timings.prayer?.regular, 'praySatTime', appState.timings.prayer?.sat, false);
+
+      appState.timings.periods.forEach((p, idx) => {
+        makeRow(`તાસ ${toGujNum(idx + 1)}`, 'var(--primary)', `regTime_${idx}`, p.regular, `satTime_${idx}`, p.sat, idx >= 5);
+        if (idx === 1) {
+          makeRow('નાની રિસેસ ૧', '#854d0e', 'rec2Reg', appState.timings.recessAfter2?.regular, 'rec2Sat', appState.timings.recessAfter2?.sat, false);
+        }
+        if (idx === 3) {
+          makeRow('મોટી રિસેસ', '#9a3412', 'rec4Reg', appState.timings.recessAfter4?.regular, 'rec4Sat', '-', true);
+        }
+        if (idx === 5) {
+          makeRow('નાની રિસેસ ૨', '#854d0e', 'rec6Reg', appState.timings.recessAfter6?.regular, 'rec6Sat', '-', true);
+        }
+      });
+
+      openModal('timeModal');
+    }
+
+    function saveTimings() {
+      appState.timings.prayer = {
+        regular: document.getElementById('prayRegTime').value.trim(),
+        sat: document.getElementById('praySatTime').value.trim()
+      };
+      for (let i = 0; i < 8; i++) {
+        appState.timings.periods[i].regular = document.getElementById(`regTime_${i}`).value.trim();
+        if (i < 5) {
+          appState.timings.periods[i].sat = document.getElementById(`satTime_${i}`).value.trim();
+        }
+      }
+      appState.timings.recessAfter2 = {
+        regular: document.getElementById('rec2Reg').value.trim(),
+        sat: document.getElementById('rec2Sat').value.trim()
+      };
+      appState.timings.recessAfter4 = {
+        regular: document.getElementById('rec4Reg').value.trim(),
+        sat: '-'
+      };
+      appState.timings.recessAfter6 = {
+        regular: document.getElementById('rec6Reg').value.trim(),
+        sat: '-'
+      };
+      saveState();
+      closeModal('timeModal');
+      renderTimetable();
+      showToast('તાસ અને રિસેસનો સમય સાચવવામાં આવ્યો!');
+    }
+
+    function resetDefaultTimes() {
+      appState.timeConfig = { ...DEFAULT_TIME_CONFIG };
+      document.getElementById('regStartTime').value = appState.timeConfig.regStart;
+      document.getElementById('prayerMin').value = appState.timeConfig.prayerMin;
+      document.getElementById('periodDuration').value = appState.timeConfig.periodMin;
+      document.getElementById('smallRecess1Min').value = appState.timeConfig.smallRecess1Min;
+      document.getElementById('bigRecessMin').value = appState.timeConfig.bigRecessMin;
+      document.getElementById('smallRecess2Min').value = appState.timeConfig.smallRecess2Min;
+      document.getElementById('satStartTime').value = appState.timeConfig.satStart;
+      document.getElementById('satRecessMin').value = appState.timeConfig.satRecessMin;
+      appState.timings = computeTimingsFromConfig(appState.timeConfig);
+      saveState();
+      openTimeModal();
+      renderTimetable();
+      showToast('ડિફોલ્ટ સમય (૧૧:૦૦ થી ૦૫:૦૦) સેટ થઈ ગયો!');
+    }
+
+    function openRefModal() { openModal('refModal'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.querySelectorAll('.modal-backdrop').forEach(el => {
+      el.addEventListener('click', e => {
+        if (e.target === el) el.classList.remove('open');
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // =========================================================
+    // 6. Export to PDF (A4 Landscape) & Excel (.xls)
+    // =========================================================
+    function downloadPDF() {
+      syncHeader();
+      window.print();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function excelBreakRow(bg, color, col1, regTime, satTime, text) {
+      const timeStr = (satTime && satTime !== '-') ? `${regTime} [શનિ: ${satTime}]` : regTime;
+      return `<tr>
+        <td style="background:${bg}; color:${color}; font-weight:bold; text-align:center;">${escapeHtml(col1)}</td>
+        <td style="background:${bg}; color:${color}; font-weight:bold; text-align:center;">${escapeHtml(timeStr)}</td>
+        <td colspan="6" style="background:${bg}; color:${color}; font-weight:bold; text-align:center;">${escapeHtml(text)}</td>
+      </tr>`;
+    }
+
+    function downloadExcel() {
+      syncHeader();
+      const std = document.getElementById('stdSelect').value;
+      const div = document.getElementById('divSelect').value;
+      const sem = document.getElementById('semSelect').value;
+      const semTxt = sem === '1' ? 'પ્રથમ સત્ર' : 'દ્વિતીય સત્ર';
+      const currentObj = getCurrentGrid();
+      const grid = currentObj.grid;
+
+      const schoolLine1 = `${appState.school.name || 'શાળાનું નામ'}  |  ડાયસ કોડ: ${appState.school.udise || '___________'}`;
+      const locationLine2 = `ગામ: ${appState.school.village || '________'}  |  તાલુકો: ${appState.school.taluka || '________'}  |  જિલ્લો: ${appState.school.district || '________'}`;
+      const metaLine3 = `ધોરણ: ${toGujNum(std)}${div ? ' | વર્ગ: ' + div : ''}  |  ${semTxt} (${appState.school.acadYear || ''})  |  વર્ગશિક્ષક: ${currentObj.teacher || '________'}  |  કુલ તાસ: ૪૫`;
+
+      let rowsHtml = '';
+
+      if (appState.timings.prayer && appState.timings.prayer.regular) {
+        rowsHtml += excelBreakRow('#e0f2fe', '#0369a1', 'પ્રાર્થના', appState.timings.prayer.regular, appState.timings.prayer.sat, 'પ્રાર્થના સભા / સમૂહ પ્રાર્થના અને દૈનિક પ્રવૃત્તિ');
+      }
+
+      for (let p = 0; p < 8; p++) {
+        const tInfo = appState.timings.periods[p];
+        const timeStr = tInfo.sat && tInfo.sat !== '-' ? `${tInfo.regular} [શનિ: ${tInfo.sat}]` : tInfo.regular;
+        rowsHtml += '<tr>';
+        rowsHtml += `<td style="background:#f1f5f9; font-weight:bold; text-align:center;">તાસ ${toGujNum(p + 1)}</td>`;
+        rowsHtml += `<td style="background:#f8fafc; text-align:center;">${escapeHtml(timeStr)}</td>`;
+        for (let d = 0; d < 6; d++) {
+          if (p >= DAY_PERIOD_LIMITS[d]) {
+            rowsHtml += `<td style="background:#e2e8f0; color:#64748b; text-align:center;">રજા (સવારની પાળી)</td>`;
+          } else {
+            const cell = grid[p][d] || { subject: '', teacher: '' };
+            const cellText = cell.teacher
+              ? `<b>${escapeHtml(cell.subject)}</b><br/><span style="font-size:9pt; color:#475569;">${escapeHtml(cell.teacher)}</span>`
+              : `<b>${escapeHtml(cell.subject)}</b>`;
+            rowsHtml += `<td style="text-align:center; vertical-align:middle;">${cellText}</td>`;
+          }
+        }
+        rowsHtml += '</tr>';
+
+        if (p === 1 && appState.timings.recessAfter2 && (appState.timings.recessAfter2.regular || appState.timings.recessAfter2.sat)) {
+          rowsHtml += excelBreakRow('#fef9c3', '#854d0e', 'નાની રિસેસ', appState.timings.recessAfter2.regular || '-', appState.timings.recessAfter2.sat, 'નાની રિસેસ (વિશ્રાંતિ)');
+        }
+        if (p === 3 && appState.timings.recessAfter4 && appState.timings.recessAfter4.regular) {
+          rowsHtml += excelBreakRow('#ffedd5', '#9a3412', 'મોટી રિસેસ', appState.timings.recessAfter4.regular, '-', 'મોટી રિસેસ (મધ્યાહન ભોજન)');
+        }
+        if (p === 5 && appState.timings.recessAfter6 && appState.timings.recessAfter6.regular) {
+          rowsHtml += excelBreakRow('#fef9c3', '#854d0e', 'નાની રિસેસ', appState.timings.recessAfter6.regular, '-', 'નાની રિસેસ (વિશ્રાંતિ)');
+        }
+      }
+
+      const actual = {};
+      let totalAssigned = 0;
+      for (let p = 0; p < 8; p++) {
+        for (let d = 0; d < 6; d++) {
+          if (p >= DAY_PERIOD_LIMITS[d]) continue;
+          const s = (grid[p][d] && grid[p][d].subject) ? grid[p][d].subject.trim() : '';
+          if (s) {
+            actual[s] = (actual[s] || 0) + 1;
+            totalAssigned++;
+          }
+        }
+      }
+
+      // Include Computer & Bhagavad Gita circular note ONLY for Standards 6 to 8
+      const circularNoteRow = isUpperPrimary()
+        ? `<tr>
+            <td colspan="8" style="background:#fef9c3; color:#991b1b; font-weight:bold; text-align:center;">
+              નોંધ: ઉપરોક્ત તાસ ફાળવણીમાં કોમ્પ્યુટરનો ૧ અને શ્રીમદ ભગવદગીતાનો ૧ તાસ શિક્ષકે પોતાની અનુકૂળતા મુજબ ઉમેરવાનો રહેશે.
+            </td>
+          </tr>`
+        : '';
+
+      let summaryRows = `<tr><td colspan="8" style="height:10px; border:none;"></td></tr>`;
+      summaryRows += `<tr><th colspan="4" style="background:#1e3a8a; color:#ffffff;">વિષય</th><th colspan="4" style="background:#1e3a8a; color:#ffffff;">અઠવાડિક તાસની સંખ્યા</th></tr>`;
+      Object.keys(actual).forEach(subj => {
+        summaryRows += `<tr><td colspan="4">${escapeHtml(subj)}</td><td colspan="4" style="text-align:center; font-weight:bold;">${toGujNum(actual[subj])}</td></tr>`;
+      });
+      summaryRows += `<tr><td colspan="4" style="font-weight:bold; background:#eff6ff;">કુલ તાસ</td><td colspan="4" style="text-align:center; font-weight:bold; background:#eff6ff;">${toGujNum(totalAssigned)}</td></tr>`;
+      summaryRows += `<tr><td colspan="8" style="text-align:center; font-size:9.5pt; color:#475569; border:none; padding-top:8px;">તૈયાર કરનાર: dbzala.blogspot.com</td></tr>`;
+
+      const excelTemplate = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8">
+          <!--[if gte mso 9]>
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>Timetable_Std_${std}</x:Name>
+                  <x:WorksheetOptions>
+                    <x:PageSetup>
+                      <x:Layout x:Orientation="Landscape"/>
+                      <x:PageMargins x:Bottom="0.4" x:Left="0.4" x:Right="0.4" x:Top="0.4"/>
+                    </x:PageSetup>
+                    <x:Print>
+                      <x:ValidPrinterInfo/>
+                      <x:PaperSizeIndex>9</x:PaperSizeIndex>
+                      <x:FitWidth>1</x:FitWidth>
+                      <x:FitHeight>1</x:FitHeight>
+                    </x:Print>
+                    <x:DisplayGridlines/>
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+          <![endif]-->
+          <style>
+            body { font-family: 'Hind Vadodara', 'Shruti', 'Noto Sans Gujarati', sans-serif; }
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #1e293b; padding: 6px; font-size: 11pt; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <tr>
+              <th colspan="8" style="font-size:15pt; background:#eff6ff; color:#0f172a; text-align:center; padding:8px;">
+                ${escapeHtml(schoolLine1)}
+              </th>
+            </tr>
+            <tr>
+              <th colspan="8" style="font-size:11.5pt; background:#f8fafc; color:#334155; text-align:center; padding:6px;">
+                ${escapeHtml(locationLine2)}
+              </th>
+            </tr>
+            <tr>
+              <th colspan="8" style="font-size:11pt; background:#dbeafe; color:#1e3a8a; text-align:center; padding:6px;">
+                ${escapeHtml(metaLine3)}
+              </th>
+            </tr>
+            <tr>
+              <th style="background:#1e3a8a; color:#ffffff;">તાસ</th>
+              <th style="background:#1e3a8a; color:#ffffff;">સમય</th>
+              <th style="background:#1e3a8a; color:#ffffff;">સોમવાર</th>
+              <th style="background:#1e3a8a; color:#ffffff;">મંગળવાર</th>
+              <th style="background:#1e3a8a; color:#ffffff;">બુધવાર</th>
+              <th style="background:#1e3a8a; color:#ffffff;">ગુરુવાર</th>
+              <th style="background:#1e3a8a; color:#ffffff;">શુક્રવાર</th>
+              <th style="background:#1e3a8a; color:#ffffff;">શનિવાર</th>
+            </tr>
+            ${rowsHtml}
+            ${circularNoteRow}
+            ${summaryRows}
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff' + excelTemplate], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const divPart = div ? `_${div}` : '';
+      a.download = `Timetable_Std_${std}${divPart}_Sem_${sem}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Excel ફાઇલ (.xls) ડાઉનલોડ થઈ ગઈ!');
+    }
+
+    // =========================================================
+    // 7. Initialize App
+    // =========================================================
+    loadState();
+    onClassContextChange();
+  </script>
+</body>
+</html>
