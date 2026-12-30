@@ -1,0 +1,3803 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>વસ્તી ગણતરી રજીસ્ટર ૨૦૨૭ — સ્માર્ટ ઓફલાઈન ટૂલ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1a4d8f;
+  --primary-dark: #103466;
+  --primary-light: #e8f0fe;
+  --accent: #e67e22;
+  --success: #15803d;
+  --danger: #dc2626;
+  --warning-bg: #fffbeb;
+  --warning-border: #f59e0b;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Hind Vadodara', 'Noto Sans Gujarati', 'Shruti', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding-bottom: 84px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Compact Header */
+.app-header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #2563eb 100%);
+  color: #fff;
+  padding: 10px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 12px rgba(16, 52, 102, 0.25);
+}
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.app-title h1 { font-size: 1.06rem; font-weight: 700; line-height: 1.2; }
+.app-title p { font-size: 0.74rem; opacity: 0.92; }
+.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.offline-badge {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.32);
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dot-green { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; }
+.icon-help-btn {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-help-btn:hover { background: rgba(255,255,255,0.32); }
+
+/* Container */
+.container { max-width: 1100px; margin: 12px auto; padding: 0 10px; }
+
+/* Alert Banners */
+.setup-banner {
+  background: var(--warning-bg);
+  border: 1.5px solid var(--warning-border);
+  border-left: 5px solid #d97706;
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.setup-banner-text strong { color: #92400e; font-size: 0.9rem; display: block; }
+.setup-banner-text p { color: #78350f; font-size: 0.79rem; }
+
+.backup-banner {
+  background: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  border-left: 5px solid #dc2626;
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.backup-banner strong { color: #991b1b; font-size: 0.9rem; display: block; }
+.backup-banner p { color: #7f1d1d; font-size: 0.79rem; }
+
+.dup-warn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 8px;
+  display: none;
+}
+
+/* Modals (Welcome, Trash, Restore, Clear-All, PIN Lock) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.modal-overlay.open { display: flex; }
+.modal-card {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  animation: modalIn 0.2s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-head {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-head.danger-head { background: linear-gradient(135deg, #991b1b, #dc2626); }
+.modal-head h3 { font-size: 1.02rem; font-weight: 700; }
+.modal-close {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.modal-body { padding: 15px 16px; }
+.modal-foot {
+  padding: 12px 16px 15px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.step-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 9px;
+  align-items: flex-start;
+  background: #f8fafc;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+}
+.step-badge {
+  background: var(--primary);
+  color: #fff;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-item strong { display: block; color: var(--primary-dark); font-size: 0.89rem; }
+.step-item p { font-size: 0.79rem; color: #475569; }
+
+/* PIN Lock Screen */
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.pin-overlay.open { display: flex; }
+.pin-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  max-width: 350px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.pin-box h3 { color: var(--primary-dark); margin-bottom: 6px; }
+.pin-box p { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+.pin-input {
+  text-align: center;
+  font-size: 1.5rem !important;
+  letter-spacing: 10px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  z-index: 100;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+  padding: 4px 2px;
+}
+.nav-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  border-radius: 8px;
+  position: relative;
+}
+.nav-btn .nav-icon { font-size: 1.22rem; line-height: 1.1; }
+.nav-btn.active { color: var(--primary); background: var(--primary-light); }
+.nav-dot {
+  position: absolute;
+  top: 4px; right: 24%;
+  width: 8px; height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+  display: none;
+}
+.nav-dot.show { display: block; }
+
+/* Cards & Stats */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+}
+.card-title {
+  font-size: 0.99rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stat-box {
+  background: #fff;
+  border-radius: 10px;
+  padding: 9px 6px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--shadow);
+}
+.stat-num { font-size: 1.3rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+.stat-lbl { font-size: 0.73rem; color: var(--muted); font-weight: 600; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s, background 0.2s;
+  text-decoration: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-warning { background: var(--accent); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+.btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+.btn-block { width: 100%; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+/* Form Elements */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group.full { grid-column: 1 / -1; }
+label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.q-num {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  min-width: 24px;
+  text-align: center;
+}
+.input-wrap { display: flex; align-items: stretch; gap: 5px; }
+input[type="text"], input[type="number"], input[type="date"], input[type="tel"], input[type="password"], select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26, 77, 143, 0.14);
+}
+.mic-btn {
+  flex-shrink: 0;
+  width: 38px;
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mic-btn.listening {
+  background: #fee2e2;
+  border-color: var(--danger);
+  animation: pulse 1s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+.hint { font-size: 0.74rem; color: var(--muted); }
+
+/* Accordion Sections */
+.sec-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  margin-bottom: 11px;
+  overflow: hidden;
+  background: #fff;
+}
+.sec-head {
+  background: #f8fafc;
+  padding: 10px 13px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--primary-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border-bottom: 1px solid #e2e8f0;
+  user-select: none;
+}
+.sec-body { padding: 13px; }
+.sec-box.collapsed .sec-body { display: none; }
+.sec-box.collapsed .sec-head { border-bottom: none; }
+.sec-arrow { transition: transform 0.2s; font-size: 0.85rem; }
+.sec-box.collapsed .sec-arrow { transform: rotate(-90deg); }
+.cond-hidden { display: none !important; }
+
+/* Member Pills */
+.member-bar { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+.member-pill {
+  padding: 7px 13px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.member-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.member-pill.add-pill { background: #ecfdf5; color: var(--success); border-color: #86efac; border-style: dashed; }
+
+.smart-strip {
+  background: linear-gradient(90deg, #eff6ff, #f0fdf4);
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.smart-strip-title { font-size: 0.81rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+
+/* Family & Trash List Items */
+.family-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.family-info h3 { font-size: 0.96rem; color: var(--primary-dark); }
+.family-meta { font-size: 0.79rem; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+.badge-warn { background: #fef3c7; color: #92400e; }
+.badge-ok { background: #dcfce7; color: #166534; }
+.badge-danger { background: #fee2e2; color: #991b1b; }
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* Checklist */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border-left: 4px solid var(--primary);
+  margin-bottom: 8px;
+}
+.check-icon { font-size: 1.2rem; line-height: 1.3; }
+.check-item strong { color: var(--primary-dark); display: block; font-size: 0.9rem; }
+.check-item p { font-size: 0.81rem; color: #475569; }
+
+/* Safety Info Box */
+.safety-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #334155;
+}
+.safety-box ul { padding-left: 18px; margin-top: 5px; }
+.safety-box li { margin-bottom: 4px; }
+
+/* Credits Footer */
+.credits-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 15px;
+  margin-top: 16px;
+  text-align: center;
+}
+.credits-card h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; color: #fde68a; }
+.credits-card p { font-size: 0.86rem; margin-bottom: 11px; }
+.social-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+.btn-blog { background: #ea580c; }
+.btn-tg { background: #0088cc; }
+.btn-wa { background: #16a34a; }
+
+/* Toast with optional Undo Action */
+.toast {
+  position: fixed;
+  top: 64px;
+  right: 12px;
+  left: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  z-index: 1500;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: all 0.22s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.toast-undo-btn {
+  background: #f59e0b;
+  color: #000;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ================= SMART MOBILE AUTO-FIT A4 PREVIEW ================= */
+.zoom-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: #e2e8f0;
+  padding: 7px 10px;
+  border-radius: 10px 10px 0 0;
+  border: 1px solid #cbd5e1;
+  border-bottom: none;
+}
+.zoom-label { font-size: 0.78rem; font-weight: 700; color: #334155; }
+.preview-viewport {
+  background: #94a3b8;
+  padding: 10px 6px;
+  border-radius: 0 0 10px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #cbd5e1;
+}
+.scaled-page-slot { position: relative; margin: 0 auto 14px; overflow: visible; }
+.scaled-page-slot:last-child { margin-bottom: 0; }
+.scaled-inner { transform-origin: top left; position: absolute; top: 0; left: 0; }
+
+/* ================= GUARANTEED NO-CLIP FULL-PAGE A4 REGISTER ================= */
+.a4-sheet {
+  width: 200mm;
+  height: 283mm;
+  background: #fff;
+  padding: 2mm 2.5mm;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.28);
+  color: #000;
+  font-family: 'Hind Vadodara', 'Noto Sans Gujarati', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.reg-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.6pt solid #000;
+  padding-bottom: 1mm;
+  margin-bottom: 1.2mm;
+  flex-shrink: 0;
+}
+.reg-top-title { font-size: 12.2pt; font-weight: 700; color: #000; }
+.reg-top-sub { font-size: 8.2pt; font-weight: 600; color: #222; }
+
+.reg-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.2mm;
+  font-size: 8.4pt;
+  flex-shrink: 0;
+}
+.reg-meta-table td {
+  border: 0.85pt solid #000;
+  padding: 2px 5px;
+  line-height: 1.2;
+}
+.reg-meta-lbl { background: #e2e8f0; font-weight: 700; white-space: nowrap; }
+.reg-meta-val { font-weight: 700; color: #000; }
+
+/* Flex wrapper lets table stretch on sparse pages & stay strictly above footer on dense pages */
+.reg-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.reg-main-table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 7.45pt;
+  line-height: 1.13;
+}
+.reg-main-table th, .reg-main-table td {
+  border: 0.7pt solid #111;
+  padding: 0.8px 2.5px;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.reg-main-table th {
+  background: #dbeafe;
+  font-weight: 700;
+  text-align: center;
+  font-size: 8.3pt;
+  padding: 2.2px 2px;
+  color: #000;
+}
+.col-q { width: 27.5%; font-weight: 600; text-align: left; }
+.col-no { width: 4.5%; text-align: center; font-weight: 700; background: #f1f5f9; font-size: 7.3pt; }
+.col-m { width: 17%; text-align: center; }
+
+/* Compact density tiers auto-applied if a family has unusually long multi-line data */
+.a4-sheet.compact-1 .reg-main-table { font-size: 6.9pt; line-height: 1.07; }
+.a4-sheet.compact-1 .reg-main-table td { padding: 0.4px 2px; }
+.a4-sheet.compact-2 .reg-main-table { font-size: 6.35pt; line-height: 1.03; }
+.a4-sheet.compact-2 .reg-main-table td { padding: 0.2px 1.8px; }
+
+.sub-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr 1fr;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 6.9pt;
+  align-items: center;
+}
+.sub-grid-4 span {
+  border-right: 0.5pt solid #666;
+  padding: 0 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.sub-grid-4 span:last-child { border-right: none; }
+.sub-muted { color: #64748b; font-size: 6.3pt; }
+
+.sub-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 7pt;
+  align-items: center;
+}
+.sub-grid-2 span:first-child { border-right: 0.5pt solid #666; }
+
+/* Footer is flex-shrink: 0 so it ALWAYS stays visible inside the 283mm sheet */
+.reg-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.8pt;
+  font-weight: 600;
+  padding-top: 1.5mm;
+  margin-top: 1.2mm;
+  border-top: 1.1pt solid #111;
+  color: #000;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+/* Summary A4 Sheet */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.2pt;
+  margin-top: 4mm;
+}
+.summary-table th, .summary-table td { border: 0.9pt solid #111; padding: 7px 10px; }
+.summary-table th { background: #dbeafe; text-align: left; }
+.summary-table td.num { text-align: center; font-weight: 700; width: 25%; }
+
+/* 4-up A4 Citizen Slip Sheet */
+.slip-a4-sheet {
+  width: 200mm;
+  height: 283mm;
+  background: #fff;
+  padding: 4mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5mm;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.28);
+  box-sizing: border-box;
+}
+.slip-box {
+  border: 1.5pt dashed #1a4d8f;
+  border-radius: 6px;
+  padding: 5mm;
+  font-size: 9.2pt;
+  line-height: 1.42;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.slip-head {
+  text-align: center;
+  border-bottom: 1.4pt solid #1a4d8f;
+  padding-bottom: 2.5mm;
+  margin-bottom: 2.5mm;
+}
+.slip-head h4 { font-size: 11.2pt; color: #103466; }
+.slip-head small { font-size: 8.5pt; color: #334155; }
+.slip-list { padding-left: 16px; font-size: 8.8pt; }
+.slip-list li { margin-bottom: 4.5px; }
+.slip-foot {
+  border-top: 1pt solid #94a3b8;
+  padding-top: 2.5mm;
+  font-size: 8.2pt;
+  display: flex;
+  justify-content: space-between;
+  color: #1e293b;
+}
+
+@media (max-width: 680px) {
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ================= PRINT RULES (100% FULL PAGE WITH FOOTER GUARANTEED) ================= */
+@page {
+  size: A4 portrait;
+  margin: 5mm;
+}
+@media print {
+  html, body {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .no-print, .app-header, .bottom-nav, .credits-card, .toast, .modal-overlay, .pin-overlay, .zoom-toolbar {
+    display: none !important;
+  }
+  .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  .tab-pane { display: none !important; }
+  body.printing-register #tab-print { display: block !important; }
+  body.printing-slips #tab-checklist { display: block !important; }
+
+  .preview-viewport {
+    background: none !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+  .scaled-page-slot {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .scaled-page-slot:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .scaled-inner {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+  }
+  .a4-sheet, .slip-a4-sheet {
+    width: 200mm !important;
+    height: 283mm !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    padding: 1.8mm 2.2mm !important;
+    overflow: hidden !important;
+  }
+  .reg-main-table th, .reg-meta-lbl, .col-no, .summary-table th {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+</head>
+<body class="printing-register">
+
+<!-- Toast Notification (Supports Undo Button) -->
+<div id="toast" class="toast">
+  <span id="toast-msg">માહિતી સેવ થઈ ગઈ!</span>
+  <button id="toast-undo" class="toast-undo-btn" style="display:none;" onclick="executeLastUndo()">↩️ પાછું લાવો</button>
+</div>
+
+<!-- ================= OPTIONAL PIN LOCK SCREEN ================= -->
+<div id="pin-lock-screen" class="pin-overlay no-print">
+  <div class="pin-box">
+    <div style="font-size:2.4rem; margin-bottom:6px;">🔐</div>
+    <h3>વસ્તી ગણતરી ટૂલ લોક છે</h3>
+    <p>નાગરિકોની ખાનગી માહિતીની સુરક્ષા માટે તમારો ૪ અંકનો PIN નાખો.</p>
+    <input type="password" id="pin-unlock-input" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" oninput="checkUnlockPin()">
+    <div id="pin-error" style="color:var(--danger); font-size:0.8rem; font-weight:600; min-height:20px; margin-bottom:8px;"></div>
+    <button class="btn btn-primary btn-block" onclick="checkUnlockPin(true)">🔓 અનલોક કરો</button>
+  </div>
+</div>
+
+<!-- ================= WELCOME / SETUP POPUP MODAL ================= -->
+<div id="welcome-modal" class="modal-overlay no-print">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>👋 વસ્તી ગણતરી સ્માર્ટ ટૂલમાં સ્વાગત છે!</h3>
+      <button class="modal-close" onclick="closeWelcomeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.85rem; color:#334155; margin-bottom:10px;">
+        ઓછી મહેનતે, ઝડપથી અને સંપૂર્ણ સુરક્ષા સાથે ૪૦ મુદ્દાની માહિતી તૈયાર કરવા <b>૪ ખાસ બાબતો</b> ધ્યાનમાં રાખો:
+      </p>
+
+      <div class="step-item" style="border-color:#f59e0b; background:#fffbeb;">
+        <span class="step-badge" style="background:#d97706;">1</span>
+        <div>
+          <strong>પહેલા ⚙️ સેટિંગ્સમાં ડિફોલ્ટ માહિતી ભરો</strong>
+          <p>તમારા બ્લોક નં., વિસ્તાર, ગામ-તાલુકો-જિલ્લો, ધર્મ, ભાષા અને ગણતરીદારનું નામ એકવાર સેવ કરો — દરેક કુટુંબમાં ૬૦% વિગતો આપોઆપ ભરાઈ જશે.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <span class="step-badge">2</span>
+        <div>
+          <strong>📋 મુલાકાત પહેલા નાગરિકોને સૂચના મોકલો</strong>
+          <p>સૂચના ટેબમાંથી WhatsApp મેસેજ કે A4 ચિઠ્ઠી વહેંચી દો જેથી મુદ્દા ૧૧-૧૨ અને ૩૫-૪૦ ના કાગળો તૈયાર રહે.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <span class="step-badge" style="background:#15803d;">3</span>
+        <div>
+          <strong>♻️ ભૂલથી ડિલીટ થાય તો રિસાયકલ બિનમાંથી પાછું લાવો</strong>
+          <p>કોઈ કુટુંબ ભૂલથી ડિલીટ થાય તો તરત Undo કરી શકાય છે અથવા હોમ પેજના <b>રિસાયકલ બિન (Trash)</b> માંથી ગમે ત્યારે રિસ્ટોર કરી શકાય છે.</p>
+        </div>
+      </div>
+
+      <div class="step-item" style="border-color:#fca5a5; background:#fef2f2;">
+        <span class="step-badge" style="background:#dc2626;">4</span>
+        <div>
+          <strong>🛡️ રોજ સાંજે JSON બેકઅપ લેવાની આદત રાખો</strong>
+          <p>ડેટા તમારા મોબાઈલ બ્રાઉઝરમાં ઓફલાઈન સેવ થાય છે. બ્રાઉઝર હિસ્ટરી/કેશ સાફ થાય તો ડેટા ન જાય તે માટે રોજ કામ પૂરું થયે <b>⬇️ JSON બેકઅપ</b> લઈ Google Drive માં સાચવો.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary btn-block" onclick="goToSettingsFromModal()">⚙️ અત્યારે જ ડિફોલ્ટ સેટિંગ્સ ભરો</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <label style="font-size:0.78rem; color:#475569; cursor:pointer;">
+          <input type="checkbox" id="chk-dont-show" style="width:16px; height:16px;"> ફરી આ સૂચના ન બતાવો
+        </label>
+        <button class="btn btn-soft btn-sm" onclick="closeWelcomeModal()">પછી ભરીશ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TRASH / RECYCLE BIN MODAL ================= -->
+<div id="trash-modal" class="modal-overlay no-print">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>♻️ રિસાયકલ બિન (ડિલીટ કરેલા કુટુંબો)</h3>
+      <button class="modal-close" onclick="closeModal('trash-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="hint" style="margin-bottom:10px;">ભૂલથી ડિલીટ થયેલા કુટુંબો અહીં સુરક્ષિત રહે છે. તમે તેને એક ક્લિકમાં ફરી ચાલુ યાદીમાં પાછા લાવી શકો છો.</p>
+      <div id="trash-list-container"></div>
+    </div>
+    <div class="modal-foot">
+      <div class="btn-group" style="justify-content:space-between;">
+        <button class="btn btn-danger btn-sm" id="btn-empty-trash" onclick="emptyTrash()">🗑️ રિસાયકલ બિન ખાલી કરો</button>
+        <button class="btn btn-soft btn-sm" onclick="closeModal('trash-modal')">બંધ કરો</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SAFE JSON RESTORE MODAL ================= -->
+<div id="restore-modal" class="modal-overlay no-print">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>⬆️ સુરક્ષિત JSON બેકઅપ રિસ્ટોર</h3>
+      <button class="modal-close" onclick="closeModal('restore-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="restore-summary" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:10px; font-size:0.86rem; margin-bottom:12px;"></div>
+      <p style="font-size:0.84rem; color:#334155; margin-bottom:10px;">
+        તમે આ બેકઅપ ફાઈલ કેવી રીતે રિસ્ટોર કરવા માંગો છો? (સલામતી માટે હાલના ડેટાનો ઓટો-સ્નેપશોટ આપોઆપ સચવાઈ જશે.)
+      </p>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-success btn-block" onclick="confirmImportJSON('merge')">
+          ➕ નવા કુટુંબો ઉમેરો / મર્જ કરો (સુરક્ષિત — હાલનો ડેટા જશે નહીં)
+        </button>
+        <button class="btn btn-warning btn-block" onclick="confirmImportJSON('replace')">
+          🔄 સંપૂર્ણ બદલો (હાલના ડેટાને બદલીને ફાઈલનો ડેટા લાવો)
+        </button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-soft btn-sm" onclick="closeModal('restore-modal')">રદ કરો</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DOUBLE-SAFE CLEAR ALL MODAL ================= -->
+<div id="clear-modal" class="modal-overlay no-print">
+  <div class="modal-card">
+    <div class="modal-head danger-head">
+      <h3>⚠️ સાવધાન: તમામ ડેટા ડિલીટ કરવાની ચેતવણી</h3>
+      <button class="modal-close" onclick="closeModal('clear-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.86rem; color:#7f1d1d; margin-bottom:10px;">
+        તમારા મોબાઈલમાં હાલ <b id="clear-fam-count">0</b> કુટુંબો નોંધાયેલા છે. આ પગલાથી તમામ સક્રિય કુટુંબો સાફ થઈ જશે.
+      </p>
+      <button class="btn btn-success btn-block" style="margin-bottom:12px;" onclick="exportJSON()">⬇️ પહેલા સુરક્ષિત JSON બેકઅપ ડાઉનલોડ કરો</button>
+      <label style="margin-bottom:5px; color:#991b1b;">ખાતરી કરવા નીચેના ખાનામાં <b>DELETE</b> લખો:</label>
+      <input type="text" id="clear-confirm-input" placeholder="DELETE લખો">
+    </div>
+    <div class="modal-foot">
+      <div class="btn-group" style="justify-content:space-between;">
+        <button class="btn btn-soft" onclick="closeModal('clear-modal')">રદ કરો</button>
+        <button class="btn btn-danger" onclick="executeClearAllData()">🗑️ ખાતરી છે, ડિલીટ કરો</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="app-header no-print">
+  <div class="header-top">
+    <div class="app-title">
+      <h1>📋 વસ્તી ગણતરી રજીસ્ટર ૨૦૨૭</h1>
+      <p>બીજો તબક્કો • ૪૦ મુદ્દાનું સુરક્ષિત ઓફલાઈન ટૂલ</p>
+    </div>
+    <div class="header-actions">
+      <div class="offline-badge" id="autosave-badge"><span class="dot-green"></span> ઓટો-સેવ</div>
+      <button class="icon-help-btn" id="hdr-lock-btn" style="display:none;" onclick="lockAppNow()" title="ટૂલ લોક કરો">🔒</button>
+      <button class="icon-help-btn" onclick="openWelcomeModal()" title="માર્ગદર્શિકા">?</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ================= TAB 1: DASHBOARD / FAMILY LIST ================= -->
+  <section id="tab-list" class="tab-pane active no-print">
+
+    <!-- Reminder 1: Default Settings Pending -->
+    <div id="home-setup-banner" class="setup-banner" style="display:none;">
+      <div class="setup-banner-text">
+        <strong>⚠️ પહેલા ડિફોલ્ટ સેટિંગ્સ ભરવાના બાકી છે!</strong>
+        <p>તમારા બ્લોક નંબર, વિસ્તાર અને ગામની વિગત એકવાર સેવ કરો જેથી દરેક એન્ટ્રીમાં સમય બચે.</p>
+      </div>
+      <button class="btn btn-warning btn-sm" onclick="switchTab('settings')">⚙️ સેટિંગ્સ ભરો</button>
+    </div>
+
+    <!-- Reminder 2: Data Backup Warning -->
+    <div id="backup-alert-banner" class="backup-banner" style="display:none;">
+      <div>
+        <strong>🛡️ ડેટા સુરક્ષા ચેતવણી — બેકઅપ લેવાનો બાકી છે!</strong>
+        <p id="backup-alert-text">છેલ્લા બેકઅપ પછી નવા ફેરફારો થયા છે. બ્રાઉઝર કેશ સાફ થાય તો ડેટા ન જાય તે માટે JSON બેકઅપ લો.</p>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="exportJSON()">⬇️ હમણાં બેકઅપ લો</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="st-families">0</div>
+        <div class="stat-lbl">કુલ કુટુંબ</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="st-total">0</div>
+        <div class="stat-lbl">કુલ વસ્તી</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="st-male">0</div>
+        <div class="stat-lbl">પુરુષ</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="st-female">0</div>
+        <div class="stat-lbl">સ્ત્રી / અન્ય</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🏠 નોંધાયેલા કુટુંબોની યાદી</span>
+        <div class="btn-group">
+          <button class="btn btn-primary btn-sm" onclick="createNewFamily()">➕ નવું કુટુંબ</button>
+          <button class="btn btn-soft btn-sm" onclick="loadSampleFamily()">✨ નમૂના કુટુંબ</button>
+          <button class="btn btn-outline btn-sm" id="btn-open-trash" onclick="openTrashModal()">♻️ રિસાયકલ બિન (<span id="trash-count">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="input-wrap" style="margin-bottom: 10px;">
+        <input type="text" id="search-box" placeholder="🔍 નામ, મકાન નં. અથવા કુટુંબ નંબરથી શોધો..." oninput="renderFamilyList()">
+      </div>
+
+      <div id="family-list-container"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>💾 એક્સપોર્ટ, બેકઅપ અને ડેટા સુરક્ષા</span>
+        <span class="badge" id="last-backup-badge">છેલ્લો બેકઅપ: બાકી</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-success btn-sm" onclick="exportToXLSX()">📊 Excel (.xlsx) ડાઉનલોડ</button>
+        <button class="btn btn-primary btn-sm" onclick="openPrintTab('all')">🖨️ બધા કુટુંબ A4 PDF</button>
+        <button class="btn btn-warning btn-sm" onclick="exportJSON()">⬇️ JSON બેકઅપ સેવ</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+          ⬆️ JSON રિસ્ટોર
+          <input type="file" accept=".json" style="display:none;" onchange="handleImportFileSelect(event)">
+        </label>
+        <button class="btn btn-soft btn-sm" id="btn-rollback" style="display:none;" onclick="rollbackSnapshot()">⏪ છેલ્લો સ્નેપશોટ પાછો લાવો</button>
+      </div>
+      <div class="safety-box">
+        <strong>🔐 ડેટા સલામતી અને ગોપનીયતા અંગે ખાસ સૂચના:</strong>
+        <ul>
+          <li>તમારો તમામ ડેટા તમારા મોબાઈલમાં જ (ઓફલાઈન) રહે છે — કોઈ ઓનલાઈન સર્વર પર જતો નથી.</li>
+          <li><b>ચેતવણી:</b> જો તમે Chrome ની <i>Clear Site Data / Browsing Data</i> કરશો અથવા ફોન બદલશો તો ઓફલાઈન ડેટા જઈ શકે છે. તેથી રોજ કામ પૂરું થયે <b>⬇️ JSON બેકઅપ</b> લઈ Google Drive કે સુરક્ષિત ફોલ્ડરમાં સાચવો.</li>
+          <li>આ ડેટામાં આધાર/મોબાઈલ/ચૂંટણીકાર્ડ જેવી ખાનગી વિગતો હોવાથી બેકઅપ કે Excel ફાઈલ જાહેર ગ્રુપમાં શેર ન કરવી.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: DATA ENTRY FORM ================= -->
+  <section id="tab-entry" class="tab-pane no-print">
+    <!-- Family Header Card -->
+    <div class="card" style="border-top: 4px solid var(--primary);">
+      <div class="card-title">
+        <span>🏡 કુટુંબ અને સ્થળની વિગત</span>
+        <button class="btn btn-soft btn-sm" onclick="applyDefaultsToFamily()">⚡ ડિફોલ્ટ ભરો</button>
+      </div>
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label>બ્લોક નં.</label>
+          <input type="text" id="f-block" placeholder="દા.ત. 014" oninput="syncFamilyMeta()">
+        </div>
+        <div class="form-group">
+          <label>વિસ્તારનું નામ</label>
+          <div class="input-wrap">
+            <input type="text" id="f-area" placeholder="ફળિયું / સોસાયટી" oninput="syncFamilyMeta()">
+            <button type="button" class="mic-btn" onclick="startVoice('f-area', this)">🎤</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>મકાન નં.</label>
+          <input type="text" id="f-building" placeholder="દા.ત. 001" oninput="syncFamilyMeta()">
+        </div>
+        <div class="form-group">
+          <label>જનગણના ઘર નં.</label>
+          <input type="text" id="f-house" placeholder="દા.ત. 001" oninput="syncFamilyMeta()">
+        </div>
+        <div class="form-group">
+          <label>કુટુંબ નંબર</label>
+          <input type="text" id="f-familyno" placeholder="દા.ત. 001" oninput="syncFamilyMeta()">
+        </div>
+        <div class="form-group" style="justify-content:flex-end;">
+          <button class="btn btn-success btn-block" onclick="saveCurrentAndToast()">💾 કુટુંબ સેવ કરો</button>
+        </div>
+      </div>
+      <div id="dup-warn" class="dup-warn">⚠️ ચેતવણી: આ જ મકાન નં., ઘર નં. અને કુટુંબ નંબરવાળું બીજું કુટુંબ પહેલેથી નોંધાયેલું છે!</div>
+    </div>
+
+    <!-- Member Selector Pills -->
+    <div class="member-bar" id="member-bar"></div>
+
+    <!-- Smart Family Copy Tools -->
+    <div class="smart-strip" id="smart-copy-strip">
+      <div class="smart-strip-title">⚡ સ્માર્ટ પરિવાર-કોપી (એક ક્લિકમાં સમય બચાવો):</div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyCommonFromHead()">📋 ધર્મ/ભાષા/જન્મસ્થળ કોપી</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyMemberAsParent('father')">👨 મુખ્ય માણસ → પિતા (11)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="copyMemberAsParent('mother')">👩 પત્ની/સભ્ય-2 → માતા (12)</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-del-member" onclick="deleteCurrentMember()">🗑️ આ સભ્ય કાઢો</button>
+      </div>
+    </div>
+
+    <!-- 40-Point Form -->
+    <form id="member-form" onsubmit="event.preventDefault(); saveCurrentAndToast();">
+
+      <!-- SECTION 1 -->
+      <div class="sec-box" id="sec-1">
+        <div class="sec-head" onclick="toggleSec('sec-1')">
+          <span>👤 વિભાગ ૧: પ્રાથમિક, લગ્ન અને સામાજિક વિગત (મુદ્દા ૧ થી ૧૦)</span>
+          <span class="sec-arrow">▼</span>
+        </div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label><span class="q-num">1</span> વ્યક્તિનું પૂરું નામ</label>
+              <div class="input-wrap">
+                <input type="text" id="q1" placeholder="બોલીને અથવા લખીને ઉમેરો" oninput="updateMemberField('q1', this.value)">
+                <button type="button" class="mic-btn" onclick="startVoice('q1', this)">🎤</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">2</span> મુખ્ય માણસ સાથે સંબંધ</label>
+              <select id="q2" onchange="onRelationChange(this.value)">
+                <option value="પોતે">પોતે (મુખ્ય માણસ)</option>
+                <option value="પત્ની">પત્ની</option>
+                <option value="પતિ">પતિ</option>
+                <option value="પુત્ર">પુત્ર</option>
+                <option value="પુત્રી">પુત્રી</option>
+                <option value="પુત્રવધૂ">પુત્રવધૂ</option>
+                <option value="પૌત્ર">પૌત્ર</option>
+                <option value="પૌત્રી">પૌત્રી</option>
+                <option value="પિતા">પિતા</option>
+                <option value="માતા">માતા</option>
+                <option value="ભાઈ">ભાઈ</option>
+                <option value="બહેન">બહેન</option>
+                <option value="ભાભી">ભાભી</option>
+                <option value="દાદા/દાદી">દાદા/દાદી</option>
+                <option value="અન્ય સંબંધી">અન્ય સંબંધી</option>
+                <option value="બિન-સંબંધી">બિન-સંબંધી</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">3</span> લિંગ</label>
+              <select id="q3" onchange="updateMemberField('q3', this.value); applyConditionalLogic();">
+                <option value="પુરુષ">પુરુષ</option>
+                <option value="સ્ત્રી">સ્ત્રી</option>
+                <option value="ટ્રાન્સજેન્ડર">ટ્રાન્સજેન્ડર</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">4</span> જન્મતારીખ (DD/MM/YYYY) અને ઉંમર</label>
+              <div class="form-grid-4">
+                <input type="number" id="q4_dd" placeholder="DD" min="1" max="31" oninput="calcAgeFromDOB('q4')">
+                <input type="number" id="q4_mm" placeholder="MM" min="1" max="12" oninput="calcAgeFromDOB('q4')">
+                <input type="number" id="q4_yyyy" placeholder="YYYY" min="1900" max="2027" oninput="calcAgeFromDOB('q4')">
+                <input type="number" id="q4_age" placeholder="ઉંમર" min="0" max="125" oninput="updateMemberField('q4_age', this.value); applyConditionalLogic();">
+              </div>
+              <span class="hint">જન્મવર્ષ નાખતા જ ૨૦૨૭ મુજબ ઉંમર આપોઆપ ગણાશે.</span>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">5</span> હાલનો વૈવાહિક દરજ્જો</label>
+              <select id="q5" onchange="updateMemberField('q5', this.value); applyConditionalLogic();">
+                <option value="લગ્ન કરેલ ન હોય તેવા">લગ્ન કરેલ ન હોય તેવા (અપરિણીત)</option>
+                <option value="હાલમાં પરિણીત">હાલમાં પરિણીત</option>
+                <option value="વિધુર/વિધવા">વિધુર/વિધવા</option>
+                <option value="છૂટા છેડા">છૂટા છેડા</option>
+                <option value="ગુમ થયેલ/લગ્ન કરેલા">ગુમ થયેલ/લગ્ન કરેલા</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="wrap-q6">
+              <label><span class="q-num">6</span> લગ્ન સમયે ઉંમર (વર્ષ)</label>
+              <input type="number" id="q6" placeholder="દા.ત. 22" min="5" max="90" oninput="updateMemberField('q6', this.value)">
+            </div>
+
+            <div class="form-group" id="wrap-q7">
+              <label><span class="q-num">7</span> પતિ/પત્નીનું નામ</label>
+              <div class="input-wrap">
+                <input type="text" id="q7" placeholder="પતિ અથવા પત્નીનું નામ" oninput="updateMemberField('q7', this.value)">
+                <button type="button" class="mic-btn" onclick="startVoice('q7', this)">🎤</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">8</span> જાહેર કર્યા મુજબ રાષ્ટ્રીયતા</label>
+              <select id="q8" onchange="updateMemberField('q8', this.value)">
+                <option value="ભારતીય">ભારતીય</option>
+                <option value="અન્ય">અન્ય</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">9</span> ધર્મ</label>
+              <select id="q9" onchange="updateMemberField('q9', this.value)">
+                <option value="હિન્દુ">હિન્દુ</option>
+                <option value="ઇસ્લામ">ઇસ્લામ</option>
+                <option value="ખ્રિસ્તી">ખ્રિસ્તી</option>
+                <option value="શીખ">શીખ</option>
+                <option value="બૌદ્ધ">બૌદ્ધ</option>
+                <option value="જૈન">જૈન</option>
+                <option value="પારસી">પારસી</option>
+                <option value="અન્ય">અન્ય</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">10</span> જ્ઞાતિ શ્રેણી (SC/ST માટે જ પેટા જ્ઞાતિ લાગુ)</label>
+              <div class="form-grid" style="gap:6px;">
+                <select id="q10_cat" onchange="updateMemberField('q10_cat', this.value); applyConditionalLogic();">
+                  <option value="લાગુ પડતી નથી">લાગુ પડતી નથી</option>
+                  <option value="SC">SC (અનુસૂચિત જાતિ)</option>
+                  <option value="ST">ST (અનુસૂચિત જનજાતિ)</option>
+                </select>
+                <input type="text" id="q10_sub" placeholder="પેટા જ્ઞાતિ લખો" oninput="updateMemberField('q10_sub', this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="sec-box" id="sec-2">
+        <div class="sec-head" onclick="toggleSec('sec-2')">
+          <span>👨‍👩‍👧 વિભાગ ૨: પિતા અને માતાની વિગત (મુદ્દા ૧૧ અને ૧૨)</span>
+          <span class="sec-arrow">▼</span>
+        </div>
+        <div class="sec-body">
+          <div style="background:#eff6ff; padding:10px; border-radius:8px; margin-bottom:11px;">
+            <strong style="color:var(--primary-dark); font-size:0.88rem;">👨 મુદ્દો ૧૧ — પિતાની માહિતી</strong>
+            <div class="form-grid" style="margin-top:8px;">
+              <div class="form-group">
+                <label><span class="q-num">11A</span> પિતાનું નામ</label>
+                <div class="input-wrap">
+                  <input type="text" id="q11a" placeholder="પિતાનું પૂરું નામ" oninput="updateMemberField('q11a', this.value)">
+                  <button type="button" class="mic-btn" onclick="startVoice('q11a', this)">🎤</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label><span class="q-num">11B</span> પિતાની જન્મતારીખ / ઉંમર</label>
+                <div class="form-grid-4">
+                  <input type="number" id="q11b_dd" placeholder="DD" oninput="calcAgeFromDOB('q11b')">
+                  <input type="number" id="q11b_mm" placeholder="MM" oninput="calcAgeFromDOB('q11b')">
+                  <input type="number" id="q11b_yyyy" placeholder="YYYY" oninput="calcAgeFromDOB('q11b')">
+                  <input type="number" id="q11b_age" placeholder="ઉંમર" oninput="updateMemberField('q11b_age', this.value)">
+                </div>
+              </div>
+              <div class="form-group">
+                <label><span class="q-num">11C</span> પિતાનું જન્મસ્થળ (જિલ્લો, તાલુકો, ગામ)</label>
+                <div class="input-wrap">
+                  <input type="text" id="q11c" placeholder="ગામ, તાલુકો, જિલ્લો" oninput="updateMemberField('q11c', this.value)">
+                  <button type="button" class="mic-btn" onclick="startVoice('q11c', this)">🎤</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label><span class="q-num">11D</span> પિતાનો ધર્મ</label>
+                <select id="q11d" onchange="updateMemberField('q11d', this.value)">
+                  <option value="હિન્દુ">હિન્દુ</option>
+                  <option value="ઇસ્લામ">ઇસ્લામ</option>
+                  <option value="ખ્રિસ્તી">ખ્રિસ્તી</option>
+                  <option value="શીખ">શીખ</option>
+                  <option value="બૌદ્ધ">બૌદ્ધ</option>
+                  <option value="જૈન">જૈન</option>
+                  <option value="અન્ય">અન્ય</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#fdf2f8; padding:10px; border-radius:8px;">
+            <strong style="color:#9d174d; font-size:0.88rem;">👩 મુદ્દો ૧૨ — માતાની માહિતી</strong>
+            <div class="form-grid" style="margin-top:8px;">
+              <div class="form-group">
+                <label><span class="q-num">12A</span> માતાનું નામ</label>
+                <div class="input-wrap">
+                  <input type="text" id="q12a" placeholder="માતાનું પૂરું નામ" oninput="updateMemberField('q12a', this.value)">
+                  <button type="button" class="mic-btn" onclick="startVoice('q12a', this)">🎤</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label><span class="q-num">12B</span> માતાની જન્મતારીખ / ઉંમર</label>
+                <div class="form-grid-4">
+                  <input type="number" id="q12b_dd" placeholder="DD" oninput="calcAgeFromDOB('q12b')">
+                  <input type="number" id="q12b_mm" placeholder="MM" oninput="calcAgeFromDOB('q12b')">
+                  <input type="number" id="q12b_yyyy" placeholder="YYYY" oninput="calcAgeFromDOB('q12b')">
+                  <input type="number" id="q12b_age" placeholder="ઉંમર" oninput="updateMemberField('q12b_age', this.value)">
+                </div>
+              </div>
+              <div class="form-group">
+                <label><span class="q-num">12C</span> માતાનું જન્મસ્થળ (જિલ્લો, તાલુકો, ગામ)</label>
+                <div class="input-wrap">
+                  <input type="text" id="q12c" placeholder="ગામ, તાલુકો, જિલ્લો" oninput="updateMemberField('q12c', this.value)">
+                  <button type="button" class="mic-btn" onclick="startVoice('q12c', this)">🎤</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label><span class="q-num">12D</span> માતાનો ધર્મ</label>
+                <select id="q12d" onchange="updateMemberField('q12d', this.value)">
+                  <option value="હિન્દુ">હિન્દુ</option>
+                  <option value="ઇસ્લામ">ઇસ્લામ</option>
+                  <option value="ખ્રિસ્તી">ખ્રિસ્તી</option>
+                  <option value="શીખ">શીખ</option>
+                  <option value="બૌદ્ધ">બૌદ્ધ</option>
+                  <option value="જૈન">જૈન</option>
+                  <option value="અન્ય">અન્ય</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3 -->
+      <div class="sec-box" id="sec-3">
+        <div class="sec-head" onclick="toggleSec('sec-3')">
+          <span>🎓 વિભાગ ૩: દિવ્યાંગતા, ભાષા અને શિક્ષણ (મુદ્દા ૧૩ થી ૧૭)</span>
+          <span class="sec-arrow">▼</span>
+        </div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label><span class="q-num">13</span> દિવ્યાંગતા છે?</label>
+              <select id="q13_has" onchange="updateMemberField('q13_has', this.value); applyConditionalLogic();">
+                <option value="ના">ના</option>
+                <option value="હા">હા</option>
+              </select>
+            </div>
+            <div class="form-group" id="wrap-q13-type">
+              <label>જો હા તો કયા પ્રકારની દિવ્યાંગતા?</label>
+              <select id="q13_type" onchange="updateMemberField('q13_type', this.value)">
+                <option value="">-- પસંદ કરો --</option>
+                <option value="દ્રષ્ટિ (આંખ)">દ્રષ્ટિ (આંખ)</option>
+                <option value="શ્રવણ (કાન)">શ્રવણ (કાન)</option>
+                <option value="વાણી (બોલવામાં)">વાણી (બોલવામાં)</option>
+                <option value="હલનચલન (અસ્થિવિષયક)">હલનચલન (અસ્થિવિષયક)</option>
+                <option value="માનસિક મંદતા">માનસિક મંદતા</option>
+                <option value="માનસિક બીમારી">માનસિક બીમારી</option>
+                <option value="બહુવિધ દિવ્યાંગતા">બહુવિધ દિવ્યાંગતા</option>
+                <option value="અન્ય">અન્ય</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label><span class="q-num">14</span> માતૃભાષા અને અન્ય જાણતી ભાષાઓ</label>
+              <div class="form-grid-3">
+                <input type="text" id="q14_m" placeholder="માતૃભાષા (ગુજરાતી)" oninput="updateMemberField('q14_m', this.value)">
+                <input type="text" id="q14_o1" placeholder="અન્ય ભાષા ૧ (હિન્દી)" oninput="updateMemberField('q14_o1', this.value)">
+                <input type="text" id="q14_o2" placeholder="અન્ય ભાષા ૨ (અંગ્રેજી)" oninput="updateMemberField('q14_o2', this.value)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">15</span> સાક્ષર છે? (લખી-વાંચી શકે?)</label>
+              <select id="q15_lit" onchange="updateMemberField('q15_lit', this.value); applyConditionalLogic();">
+                <option value="હા">હા</option>
+                <option value="ના">ના (નિરક્ષર / નાનું બાળક)</option>
+              </select>
+            </div>
+            <div class="form-group" id="wrap-q15-dig">
+              <label>જો સાક્ષર છે તો ડિજિટલ સાક્ષર છે?</label>
+              <select id="q15_dig" onchange="updateMemberField('q15_dig', this.value)">
+                <option value="હા">હા</option>
+                <option value="ના">ના</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">16</span> હાલ શૈક્ષણિક સંસ્થામાં જાય છે?</label>
+              <select id="q16_att" onchange="updateMemberField('q16_att', this.value); applyConditionalLogic();">
+                <option value="ના">ના</option>
+                <option value="હા">હા</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label id="lbl-q16-det">જો હા તો કઈ સંસ્થા? / ના તો પહેલા જતા હતા?</label>
+              <select id="q16_det" onchange="updateMemberField('q16_det', this.value)">
+                <option value="પહેલા જતા હતા">પહેલા જતા હતા</option>
+                <option value="ક્યારેય ગયા નથી">ક્યારેય ગયા નથી</option>
+                <option value="આંગણવાડી/બાલવાટિકા">આંગણવાડી/બાલવાટિકા</option>
+                <option value="પ્રાથમિક શાળા">પ્રાથમિક શાળા</option>
+                <option value="માધ્યમિક/ઉ.મા. શાળા">માધ્યમિક/ઉ.મા. શાળા</option>
+                <option value="કોલેજ / યુનિવર્સિટી">કોલેજ / યુનિવર્સિટી</option>
+                <option value="વ્યવસાયિક/ITI/ડિપ્લોમા">વ્યવસાયિક/ITI/ડિપ્લોમા</option>
+                <option value="અન્ય સંસ્થા">અન્ય સંસ્થા</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="wrap-q17-lvl">
+              <label><span class="q-num">17</span> પ્રાપ્ત કરેલ ઉચ્ચતમ શૈક્ષણિક સ્તર</label>
+              <select id="q17_lvl" onchange="updateMemberField('q17_lvl', this.value)">
+                <option value="લાગુ નથી">લાગુ નથી / અભણ</option>
+                <option value="પ્રાથમિકથી ઓછું">પ્રાથમિકથી ઓછું (ધો.૧-૪)</option>
+                <option value="પ્રાથમિક (ધો.૫-૭)">પ્રાથમિક (ધો.૫-૭)</option>
+                <option value="ઉચ્ચ પ્રાથમિક (ધો.૮)">ઉચ્ચ પ્રાથમિક (ધો.૮)</option>
+                <option value="ધો.૯ પાસ">ધો.૯ પાસ</option>
+                <option value="ધો.૧૦ (SSC)">ધો.૧૦ (SSC)</option>
+                <option value="ધો.૧૨ (HSC)">ધો.૧૨ (HSC)</option>
+                <option value="ITI / ડિપ્લોમા">ITI / ડિપ્લોમા</option>
+                <option value="સ્નાતક (Graduate)">સ્નાતક (Graduate)</option>
+                <option value="અનુસ્નાતક (Post Graduate)">અનુસ્નાતક (Post Graduate)</option>
+                <option value="પીએચ.ડી. / ઉચ્ચ ડિગ્રી">પીએચ.ડી. / ઉચ્ચ ડિગ્રી</option>
+              </select>
+            </div>
+            <div class="form-group" id="wrap-q17-str">
+              <label>પ્રવાહ / શાખા (જો ધો.૧૨ કે વધુ હોય તો)</label>
+              <input type="text" id="q17_str" placeholder="દા.ત. આર્ટ્સ, કોમર્સ, સાયન્સ, B.Ed" oninput="updateMemberField('q17_str', this.value)">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4 -->
+      <div class="sec-box" id="sec-4">
+        <div class="sec-head" onclick="toggleSec('sec-4')">
+          <span>💼 વિભાગ ૪: કામ, વ્યવસાય અને બિન-આર્થિક પ્રવૃત્તિ (મુદ્દા ૧૮ થી ૨૫)</span>
+          <span class="sec-arrow">▼</span>
+        </div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label><span class="q-num">18</span> છેલ્લા વર્ષ દરમિયાન કરેલ કામ</label>
+              <select id="q18" onchange="updateMemberField('q18', this.value); applyConditionalLogic();">
+                <option value="6 મહિનાથી વધુ">૬ મહિનાથી વધુ (મુખ્ય કામદાર)</option>
+                <option value="3 મહિનાથી વધુ">૩ થી ૬ મહિના (સીમાંત કામદાર)</option>
+                <option value="3 મહિનાથી ઓછું">૩ મહિનાથી ઓછું</option>
+                <option value="કામ ન કરનાર">કામ ન કરનાર (વિદ્યાર્થી / ઘરકામ / નિવૃત્ત / બાળક)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="wrap-q19">
+              <label><span class="q-num">19</span> આર્થિક પ્રવૃત્તિની શ્રેણી</label>
+              <select id="q19" onchange="updateMemberField('q19', this.value)">
+                <option value="">-- પસંદ કરો --</option>
+                <option value="ખેડૂત">ખેડૂત (Cultivator)</option>
+                <option value="ખેતમજૂર">ખેતમજૂર</option>
+                <option value="ગૃહ ઉદ્યોગ">ગૃહ ઉદ્યોગ</option>
+                <option value="નોકરી (સરકારી)">નોકરી (સરકારી)</option>
+                <option value="નોકરી (ખાનગી)">નોકરી (ખાનગી)</option>
+                <option value="વેપાર / ધંધો">વેપાર / ધંધો</option>
+                <option value="અન્ય મજૂરી/કામ">અન્ય મજૂરી/કામ</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="wrap-q20">
+              <label><span class="q-num">20</span> વ્યવસાય (શું કામ કરે છે?)</label>
+              <div class="input-wrap">
+                <input type="text" id="q20" placeholder="દા.ત. શિક્ષક, ખેતી, દુકાનદાર" oninput="updateMemberField('q20', this.value)">
+                <button type="button" class="mic-btn" onclick="startVoice('q20', this)">🎤</button>
+              </div>
+            </div>
+
+            <div class="form-group" id="wrap-q21">
+              <label><span class="q-num">21</span> ઉદ્યોગ ધંધાનું સ્વરૂપ</label>
+              <div class="input-wrap">
+                <input type="text" id="q21" placeholder="દા.ત. શિક્ષણ, કૃષિ, કાપડ, બાંધકામ" oninput="updateMemberField('q21', this.value)">
+                <button type="button" class="mic-btn" onclick="startVoice('q21', this)">🎤</button>
+              </div>
+            </div>
+
+            <div class="form-group" id="wrap-q22">
+              <label><span class="q-num">22</span> કામ કરનારનો વર્ગ</label>
+              <select id="q22" onchange="updateMemberField('q22', this.value)">
+                <option value="">-- પસંદ કરો --</option>
+                <option value="માલિક">માલિક</option>
+                <option value="કર્મચારી">કર્મચારી</option>
+                <option value="એકલું કામ કરનાર">એકલું કામ કરનાર</option>
+                <option value="કુટુંબમાં કામ કરનાર">કુટુંબમાં કામ કરનાર</option>
+              </select>
+            </div>
+
+            <div class="form-group full" id="wrap-q25">
+              <label><span class="q-num">25</span> કામના સ્થળે મુસાફરી (અંતર, સમય અને માધ્યમ)</label>
+              <div class="form-grid-3">
+                <input type="text" id="q25_dist" placeholder="અંતર (દા.ત. 5 કિમી)" oninput="updateMemberField('q25_dist', this.value)">
+                <input type="text" id="q25_time" placeholder="સમય (દા.ત. 15 મિનિટ)" oninput="updateMemberField('q25_time', this.value)">
+                <select id="q25_mode" onchange="updateMemberField('q25_mode', this.value)">
+                  <option value="">માધ્યમ પસંદ કરો</option>
+                  <option value="ઘરેથી જ કામ">ઘરેથી જ કામ</option>
+                  <option value="ચાલીને">ચાલીને</option>
+                  <option value="સાયકલ">સાયકલ</option>
+                  <option value="બાઈક/સ્કૂટર">બાઈક/સ્કૂટર</option>
+                  <option value="કાર">કાર</option>
+                  <option value="બસ/રિક્ષા">બસ/રિક્ષા</option>
+                  <option value="ટ્રેન">ટ્રેન</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" id="wrap-q23">
+              <label><span class="q-num">23</span> બિન આર્થિક પ્રવૃત્તિ</label>
+              <select id="q23" onchange="updateMemberField('q23', this.value)">
+                <option value="">લાગુ નથી</option>
+                <option value="વિદ્યાર્થી">વિદ્યાર્થી</option>
+                <option value="ઘરકામ">ઘરકામ</option>
+                <option value="આશ્રિત (નાનું બાળક/વૃદ્ધ)">આશ્રિત (નાનું બાળક/વૃદ્ધ)</option>
+                <option value="પેન્શનર / નિવૃત્ત">પેન્શનર / નિવૃત્ત</option>
+                <option value="ભાડાની આવક">ભાડાની આવક</option>
+                <option value="અન્ય">અન્ય</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="wrap-q24">
+              <label><span class="q-num">24</span> કામની શોધમાં અથવા કામ માટે ઉપલબ્ધ?</label>
+              <select id="q24" onchange="updateMemberField('q24', this.value)">
+                <option value="ના">ના</option>
+                <option value="હા">હા</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5 -->
+      <div class="sec-box" id="sec-5">
+        <div class="sec-head" onclick="toggleSec('sec-5')">
+          <span>📍 વિભાગ ૫: જન્મસ્થળ અને સ્થળાંતરની વિગત (મુદ્દા ૨૬ થી ૩૦)</span>
+          <span class="sec-arrow">▼</span>
+        </div>
+        <div class="sec-body">
+          <div style="margin-bottom:10px; background:#f0fdf4; padding:8px 10px; border-radius:8px; border:1px solid #bbf7d0;">
+            <label style="cursor:pointer; font-size:0.85rem; color:#166534;">
+              <input type="checkbox" id="chk-native" onchange="onNativeToggle(this.checked)" style="width:18px; height:18px;">
+              &nbsp;જન્મથી જ આ જ ગામ/શહેરમાં રહે છે (સ્થળાંતર કરેલ નથી)
+            </label>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label><span class="q-num">26</span> જન્મસ્થળ (જિલ્લો/તાલુકો/ગામ)</label>
+              <div class="input-wrap">
+                <input type="text" id="q26" placeholder="ગામ, તાલુકો, જિલ્લો" oninput="updateMemberField('q26', this.value)">
+                <button type="button" class="mic-btn" onclick="startVoice('q26', this)">🎤</button>
+              </div>
+            </div>
+            <div class="form-group" id="wrap-q27">
+              <label><span class="q-num">27</span> છેલ્લા રહેઠાણનું સ્થળ (ગ્રામ્ય/શહેર)</label>
+              <div class="input-wrap">
+                <input type="text" id="q27" placeholder="ગામ, તા., જિ. (ગ્રામ્ય/શહેર)" oninput="updateMemberField('q27', this.value)">
+                <button type="button" class="mic-btn" onclick="startVoice('q27', this)">🎤</button>
+              </div>
+            </div>
+            <div class="form-group" id="wrap-q28">
+              <label><span class="q-num">28</span> સ્થળાંતરનું કારણ</label>
+              <select id="q28" onchange="updateMemberField('q28', this.value)">
+                <option value="">લાગુ નથી</option>
+                <option value="લગ્ન">લગ્ન</option>
+                <option value="રોજગાર / નોકરી">રોજગાર / નોકરી</option>
+                <option value="ધંધો / વ્યવસાય">ધંધો / વ્યવસાય</option>
+                <option value="શિક્ષણ">શિક્ષણ</option>
+                <option value="જન્મ બાદ પરિવાર સાથે">જન્મ બાદ પરિવાર સાથે</option>
+                <option value="પરિવારના સ્થળાંતર સાથે">પરિવારના સ્થળાંતર સાથે</option>
+                <option value="અન્ય">અન્ય</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><span class="q-num">29</span> આ ગામ/શહેરમાં રહેવાનો સમયગાળો (વર્ષ)</label>
+              <input type="number" id="q29" placeholder="વર્ષ લખો" min="0" max="120" oninput="updateMemberField('q29', this.value)">
+            </div>
+            <div class="form-group full">
+              <label><span class="q-num">30</span> કાયમી રહેઠાણનું સરનામું (જો અલગ હોય તો જ લખવું)</label>
+              <div class="input-wrap">
+                <input type="text" id="q30" placeholder="જો હાલનું અને કાયમી સરનામું સરખું હોય તો ખાલી રાખો" oninput="updateMemberField('q30', this.value)">
+                <button type="button" class="mic-btn" onclick="startVoice('q30', this)">🎤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6 -->
+      <div class="sec-box" id="sec-6">
+        <div class="sec-head" onclick="toggleSec('sec-6')">
+          <span>👶 વિભાગ ૬: બાળકોની વિગત — માત્ર પરિણીત/વિધવા સ્ત્રી માટે (મુદ્દા ૩૧ થી ૩૩)</span>
+          <span class="sec-arrow">▼</span>
+        </div>
+        <div class="sec-body">
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label><span class="q-num">31</span> હાલમાં જીવિત બાળકો</label>
+              <div class="form-grid" style="gap:6px;">
+                <input type="number" id="q31_son" placeholder="પુત્ર" min="0" max="20" oninput="updateMemberField('q31_son', this.value)">
+                <input type="number" id="q31_dau" placeholder="પુત્રી" min="0" max="20" oninput="updateMemberField('q31_dau', this.value)">
+              </div>
+            </div>
+            <div class="form-group">
+              <label><span class="q-num">32</span> ક્યારેય જીવિત જન્મેલ બાળકો</label>
+              <div class="form-grid" style="gap:6px;">
+                <input type="number" id="q32_son" placeholder="પુત્ર" min="0" max="20" oninput="updateMemberField('q32_son', this.value)">
+                <input type="number" id="q32_dau" placeholder="પુત્રી" min="0" max="20" oninput="updateMemberField('q32_dau', this.value)">
+              </div>
+            </div>
+            <div class="form-group" id="wrap-q33">
+              <label><span class="q-num">33</span> છેલ્લા ૧ વર્ષમાં જન્મેલ બાળકો</label>
+              <div class="form-grid" style="gap:6px;">
+                <input type="number" id="q33_son" placeholder="પુત્ર" min="0" max="5" oninput="updateMemberField('q33_son', this.value)">
+                <input type="number" id="q33_dau" placeholder="પુત્રી" min="0" max="5" oninput="updateMemberField('q33_dau', this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 7 -->
+      <div class="sec-box" id="sec-7">
+        <div class="sec-head" onclick="toggleSec('sec-7')">
+          <span>🪪 વિભાગ ૭: કોવિડ રસી, બેંક અને ઓળખપત્રો (મુદ્દા ૩૪ થી ૪૦)</span>
+          <span class="sec-arrow">▼</span>
+        </div>
+        <div class="sec-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label><span class="q-num">34</span> કોવિડ-૧૯ રસી મુકાવેલ છે? / કયો જિલ્લો</label>
+              <div class="form-grid" style="gap:6px;">
+                <select id="q34_has" onchange="updateMemberField('q34_has', this.value); applyConditionalLogic();">
+                  <option value="હા">હા</option>
+                  <option value="ના">ના</option>
+                </select>
+                <input type="text" id="q34_dist" placeholder="જિલ્લો (દા.ત. સુરત)" oninput="updateMemberField('q34_dist', this.value)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">35</span> બેંક ખાતાઓની ફક્ત કુલ સંખ્યા</label>
+              <input type="number" id="q35" placeholder="દા.ત. 1, 2 (ન હોય તો 0)" min="0" max="20" oninput="updateMemberField('q35', this.value)">
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">36</span> મોબાઈલ નંબર</label>
+              <div class="form-grid" style="gap:6px;">
+                <select id="q36_has" onchange="updateMemberField('q36_has', this.value); applyConditionalLogic();">
+                  <option value="હા">હા</option>
+                  <option value="ના">ના</option>
+                </select>
+                <input type="tel" id="q36_no" placeholder="૧૦ અંકનો મોબાઈલ નં." maxlength="10" oninput="updateMemberField('q36_no', this.value)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">37</span> આધારકાર્ડ નંબર</label>
+              <div class="form-grid" style="gap:6px;">
+                <select id="q37_has" onchange="updateMemberField('q37_has', this.value); applyConditionalLogic();">
+                  <option value="હા">હા</option>
+                  <option value="ના">ના</option>
+                </select>
+                <input type="text" id="q37_no" placeholder="આધાર નંબર લખો" maxlength="14" oninput="updateMemberField('q37_no', this.value)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">38</span> વોટર આઈડી (ચૂંટણીકાર્ડ)</label>
+              <div class="form-grid" style="gap:6px;">
+                <select id="q38_has" onchange="updateMemberField('q38_has', this.value); applyConditionalLogic();">
+                  <option value="હા">હા</option>
+                  <option value="ના">ના</option>
+                </select>
+                <input type="text" id="q38_no" placeholder="ચૂંટણીકાર્ડ નંબર (EPIC)" oninput="updateMemberField('q38_no', this.value.toUpperCase())">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">39</span> પાસપોર્ટ નંબર</label>
+              <div class="form-grid" style="gap:6px;">
+                <select id="q39_has" onchange="updateMemberField('q39_has', this.value); applyConditionalLogic();">
+                  <option value="ના">ના</option>
+                  <option value="હા">હા</option>
+                </select>
+                <input type="text" id="q39_no" placeholder="પાસપોર્ટ નંબર" oninput="updateMemberField('q39_no', this.value.toUpperCase())">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><span class="q-num">40</span> ડ્રાઈવિંગ લાયસન્સ છે? (ફક્ત હા કે ના)</label>
+              <select id="q40" onchange="updateMemberField('q40', this.value)">
+                <option value="ના">ના</option>
+                <option value="હા">હા</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Action & Member Nav -->
+      <div class="card">
+        <div class="btn-group" style="justify-content:space-between; margin-bottom:9px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-prev-mem" onclick="stepMember(-1)">⬅️ આગળનો સભ્ય</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-next-mem" onclick="stepMember(1)">પછીનો સભ્ય ➡️</button>
+        </div>
+        <div class="btn-group">
+          <button type="submit" class="btn btn-success">💾 સેવ કરો</button>
+          <button type="button" class="btn btn-primary" onclick="addMemberToCurrentFamily()">➕ નવો સભ્ય ઉમેરો</button>
+          <button type="button" class="btn btn-warning" onclick="openPrintTab('current')">🖨️ A4 પ્રિવ્યુ</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= TAB 3: A4 PRINT / PDF & EXCEL ================= -->
+  <section id="tab-print" class="tab-pane">
+    <div class="card no-print">
+      <div class="card-title">
+        <span>🖨️ A4 રજીસ્ટર PDF અને અસલી Excel (.xlsx) એક્સપોર્ટ</span>
+      </div>
+      <div class="btn-group" style="margin-bottom:10px;">
+        <select id="print-scope" style="width:auto; min-width:175px;" onchange="renderPrintPreview()">
+          <option value="current">માત્ર પસંદ કરેલ કુટુંબ</option>
+          <option value="all">તમામ કુટુંબો + બ્લોક સારાંશ</option>
+          <option value="summary">માત્ર બ્લોક સારાંશ રિપોર્ટ</option>
+        </select>
+        <label style="font-size:0.8rem; background:#f1f5f9; padding:6px 10px; border-radius:8px; cursor:pointer;">
+          <input type="checkbox" id="chk-guj-num" onchange="renderPrintPreview()" style="width:15px; height:15px;"> ગુજરાતી અંકો (૦૧૨૩)
+        </label>
+      </div>
+      <div class="btn-group" style="margin-bottom:8px;">
+        <button class="btn btn-primary" onclick="printRegisterPDF()">🖨️ A4 PDF પ્રિન્ટ / સેવ કરો</button>
+        <button class="btn btn-success" onclick="exportToXLSX()">📊 Excel (.xlsx) ડાઉનલોડ</button>
+        <button class="btn btn-soft" onclick="exportCSV()">📄 CSV</button>
+      </div>
+      <p class="hint">💡 PDF સેવ કરતી વખતે <b>Save as PDF → Paper Size: ISO A4 (Portrait) → Scale: 100% / Default</b> રાખો. દરેક પાનાના અંતે ગણતરીદારનું નામ અને સહી સંપૂર્ણ રીતે આવશે.</p>
+    </div>
+
+    <div class="zoom-toolbar no-print">
+      <span class="zoom-label" id="zoom-status-reg">📱 સ્ક્રીન ફિટ પ્રિવ્યુ</span>
+      <div class="btn-group">
+        <button class="btn btn-soft btn-sm" onclick="setZoom('reg','fit')">📱 સ્ક્રીન ફિટ</button>
+        <button class="btn btn-outline btn-sm" onclick="adjustZoom('reg', -0.12)">➖</button>
+        <button class="btn btn-outline btn-sm" onclick="adjustZoom('reg', 0.12)">➕</button>
+        <button class="btn btn-outline btn-sm" onclick="setZoom('reg', 1)">100%</button>
+      </div>
+    </div>
+    <div class="preview-viewport" id="viewport-reg">
+      <div id="print-area"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: CITIZEN DOCUMENT CHECKLIST & SLIPS ================= -->
+  <section id="tab-checklist" class="tab-pane">
+    <div class="card no-print">
+      <div class="card-title">
+        <span>📋 મુલાકાત પહેલા નાગરિકો માટે જરૂરી કાગળોની સૂચના</span>
+      </div>
+      <p style="font-size:0.86rem; color:#475569; margin-bottom:10px;">
+        મુલાકાતના ૧ દિવસ પહેલા નીચેની સૂચના WhatsApp ગ્રુપમાં મોકલો અથવા ૧ A4 પેજમાં ૪ ચિઠ્ઠી પ્રિન્ટ કરી ઘરે-ઘરે વહેંચો:
+      </p>
+
+      <div class="check-item">
+        <span class="check-icon">👨‍👩‍👧</span>
+        <div>
+          <strong>મુદ્દા ૧૧ અને ૧૨ — માતા-પિતાની વિગત</strong>
+          <p>ઘરના દરેક સભ્યના પિતા અને માતાનું પૂરું નામ, જન્મતારીખ (અથવા અંદાજિત જન્મવર્ષ/ઉંમર) અને જન્મસ્થળ (ગામ, તાલુકો, જિલ્લો).</p>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <span class="check-icon">🏦</span>
+        <div>
+          <strong>મુદ્દા ૩૫ અને ૩૬ — બેંક ખાતા અને મોબાઈલ નંબર</strong>
+          <p>દરેક સભ્યના નામે ચાલતા કુલ બેંક ખાતાઓની સંખ્યા (ખાતા નંબર નહીં, ફક્ત સંખ્યા) અને ચાલુ મોબાઈલ નંબર.</p>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <span class="check-icon">🪪</span>
+        <div>
+          <strong>મુદ્દા ૩૭ અને ૩૮ — આધારકાર્ડ અને ચૂંટણીકાર્ડ (Voter ID)</strong>
+          <p>પરિવારના તમામ સભ્યોના આધારકાર્ડ અને ૧૮ વર્ષથી ઉપરના સભ્યોના ચૂંટણીકાર્ડ એકસાથે તૈયાર રાખવા.</p>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <span class="check-icon">🛂</span>
+        <div>
+          <strong>મુદ્દા ૩૯ અને ૪૦ — પાસપોર્ટ અને ડ્રાઈવિંગ લાયસન્સ</strong>
+          <p>જો કોઈ સભ્ય પાસે પાસપોર્ટ હોય તો તેનો નંબર અને ડ્રાઈવિંગ લાયસન્સ છે કે નહીં તેની વિગત.</p>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <span class="check-icon">💉</span>
+        <div>
+          <strong>મુદ્દા ૪, ૬, ૧૭, ૩૪ — અન્ય જરૂરી માહિતી</strong>
+          <p>તમામ સભ્યોની જન્મતારીખ, લગ્ન સમયે ઉંમર, ઉચ્ચતમ અભ્યાસ, વ્યવસાય અને કોવિડ-૧૯ રસી મુકાવેલ જિલ્લો.</p>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-top:12px;">
+        <button class="btn btn-success" onclick="shareChecklistWA()">💬 WhatsApp ગ્રુપમાં મોકલો</button>
+        <button class="btn btn-soft" onclick="copyChecklistText()">📋 મેસેજ કોપી</button>
+        <button class="btn btn-primary" onclick="printSlipsPDF()">🖨️ A4 ચિઠ્ઠી પ્રિન્ટ (૪ ચિઠ્ઠી)</button>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-title">📄 A4 ચિઠ્ઠી વિગત (૧ પેજમાં ૪ ચિઠ્ઠી)</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ગણતરીદારનું નામ</label>
+          <input type="text" id="slip-enum-name" placeholder="તમારું નામ" oninput="renderSlips()">
+        </div>
+        <div class="form-group">
+          <label>મુલાકાતની તારીખ / સમય</label>
+          <input type="text" id="slip-visit-date" placeholder="દા.ત. આવતીકાલે સવારે 9 થી 12" oninput="renderSlips()">
+        </div>
+      </div>
+    </div>
+
+    <div class="zoom-toolbar no-print">
+      <span class="zoom-label" id="zoom-status-slip">📱 સ્ક્રીન ફિટ ચિઠ્ઠી પ્રિવ્યુ</span>
+      <div class="btn-group">
+        <button class="btn btn-soft btn-sm" onclick="setZoom('slip','fit')">📱 સ્ક્રીન ફિટ</button>
+        <button class="btn btn-outline btn-sm" onclick="adjustZoom('slip', -0.12)">➖</button>
+        <button class="btn btn-outline btn-sm" onclick="adjustZoom('slip', 0.12)">➕</button>
+        <button class="btn btn-outline btn-sm" onclick="setZoom('slip', 1)">100%</button>
+      </div>
+    </div>
+    <div class="preview-viewport" id="viewport-slip">
+      <div id="slips-print-area"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: SETTINGS & SECURITY ================= -->
+  <section id="tab-settings" class="tab-pane no-print">
+    <div class="card" style="border-top: 4px solid var(--accent);">
+      <div class="card-title">⚙️ એકવાર સેટ કરો, બધે આપોઆપ ભરાય (Auto-Fill Defaults)</div>
+      <p class="hint" style="margin-bottom:12px;">તમારા બ્લોકની સામાન્ય વિગતો અહીં એકવાર ભરી <b>"સેટિંગ્સ સેવ કરો"</b> દબાવો. દરેક નવા કુટુંબ અને નવા સભ્યમાં આ વિગતો આપોઆપ ભરાશે.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ડિફોલ્ટ બ્લોક નં. *</label>
+          <input type="text" id="set-block" placeholder="દા.ત. 012">
+        </div>
+        <div class="form-group">
+          <label>ડિફોલ્ટ વિસ્તારનું નામ *</label>
+          <div class="input-wrap">
+            <input type="text" id="set-area" placeholder="ગામ / ફળિયું / વોર્ડ">
+            <button type="button" class="mic-btn" onclick="startVoice('set-area', this)">🎤</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ડિફોલ્ટ ગામ, તાલુકો, જિલ્લો (જન્મસ્થળ માટે)</label>
+          <div class="input-wrap">
+            <input type="text" id="set-place" placeholder="દા.ત. કોસાડી, તા.માંગરોળ, જિ.સુરત">
+            <button type="button" class="mic-btn" onclick="startVoice('set-place', this)">🎤</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ડિફોલ્ટ જિલ્લો (કોવિડ-૧૯ રસી મુદ્દો ૩૪)</label>
+          <input type="text" id="set-covid-dist" placeholder="દા.ત. સુરત">
+        </div>
+        <div class="form-group">
+          <label>ડિફોલ્ટ ધર્મ</label>
+          <select id="set-religion">
+            <option value="હિન્દુ">હિન્દુ</option>
+            <option value="ઇસ્લામ">ઇસ્લામ</option>
+            <option value="ખ્રિસ્તી">ખ્રિસ્તી</option>
+            <option value="શીખ">શીખ</option>
+            <option value="બૌદ્ધ">બૌદ્ધ</option>
+            <option value="જૈન">જૈન</option>
+            <option value="અન્ય">અન્ય</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ડિફોલ્ટ માતૃભાષા</label>
+          <input type="text" id="set-lang-m" value="ગુજરાતી">
+        </div>
+        <div class="form-group">
+          <label>ડિફોલ્ટ અન્ય ભાષા ૧</label>
+          <input type="text" id="set-lang-o1" value="હિન્દી">
+        </div>
+        <div class="form-group">
+          <label>ડિફોલ્ટ અન્ય ભાષા ૨</label>
+          <input type="text" id="set-lang-o2" value="">
+        </div>
+        <div class="form-group full">
+          <label>ગણતરીદારનું નામ (રજીસ્ટર અને ચિઠ્ઠીમાં છાપવા માટે) *</label>
+          <div class="input-wrap">
+            <input type="text" id="set-enum" placeholder="ગણતરીદારનું પૂરું નામ">
+            <button type="button" class="mic-btn" onclick="startVoice('set-enum', this)">🎤</button>
+          </div>
+        </div>
+      </div>
+      <div class="btn-group" style="margin-top:14px;">
+        <button class="btn btn-primary" onclick="saveSettings()">💾 સેટિંગ્સ સેવ કરો</button>
+        <button class="btn btn-soft" onclick="openWelcomeModal()">📖 માર્ગદર્શિકા જુઓ</button>
+      </div>
+    </div>
+
+    <!-- Security & PIN Card -->
+    <div class="card" style="border-top: 4px solid var(--success);">
+      <div class="card-title">🔐 ડેટા સુરક્ષા અને મોબાઈલ PIN લોક</div>
+      <p class="hint" style="margin-bottom:10px;">
+        નાગરિકોની ખાનગી માહિતીની સુરક્ષા માટે તમે ૪ અંકનો PIN લોક રાખી શકો છો. જ્યારે ટૂલ ખોલશો ત્યારે આ PIN વગર કોઈ ડેટા જોઈ શકશે નહીં.
+      </p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>૪ અંકનો સુરક્ષા PIN (વૈકલ્પિક)</label>
+          <input type="password" id="set-pin" maxlength="4" inputmode="numeric" placeholder="દા.ત. 1234">
+        </div>
+        <div class="form-group" style="justify-content:flex-end;">
+          <div class="btn-group">
+            <button class="btn btn-success btn-sm" onclick="savePin()">🔒 PIN સેટ કરો</button>
+            <button class="btn btn-outline btn-sm" id="btn-remove-pin" style="display:none;" onclick="removePin()">🔓 PIN હટાવો</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid #e2e8f0;" class="btn-group">
+        <button class="btn btn-warning btn-sm" onclick="exportJSON()">⬇️ JSON બેકઅપ લો</button>
+        <button class="btn btn-outline btn-sm" onclick="openTrashModal()">♻️ રિસાયકલ બિન જુઓ</button>
+        <button class="btn btn-danger btn-sm" onclick="openClearAllModal()">🗑️ તમામ ડેટા ડિલીટ કરો</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDITS & SOCIAL FOOTER -->
+  <footer class="credits-card no-print">
+    <h4>✨ તૈયાર કરનાર</h4>
+    <p><strong>જતીન સુથાર</strong> અને <strong>દિગ્વિજયસિંહ ઝાલા</strong></p>
+    <div class="social-btns">
+      <a href="https://dbzala.blogspot.com" target="_blank" rel="noopener" class="social-btn btn-blog">🌐 બ્લોગ (dbzala.blogspot.com)</a>
+      <a href="https://t.me/teachingtreks" target="_blank" rel="noopener" class="social-btn btn-tg">✈️ Telegram ચેનલ</a>
+      <a href="https://whatsapp.com/channel/0029VaAvM8w0rGiLYcQmWx2k" target="_blank" rel="noopener" class="social-btn btn-wa">💬 WhatsApp ચેનલ</a>
+    </div>
+  </footer>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav no-print">
+  <button class="nav-btn active" id="nav-list" onclick="switchTab('list')">
+    <span class="nav-icon">🏠</span>
+    <span>કુટુંબો</span>
+  </button>
+  <button class="nav-btn" id="nav-entry" onclick="switchTab('entry')">
+    <span class="nav-icon">📝</span>
+    <span>એન્ટ્રી</span>
+  </button>
+  <button class="nav-btn" id="nav-print" onclick="openPrintTab('current')">
+    <span class="nav-icon">🖨️</span>
+    <span>A4 PDF</span>
+  </button>
+  <button class="nav-btn" id="nav-checklist" onclick="switchTab('checklist')">
+    <span class="nav-icon">📋</span>
+    <span>સૂચના</span>
+  </button>
+  <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+    <span class="nav-dot" id="settings-dot"></span>
+    <span class="nav-icon">⚙️</span>
+    <span>સેટિંગ્સ</span>
+  </button>
+</nav>
+
+<script>
+const STORAGE_KEY = 'vasti_ganatari_2027_v1';
+const SETTINGS_KEY = 'vasti_ganatari_2027_settings_v1';
+const TRASH_KEY = 'vasti_ganatari_2027_trash_v1';
+const SNAPSHOT_KEY = 'vasti_ganatari_2027_snapshot_v1';
+const META_KEY = 'vasti_ganatari_2027_meta_v1';
+const WELCOME_KEY = 'vasti_ganatari_2027_welcome_seen';
+const PIN_KEY = 'vasti_ganatari_2027_pin_v1';
+
+let appSettings = {
+  block: '', area: '', place: '', covidDist: '',
+  religion: 'હિન્દુ', langM: 'ગુજરાતી', langO1: 'હિન્દી', langO2: '',
+  enumName: '', configured: false
+};
+let appMeta = { lastBackupAt: null, changesSinceBackup: 0 };
+let families = [];
+let trashFamilies = [];
+let activeFamilyId = null;
+let activeMemberIdx = 0;
+let pendingImportObj = null;
+let lastUndoAction = null;
+
+const zoomState = { reg: 'fit', slip: 'fit' };
+
+function uid() {
+  return 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+/* Safe string helper: NEVER drops 0! */
+function strVal(v) {
+  return (v === null || v === undefined) ? '' : String(v);
+}
+
+function showToast(msg, undoFn = null, duration = 2700) {
+  const t = document.getElementById('toast');
+  const m = document.getElementById('toast-msg');
+  const u = document.getElementById('toast-undo');
+  m.textContent = msg;
+  lastUndoAction = undoFn;
+  u.style.display = undoFn ? 'inline-block' : 'none';
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    t.classList.remove('show');
+    lastUndoAction = null;
+  }, undoFn ? 6500 : duration);
+}
+
+function executeLastUndo() {
+  if (typeof lastUndoAction === 'function') {
+    const fn = lastUndoAction;
+    lastUndoAction = null;
+    document.getElementById('toast').classList.remove('show');
+    fn();
+  }
+}
+
+function toGujDigits(str) {
+  const s = strVal(str);
+  if (!document.getElementById('chk-guj-num')?.checked) return s;
+  const map = ['૦','૧','૨','૩','૪','૫','૬','૭','૮','૯'];
+  return s.replace(/\d/g, d => map[d]);
+}
+
+function esc(str) {
+  return strVal(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function fmt(str) {
+  return esc(toGujDigits(str));
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function openWelcomeModal() {
+  document.getElementById('welcome-modal').classList.add('open');
+}
+
+function closeWelcomeModal() {
+  if (document.getElementById('chk-dont-show').checked) {
+    localStorage.setItem(WELCOME_KEY, '1');
+  }
+  closeModal('welcome-modal');
+}
+
+function goToSettingsFromModal() {
+  closeWelcomeModal();
+  switchTab('settings');
+  setTimeout(() => document.getElementById('set-block').focus(), 250);
+}
+
+/* ================= PIN SECURITY ================= */
+function initPinState() {
+  const pin = localStorage.getItem(PIN_KEY);
+  document.getElementById('hdr-lock-btn').style.display = pin ? 'flex' : 'none';
+  document.getElementById('btn-remove-pin').style.display = pin ? 'inline-flex' : 'none';
+  if (pin) {
+    document.getElementById('pin-lock-screen').classList.add('open');
+    setTimeout(() => document.getElementById('pin-unlock-input').focus(), 200);
+  }
+}
+
+function savePin() {
+  const val = document.getElementById('set-pin').value.trim();
+  if (!/^\d{4}$/.test(val)) {
+    showToast('⚠️ કૃપા કરીને બરાબર ૪ અંક (દા.ત. 1234) નાખો!');
+    return;
+  }
+  localStorage.setItem(PIN_KEY, val);
+  document.getElementById('set-pin').value = '';
+  document.getElementById('hdr-lock-btn').style.display = 'flex';
+  document.getElementById('btn-remove-pin').style.display = 'inline-flex';
+  showToast('🔒 ૪ અંકનો સુરક્ષા PIN સેટ થઈ ગયો!');
+}
+
+function removePin() {
+  if (!confirm('શું તમે PIN લોક હટાવવા માંગો છો?')) return;
+  localStorage.removeItem(PIN_KEY);
+  document.getElementById('hdr-lock-btn').style.display = 'none';
+  document.getElementById('btn-remove-pin').style.display = 'none';
+  showToast('🔓 PIN લોક હટાવી દેવામાં આવ્યો');
+}
+
+function lockAppNow() {
+  if (!localStorage.getItem(PIN_KEY)) return;
+  document.getElementById('pin-unlock-input').value = '';
+  document.getElementById('pin-error').textContent = '';
+  document.getElementById('pin-lock-screen').classList.add('open');
+}
+
+function checkUnlockPin(force = false) {
+  const inp = document.getElementById('pin-unlock-input');
+  const val = inp.value.trim();
+  const saved = localStorage.getItem(PIN_KEY);
+  if (val.length === 4 || force) {
+    if (val === saved) {
+      document.getElementById('pin-lock-screen').classList.remove('open');
+      document.getElementById('pin-error').textContent = '';
+      inp.value = '';
+    } else {
+      document.getElementById('pin-error').textContent = '❌ ખોટો PIN! ફરી પ્રયત્ન કરો.';
+      inp.value = '';
+    }
+  }
+}
+
+/* ================= SAFETY & BACKUP INDICATORS ================= */
+function updateSetupAndBackupUI() {
+  const missing = !appSettings.configured && (!appSettings.block || !appSettings.area);
+  document.getElementById('home-setup-banner').style.display = missing ? 'flex' : 'none';
+  document.getElementById('settings-dot').classList.toggle('show', missing);
+
+  document.getElementById('trash-count').textContent = trashFamilies.length;
+
+  // Backup status badge
+  const badge = document.getElementById('last-backup-badge');
+  if (appMeta.lastBackupAt) {
+    const dt = new Date(appMeta.lastBackupAt);
+    badge.textContent = 'છેલ્લો બેકઅપ: ' + dt.toLocaleDateString('gu-IN') + ' ' + dt.toLocaleTimeString('gu-IN', { hour: '2-digit', minute: '2-digit' });
+    badge.className = 'badge badge-ok';
+  } else {
+    badge.textContent = 'છેલ્લો બેકઅપ: હજુ લીધો નથી';
+    badge.className = 'badge badge-warn';
+  }
+
+  // Backup alert banner
+  const alertEl = document.getElementById('backup-alert-banner');
+  const hoursSince = appMeta.lastBackupAt ? (Date.now() - new Date(appMeta.lastBackupAt).getTime()) / 3600000 : 999;
+  const needBackup = families.length > 0 && (appMeta.changesSinceBackup >= 2 || (!appMeta.lastBackupAt && families.length >= 1) || (hoursSince >= 24 && appMeta.changesSinceBackup > 0));
+  if (needBackup) {
+    alertEl.style.display = 'flex';
+    const txt = !appMeta.lastBackupAt
+      ? `તમે ${families.length} કુટુંબ નોંધ્યા છે પણ હજુ સુધી એકપણ JSON બેકઅપ લીધો નથી! સુરક્ષા માટે હમણાં જ બેકઅપ સેવ કરો.`
+      : `છેલ્લા બેકઅપ પછી ${appMeta.changesSinceBackup} નવા ફેરફાર થયા છે. મોબાઈલ કેશ સાફ થાય તે પહેલા નવો JSON બેકઅપ લઈ લો.`;
+    document.getElementById('backup-alert-text').textContent = txt;
+  } else {
+    alertEl.style.display = 'none';
+  }
+
+  // Rollback button visibility
+  const hasSnap = !!localStorage.getItem(SNAPSHOT_KEY);
+  document.getElementById('btn-rollback').style.display = hasSnap ? 'inline-flex' : 'none';
+}
+
+function saveSafetySnapshot(reason) {
+  const snap = {
+    savedAt: new Date().toISOString(),
+    reason,
+    families: JSON.parse(JSON.stringify(families)),
+    settings: JSON.parse(JSON.stringify(appSettings))
+  };
+  localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snap));
+  updateSetupAndBackupUI();
+}
+
+function rollbackSnapshot() {
+  try {
+    const raw = localStorage.getItem(SNAPSHOT_KEY);
+    if (!raw) { showToast('કોઈ સ્નેપશોટ ઉપલબ્ધ નથી'); return; }
+    const snap = JSON.parse(raw);
+    const dt = new Date(snap.savedAt).toLocaleString('gu-IN');
+    if (!confirm(`શું તમે ${dt} ના રોજની છેલ્લી સુરક્ષિત સ્થિતિ (${snap.families.length} કુટુંબો) પાછી લાવવા માંગો છો?`)) return;
+    families = snap.families || [];
+    if (snap.settings) {
+      appSettings = { ...appSettings, ...snap.settings };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+    }
+    activeFamilyId = families[0]?.id || null;
+    persist(false);
+    renderFamilyList();
+    showToast('⏪ છેલ્લી સુરક્ષિત સ્થિતિ પાછી આવી ગઈ!');
+  } catch (e) { showToast('સ્નેપશોટ લોડ કરવામાં ભૂલ'); }
+}
+
+function createBlankMember(isHead = false) {
+  return {
+    q1: '',
+    q2: isHead ? 'પોતે' : 'પુત્ર',
+    q3: 'પુરુષ',
+    q4_dd: '', q4_mm: '', q4_yyyy: '', q4_age: '',
+    q5: isHead ? 'હાલમાં પરિણીત' : 'લગ્ન કરેલ ન હોય તેવા',
+    q6: '', q7: '',
+    q8: 'ભારતીય',
+    q9: appSettings.religion || 'હિન્દુ',
+    q10_cat: 'લાગુ પડતી નથી', q10_sub: '',
+    q11a: '', q11b_dd: '', q11b_mm: '', q11b_yyyy: '', q11b_age: '', q11c: appSettings.place || '', q11d: appSettings.religion || 'હિન્દુ',
+    q12a: '', q12b_dd: '', q12b_mm: '', q12b_yyyy: '', q12b_age: '', q12c: appSettings.place || '', q12d: appSettings.religion || 'હિન્દુ',
+    q13_has: 'ના', q13_type: '',
+    q14_m: appSettings.langM || 'ગુજરાતી', q14_o1: appSettings.langO1 || '', q14_o2: appSettings.langO2 || '',
+    q15_lit: 'હા', q15_dig: 'હા',
+    q16_att: 'ના', q16_det: 'પહેલા જતા હતા',
+    q17_lvl: 'ધો.૧૦ (SSC)', q17_str: '',
+    q18: isHead ? '6 મહિનાથી વધુ' : 'કામ ન કરનાર',
+    q19: '', q20: '', q21: '', q22: '',
+    q25_dist: '', q25_time: '', q25_mode: '',
+    q23: isHead ? '' : 'વિદ્યાર્થી',
+    q24: 'ના',
+    isNative: true,
+    q26: appSettings.place || '',
+    q27: '', q28: '', q29: '', q30: '',
+    q31_son: '', q31_dau: '',
+    q32_son: '', q32_dau: '',
+    q33_son: '', q33_dau: '',
+    q34_has: 'હા', q34_dist: appSettings.covidDist || '',
+    q35: '1',
+    q36_has: isHead ? 'હા' : 'ના', q36_no: '',
+    q37_has: 'હા', q37_no: '',
+    q38_has: isHead ? 'હા' : 'ના', q38_no: '',
+    q39_has: 'ના', q39_no: '',
+    q40: 'ના'
+  };
+}
+
+function loadFromStorage() {
+  try {
+    const s = localStorage.getItem(SETTINGS_KEY);
+    if (s) appSettings = { ...appSettings, ...JSON.parse(s) };
+    const d = localStorage.getItem(STORAGE_KEY);
+    if (d) families = JSON.parse(d);
+    const tr = localStorage.getItem(TRASH_KEY);
+    if (tr) trashFamilies = JSON.parse(tr);
+    const mt = localStorage.getItem(META_KEY);
+    if (mt) appMeta = { ...appMeta, ...JSON.parse(mt) };
+  } catch (e) { console.error(e); }
+
+  // Ask browser for persistent storage to prevent Android Chrome auto-eviction
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(() => {});
+  }
+
+  document.getElementById('set-block').value = appSettings.block || '';
+  document.getElementById('set-area').value = appSettings.area || '';
+  document.getElementById('set-place').value = appSettings.place || '';
+  document.getElementById('set-covid-dist').value = appSettings.covidDist || '';
+  document.getElementById('set-religion').value = appSettings.religion || 'હિન્દુ';
+  document.getElementById('set-lang-m').value = appSettings.langM || 'ગુજરાતી';
+  document.getElementById('set-lang-o1').value = appSettings.langO1 || '';
+  document.getElementById('set-lang-o2').value = appSettings.langO2 || '';
+  document.getElementById('set-enum').value = appSettings.enumName || '';
+  document.getElementById('slip-enum-name').value = appSettings.enumName || '';
+
+  if (families.length > 0) activeFamilyId = families[0].id;
+  updateSetupAndBackupUI();
+  renderStats();
+  renderFamilyList();
+  renderSlips();
+  initPinState();
+
+  const seen = localStorage.getItem(WELCOME_KEY);
+  if (!seen && !appSettings.configured && !localStorage.getItem(PIN_KEY)) {
+    setTimeout(openWelcomeModal, 350);
+  }
+}
+
+function persist(countAsChange = true) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(families));
+    localStorage.setItem(TRASH_KEY, JSON.stringify(trashFamilies));
+    if (countAsChange) {
+      appMeta.changesSinceBackup = (appMeta.changesSinceBackup || 0) + 1;
+      localStorage.setItem(META_KEY, JSON.stringify(appMeta));
+    }
+    const tStr = new Date().toLocaleTimeString('gu-IN', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('autosave-badge').innerHTML = `<span class="dot-green"></span> સેવ ${tStr}`;
+  } catch (e) {
+    showToast('⚠️ મોબાઈલ સ્ટોરેજ ભરાઈ ગયું છે! તરત JSON બેકઅપ લો.');
+  }
+  renderStats();
+  updateSetupAndBackupUI();
+}
+
+function saveSettings() {
+  appSettings = {
+    block: document.getElementById('set-block').value.trim(),
+    area: document.getElementById('set-area').value.trim(),
+    place: document.getElementById('set-place').value.trim(),
+    covidDist: document.getElementById('set-covid-dist').value.trim(),
+    religion: document.getElementById('set-religion').value,
+    langM: document.getElementById('set-lang-m').value.trim() || 'ગુજરાતી',
+    langO1: document.getElementById('set-lang-o1').value.trim(),
+    langO2: document.getElementById('set-lang-o2').value.trim(),
+    enumName: document.getElementById('set-enum').value.trim(),
+    configured: true
+  };
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+  document.getElementById('slip-enum-name').value = appSettings.enumName;
+  updateSetupAndBackupUI();
+  renderSlips();
+  showToast('✅ ડિફોલ્ટ સેટિંગ્સ સેવ થઈ ગયા! હવે નવા કુટુંબમાં આપોઆપ ભરાશે.');
+}
+
+function getActiveFamily() {
+  return families.find(f => f.id === activeFamilyId) || null;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('nav-' + tab).classList.add('active');
+
+  if (tab === 'entry') {
+    if (!getActiveFamily()) {
+      if (families.length > 0) activeFamilyId = families[0].id;
+      else createNewFamily(false);
+    }
+    loadFamilyIntoForm();
+  } else if (tab === 'list') {
+    renderFamilyList();
+  } else if (tab === 'print') {
+    renderPrintPreview();
+  } else if (tab === 'checklist') {
+    renderSlips();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openPrintTab(scope) {
+  if (families.length === 0) {
+    showToast('પહેલા ઓછામાં ઓછું એક કુટુંબ ઉમેરો!');
+    return;
+  }
+  document.getElementById('print-scope').value = scope || 'current';
+  switchTab('print');
+}
+
+function createNewFamily(goToTab = true) {
+  const nextNo = String(families.length + 1).padStart(3, '0');
+  const fam = {
+    id: uid(),
+    block: appSettings.block || '',
+    area: appSettings.area || '',
+    building: nextNo,
+    house: nextNo,
+    familyNo: nextNo,
+    members: [createBlankMember(true)]
+  };
+  families.push(fam);
+  activeFamilyId = fam.id;
+  activeMemberIdx = 0;
+  persist(true);
+  if (goToTab) switchTab('entry');
+  showToast('➕ નવું કુટુંબ #' + nextNo + ' બનાવવામાં આવ્યું');
+}
+
+function loadSampleFamily() {
+  const nextNo = String(families.length + 1).padStart(3, '0');
+  const fam = {
+    id: uid(),
+    block: appSettings.block || '005',
+    area: appSettings.area || 'પટેલ ફળિયું, કોસાડી',
+    building: nextNo,
+    house: nextNo,
+    familyNo: nextNo,
+    members: [
+      {
+        ...createBlankMember(true),
+        q1: 'મહેશભાઈ રમણભાઈ પટેલ', q2: 'પોતે', q3: 'પુરુષ',
+        q4_dd: '15', q4_mm: '06', q4_yyyy: '1984', q4_age: '42',
+        q5: 'હાલમાં પરિણીત', q6: '24', q7: 'રેખાબેન મહેશભાઈ પટેલ',
+        q8: 'ભારતીય', q9: 'હિન્દુ', q10_cat: 'લાગુ પડતી નથી', q10_sub: '',
+        q11a: 'રમણભાઈ કાળુભાઈ પટેલ', q11b_dd: '', q11b_mm: '', q11b_yyyy: '1956', q11b_age: '70', q11c: 'કોસાડી, તા.માંગરોળ, જિ.સુરત', q11d: 'હિન્દુ',
+        q12a: 'શાંતાબેન રમણભાઈ પટેલ', q12b_dd: '', q12b_mm: '', q12b_yyyy: '1960', q12b_age: '66', q12c: 'મોસાલી, તા.માંગરોળ, જિ.સુરત', q12d: 'હિન્દુ',
+        q13_has: 'ના', q14_m: 'ગુજરાતી', q14_o1: 'હિન્દી', q14_o2: 'અંગ્રેજી',
+        q15_lit: 'હા', q15_dig: 'હા', q16_att: 'ના', q16_det: 'પહેલા જતા હતા',
+        q17_lvl: 'સ્નાતક (Graduate)', q17_str: 'કોમર્સ',
+        q18: '6 મહિનાથી વધુ', q19: 'ખેડૂત', q20: 'ખેતી અને પશુપાલન', q21: 'કૃષિ', q22: 'માલિક',
+        q25_dist: '2 કિમી', q25_time: '10 મિનિટ', q25_mode: 'બાઈક/સ્કૂટર',
+        q23: '', q24: 'ના', isNative: true, q26: 'કોસાડી, તા.માંગરોળ, જિ.સુરત', q27: '', q28: '', q29: '42', q30: '',
+        q34_has: 'હા', q34_dist: 'સુરત', q35: '2',
+        q36_has: 'હા', q36_no: '9825000001',
+        q37_has: 'હા', q37_no: '',
+        q38_has: 'હા', q38_no: 'GJX1234567',
+        q39_has: 'ના', q39_no: '', q40: 'હા'
+      },
+      {
+        ...createBlankMember(false),
+        q1: 'રેખાબેન મહેશભાઈ પટેલ', q2: 'પત્ની', q3: 'સ્ત્રી',
+        q4_dd: '10', q4_mm: '03', q4_yyyy: '1987', q4_age: '39',
+        q5: 'હાલમાં પરિણીત', q6: '21', q7: 'મહેશભાઈ રમણભાઈ પટેલ',
+        q8: 'ભારતીય', q9: 'હિન્દુ', q10_cat: 'લાગુ પડતી નથી', q10_sub: '',
+        q11a: 'નટવરભાઈ પટેલ', q11b_dd: '', q11b_mm: '', q11b_yyyy: '1962', q11b_age: '64', q11c: 'કીમ, તા.ઓલપાડ, જિ.સુરત', q11d: 'હિન્દુ',
+        q12a: 'કમળાબેન નટવરભાઈ પટેલ', q12b_dd: '', q12b_mm: '', q12b_yyyy: '1965', q12b_age: '61', q12c: 'ઓલપાડ, જિ.સુરત', q12d: 'હિન્દુ',
+        q13_has: 'ના', q14_m: 'ગુજરાતી', q14_o1: 'હિન્દી', q14_o2: '',
+        q15_lit: 'હા', q15_dig: 'હા', q16_att: 'ના', q16_det: 'પહેલા જતા હતા',
+        q17_lvl: 'ધો.૧૨ (HSC)', q17_str: 'આર્ટ્સ',
+        q18: 'કામ ન કરનાર', q23: 'ઘરકામ', q24: 'ના',
+        isNative: false, q26: 'કીમ, તા.ઓલપાડ, જિ.સુરત', q27: 'કીમ, તા.ઓલપાડ (ગ્રામ્ય)', q28: 'લગ્ન', q29: '18', q30: '',
+        q31_son: '1', q31_dau: '1', q32_son: '1', q32_dau: '1', q33_son: '0', q33_dau: '0',
+        q34_has: 'હા', q34_dist: 'સુરત', q35: '1',
+        q36_has: 'હા', q36_no: '9825000002',
+        q37_has: 'હા', q37_no: '',
+        q38_has: 'હા', q38_no: 'GJX1234568',
+        q39_has: 'ના', q39_no: '', q40: 'ના'
+      },
+      {
+        ...createBlankMember(false),
+        q1: 'આરવ મહેશભાઈ પટેલ', q2: 'પુત્ર', q3: 'પુરુષ',
+        q4_dd: '22', q4_mm: '08', q4_yyyy: '2012', q4_age: '14',
+        q5: 'લગ્ન કરેલ ન હોય તેવા', q6: '', q7: '',
+        q8: 'ભારતીય', q9: 'હિન્દુ', q10_cat: 'લાગુ પડતી નથી', q10_sub: '',
+        q11a: 'મહેશભાઈ રમણભાઈ પટેલ', q11b_dd: '15', q11b_mm: '06', q11b_yyyy: '1984', q11b_age: '42', q11c: 'કોસાડી, તા.માંગરોળ, જિ.સુરત', q11d: 'હિન્દુ',
+        q12a: 'રેખાબેન મહેશભાઈ પટેલ', q12b_dd: '10', q12b_mm: '03', q12b_yyyy: '1987', q12b_age: '39', q12c: 'કીમ, તા.ઓલપાડ, જિ.સુરત', q12d: 'હિન્દુ',
+        q13_has: 'ના', q14_m: 'ગુજરાતી', q14_o1: 'હિન્દી', q14_o2: 'અંગ્રેજી',
+        q15_lit: 'હા', q15_dig: 'હા', q16_att: 'હા', q16_det: 'માધ્યમિક/ઉ.મા. શાળા',
+        q17_lvl: 'ધો.૯ પાસ', q17_str: '',
+        q18: 'કામ ન કરનાર', q23: 'વિદ્યાર્થી', q24: 'ના',
+        isNative: true, q26: 'કોસાડી, તા.માંગરોળ, જિ.સુરત', q27: '', q28: '', q29: '14', q30: '',
+        q34_has: 'ના', q34_dist: '', q35: '1',
+        q36_has: 'ના', q36_no: '', q37_has: 'હા', q37_no: '',
+        q38_has: 'ના', q38_no: '', q39_has: 'ના', q39_no: '', q40: 'ના'
+      },
+      {
+        ...createBlankMember(false),
+        q1: 'કાવ્યા મહેશભાઈ પટેલ', q2: 'પુત્રી', q3: 'સ્ત્રી',
+        q4_dd: '05', q4_mm: '11', q4_yyyy: '2016', q4_age: '10',
+        q5: 'લગ્ન કરેલ ન હોય તેવા', q6: '', q7: '',
+        q8: 'ભારતીય', q9: 'હિન્દુ', q10_cat: 'લાગુ પડતી નથી', q10_sub: '',
+        q11a: 'મહેશભાઈ રમણભાઈ પટેલ', q11b_dd: '15', q11b_mm: '06', q11b_yyyy: '1984', q11b_age: '42', q11c: 'કોસાડી, તા.માંગરોળ, જિ.સુરત', q11d: 'હિન્દુ',
+        q12a: 'રેખાબેન મહેશભાઈ પટેલ', q12b_dd: '10', q12b_mm: '03', q12b_yyyy: '1987', q12b_age: '39', q12c: 'કીમ, તા.ઓલપાડ, જિ.સુરત', q12d: 'હિન્દુ',
+        q13_has: 'ના', q14_m: 'ગુજરાતી', q14_o1: 'હિન્દી', q14_o2: '',
+        q15_lit: 'હા', q15_dig: 'ના', q16_att: 'હા', q16_det: 'પ્રાથમિક શાળા',
+        q17_lvl: 'પ્રાથમિક (ધો.૫-૭)', q17_str: '',
+        q18: 'કામ ન કરનાર', q23: 'વિદ્યાર્થી', q24: 'ના',
+        isNative: true, q26: 'કોસાડી, તા.માંગરોળ, જિ.સુરત', q27: '', q28: '', q29: '10', q30: '',
+        q34_has: 'ના', q34_dist: '', q35: '1',
+        q36_has: 'ના', q36_no: '', q37_has: 'હા', q37_no: '',
+        q38_has: 'ના', q38_no: '', q39_has: 'ના', q39_no: '', q40: 'ના'
+      }
+    ]
+  };
+  families.push(fam);
+  activeFamilyId = fam.id;
+  activeMemberIdx = 0;
+  persist(true);
+  renderFamilyList();
+  showToast('✨ ૪ સભ્યોનું નમૂના કુટુંબ ઉમેરાઈ ગયું! હવે A4 PDF જુઓ.');
+}
+
+function computeSummaryStats() {
+  const s = {
+    families: families.length, total: 0, male: 0, female: 0, trans: 0,
+    sc: 0, st: 0, literate: 0, digitalLit: 0, working: 0, nonWorking: 0,
+    disabled: 0, covid: 0, bankTotal: 0, mobile: 0, aadhaar: 0, voter: 0, passport: 0, dl: 0
+  };
+  families.forEach(f => {
+    f.members.forEach(m => {
+      s.total++;
+      if (m.q3 === 'પુરુષ') s.male++;
+      else if (m.q3 === 'સ્ત્રી') s.female++;
+      else s.trans++;
+      if (m.q10_cat === 'SC') s.sc++;
+      if (m.q10_cat === 'ST') s.st++;
+      if (m.q15_lit === 'હા') {
+        s.literate++;
+        if (m.q15_dig === 'હા') s.digitalLit++;
+      }
+      if (m.q18 !== 'કામ ન કરનાર') s.working++;
+      else s.nonWorking++;
+      if (m.q13_has === 'હા') s.disabled++;
+      if (m.q34_has === 'હા') s.covid++;
+      s.bankTotal += parseInt(m.q35 || '0', 10) || 0;
+      if (m.q36_has === 'હા') s.mobile++;
+      if (m.q37_has === 'હા') s.aadhaar++;
+      if (m.q38_has === 'હા') s.voter++;
+      if (m.q39_has === 'હા') s.passport++;
+      if (m.q40 === 'હા') s.dl++;
+    });
+  });
+  return s;
+}
+
+function renderStats() {
+  const s = computeSummaryStats();
+  document.getElementById('st-families').textContent = s.families;
+  document.getElementById('st-total').textContent = s.total;
+  document.getElementById('st-male').textContent = s.male;
+  document.getElementById('st-female').textContent = s.female + s.trans;
+}
+
+function renderFamilyList() {
+  const wrap = document.getElementById('family-list-container');
+  const q = (document.getElementById('search-box').value || '').trim().toLowerCase();
+
+  if (families.length === 0) {
+    wrap.innerHTML = `<div style="text-align:center; padding:24px 10px; color:var(--muted);">
+      <div style="font-size:2.2rem; margin-bottom:6px;">📂</div>
+      <p>હજુ સુધી કોઈ કુટુંબ નોંધાયેલ નથી.</p>
+      <p style="font-size:0.8rem; margin-top:4px;">ઉપરના <b>"➕ નવું કુટુંબ"</b> અથવા <b>"✨ નમૂના કુટુંબ"</b> પર ક્લિક કરો.</p>
+    </div>`;
+    return;
+  }
+
+  const filtered = families.filter(f => {
+    if (!q) return true;
+    const headName = (f.members[0]?.q1 || '').toLowerCase();
+    return headName.includes(q) || (f.house || '').toLowerCase().includes(q) || (f.familyNo || '').toLowerCase().includes(q) || (f.area || '').toLowerCase().includes(q);
+  });
+
+  if (filtered.length === 0) {
+    wrap.innerHTML = `<p style="text-align:center; color:var(--muted); padding:16px;">શોધ મુજબ કોઈ કુટુંબ મળ્યું નથી.</p>`;
+    return;
+  }
+
+  wrap.innerHTML = filtered.map((f, idx) => {
+    const head = f.members[0]?.q1 || '(નામ બાકી)';
+    const missingCount = f.members.filter(m => !m.q1 || strVal(m.q4_age) === '').length;
+    const statusBadge = missingCount > 0
+      ? `<span class="badge badge-warn">⚠️ ${missingCount} સભ્ય અધૂરા</span>`
+      : `<span class="badge badge-ok">✔️ પૂર્ણ</span>`;
+    return `<div class="family-item">
+      <div class="family-info">
+        <h3>${idx + 1}. ${esc(head)}</h3>
+        <div class="family-meta">
+          <span class="badge">કુટુંબ: ${esc(f.familyNo || '-')}</span>
+          <span class="badge">ઘર: ${esc(f.house || '-')}</span>
+          <span class="badge">સભ્યો: ${f.members.length}</span>
+          ${statusBadge}
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary btn-sm" onclick="editFamily('${f.id}')">✏️ એડિટ</button>
+        <button class="btn btn-soft btn-sm" onclick="previewSingleFamily('${f.id}')">🖨️ PDF</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteFamily('${f.id}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function editFamily(id) {
+  activeFamilyId = id;
+  activeMemberIdx = 0;
+  switchTab('entry');
+}
+
+function previewSingleFamily(id) {
+  activeFamilyId = id;
+  openPrintTab('current');
+}
+
+/* ================= SAFE TRASH / RECYCLE BIN FOR FAMILIES ================= */
+function deleteFamily(id) {
+  const idx = families.findIndex(f => f.id === id);
+  if (idx === -1) return;
+  const fam = families[idx];
+  const headName = fam.members[0]?.q1 || ('કુટુંબ #' + (fam.familyNo || ''));
+  if (!confirm(`"${headName}" ને રિસાયકલ બિનમાં મોકલવું છે?\n(જો ભૂલથી ડિલીટ થાય તો રિસાયકલ બિનમાંથી પાછું લાવી શકાશે.)`)) return;
+
+  families.splice(idx, 1);
+  trashFamilies.unshift({ ...fam, deletedAt: new Date().toISOString() });
+  if (activeFamilyId === id) activeFamilyId = families[0]?.id || null;
+  persist(true);
+  renderFamilyList();
+
+  showToast(`🗑️ "${headName}" રિસાયકલ બિનમાં ગયું`, () => {
+    restoreFromTrash(fam.id);
+  });
+}
+
+function openTrashModal() {
+  renderTrashList();
+  document.getElementById('trash-modal').classList.add('open');
+}
+
+function renderTrashList() {
+  const wrap = document.getElementById('trash-list-container');
+  document.getElementById('btn-empty-trash').style.display = trashFamilies.length > 0 ? 'inline-flex' : 'none';
+  if (trashFamilies.length === 0) {
+    wrap.innerHTML = `<div style="text-align:center; padding:20px; color:var(--muted);">♻️ રિસાયકલ બિન ખાલી છે.</div>`;
+    return;
+  }
+  wrap.innerHTML = trashFamilies.map(f => {
+    const head = f.members[0]?.q1 || '(નામ બાકી)';
+    const dt = f.deletedAt ? new Date(f.deletedAt).toLocaleString('gu-IN') : '';
+    return `<div class="family-item" style="background:#fef2f2; border-color:#fecaca;">
+      <div class="family-info">
+        <h3>${esc(head)}</h3>
+        <div class="family-meta">
+          <span class="badge">કુટુંબ: ${esc(f.familyNo || '-')}</span>
+          <span class="badge">સભ્યો: ${f.members.length}</span>
+          <span class="badge badge-danger">ડિલીટ: ${esc(dt)}</span>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-success btn-sm" onclick="restoreFromTrash('${f.id}')">♻️ પાછું લાવો</button>
+        <button class="btn btn-danger btn-sm" onclick="purgeFromTrash('${f.id}')">❌ કાયમ કાઢો</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function restoreFromTrash(id) {
+  const idx = trashFamilies.findIndex(f => f.id === id);
+  if (idx === -1) return;
+  const fam = trashFamilies.splice(idx, 1)[0];
+  delete fam.deletedAt;
+  families.push(fam);
+  activeFamilyId = fam.id;
+  persist(true);
+  renderFamilyList();
+  renderTrashList();
+  showToast('♻️ કુટુંબ સફળતાપૂર્વક પાછું આવી ગયું!');
+}
+
+function purgeFromTrash(id) {
+  if (!confirm('ચેતવણી: આ કુટુંબ કાયમ માટે ડિલીટ થઈ જશે અને ફરી પાછું નહીં આવે. આગળ વધવું છે?')) return;
+  trashFamilies = trashFamilies.filter(f => f.id !== id);
+  persist(false);
+  renderTrashList();
+  showToast('❌ કુટુંબ કાયમ માટે દૂર કર્યું');
+}
+
+function emptyTrash() {
+  if (!confirm(`રિસાયકલ બિનમાં રહેલા તમામ ${trashFamilies.length} કુટુંબો કાયમ માટે ડિલીટ કરવા છે?`)) return;
+  trashFamilies = [];
+  persist(false);
+  renderTrashList();
+  showToast('🗑️ રિસાયકલ બિન ખાલી થઈ ગયું');
+}
+
+/* ================= FAMILY & MEMBER FORM ================= */
+function checkDuplicateFamilyNo() {
+  const f = getActiveFamily();
+  const warn = document.getElementById('dup-warn');
+  if (!f || (!f.building && !f.house && !f.familyNo)) { warn.style.display = 'none'; return; }
+  const dup = families.some(x => x.id !== f.id && x.building === f.building && x.house === f.house && x.familyNo === f.familyNo);
+  warn.style.display = dup ? 'block' : 'none';
+}
+
+function loadFamilyIntoForm() {
+  const f = getActiveFamily();
+  if (!f) return;
+  document.getElementById('f-block').value = f.block || '';
+  document.getElementById('f-area').value = f.area || '';
+  document.getElementById('f-building').value = f.building || '';
+  document.getElementById('f-house').value = f.house || '';
+  document.getElementById('f-familyno').value = f.familyNo || '';
+
+  if (activeMemberIdx >= f.members.length) activeMemberIdx = 0;
+  checkDuplicateFamilyNo();
+  renderMemberPills();
+  loadMemberIntoForm();
+}
+
+function syncFamilyMeta() {
+  const f = getActiveFamily();
+  if (!f) return;
+  f.block = document.getElementById('f-block').value;
+  f.area = document.getElementById('f-area').value;
+  f.building = document.getElementById('f-building').value;
+  f.house = document.getElementById('f-house').value;
+  f.familyNo = document.getElementById('f-familyno').value;
+  checkDuplicateFamilyNo();
+  persist(true);
+}
+
+function applyDefaultsToFamily() {
+  const f = getActiveFamily();
+  if (!f) return;
+  if (!appSettings.block && !appSettings.area) {
+    showToast('પહેલા ⚙️ સેટિંગ્સમાં ડિફોલ્ટ માહિતી સેવ કરો!');
+    switchTab('settings');
+    return;
+  }
+  if (appSettings.block) f.block = appSettings.block;
+  if (appSettings.area) f.area = appSettings.area;
+  loadFamilyIntoForm();
+  persist(true);
+  showToast('⚡ ડિફોલ્ટ બ્લોક અને વિસ્તાર ભરાઈ ગયા!');
+}
+
+function renderMemberPills() {
+  const f = getActiveFamily();
+  if (!f) return;
+  const bar = document.getElementById('member-bar');
+  let html = f.members.map((m, i) => {
+    const label = i === 0 ? 'મુખ્ય માણસ' : 'સભ્ય-' + (i + 1);
+    const shortName = m.q1 ? ' (' + m.q1.split(' ')[0] + ')' : '';
+    return `<button type="button" class="member-pill ${i === activeMemberIdx ? 'active' : ''}" onclick="selectMember(${i})">
+      ${i === 0 ? '👑' : '👤'} ${label}${esc(shortName)}
+    </button>`;
+  }).join('');
+  html += `<button type="button" class="member-pill add-pill" onclick="addMemberToCurrentFamily()">➕ નવો સભ્ય</button>`;
+  bar.innerHTML = html;
+
+  document.getElementById('btn-del-member').style.display = (activeMemberIdx === 0 && f.members.length === 1) ? 'none' : 'inline-flex';
+  document.getElementById('btn-prev-mem').disabled = (activeMemberIdx === 0);
+  document.getElementById('btn-next-mem').disabled = (activeMemberIdx >= f.members.length - 1);
+}
+
+function selectMember(idx) {
+  activeMemberIdx = idx;
+  renderMemberPills();
+  loadMemberIntoForm();
+  window.scrollTo({ top: 140, behavior: 'smooth' });
+}
+
+function stepMember(delta) {
+  const f = getActiveFamily();
+  if (!f) return;
+  const next = activeMemberIdx + delta;
+  if (next >= 0 && next < f.members.length) selectMember(next);
+}
+
+function addMemberToCurrentFamily() {
+  const f = getActiveFamily();
+  if (!f) return;
+  const m = createBlankMember(false);
+  const head = f.members[0];
+  if (f.members.length === 1 && head && head.q5 === 'હાલમાં પરિણીત') {
+    if (head.q3 === 'પુરુષ') {
+      m.q2 = 'પત્ની'; m.q3 = 'સ્ત્રી'; m.q5 = 'હાલમાં પરિણીત';
+      m.q7 = head.q1 || ''; m.q18 = 'કામ ન કરનાર'; m.q23 = 'ઘરકામ';
+      if (head.q7) m.q1 = head.q7;
+    } else if (head.q3 === 'સ્ત્રી') {
+      m.q2 = 'પતિ'; m.q3 = 'પુરુષ'; m.q5 = 'હાલમાં પરિણીત';
+      m.q7 = head.q1 || '';
+      if (head.q7) m.q1 = head.q7;
+    }
+  }
+  if (head) {
+    m.q8 = head.q8 || 'ભારતીય';
+    m.q9 = head.q9 || appSettings.religion;
+    m.q10_cat = head.q10_cat || 'લાગુ પડતી નથી';
+    m.q10_sub = head.q10_sub || '';
+    m.q14_m = head.q14_m || appSettings.langM;
+    m.q14_o1 = head.q14_o1 || '';
+    m.q11d = head.q9 || appSettings.religion;
+    m.q12d = head.q9 || appSettings.religion;
+  }
+  f.members.push(m);
+  activeMemberIdx = f.members.length - 1;
+  persist(true);
+  renderMemberPills();
+  loadMemberIntoForm();
+  window.scrollTo({ top: 140, behavior: 'smooth' });
+  showToast('👤 સભ્ય-' + f.members.length + ' ઉમેરાયો!');
+}
+
+function deleteCurrentMember() {
+  const f = getActiveFamily();
+  if (!f || f.members.length <= 1) return;
+  const removedIdx = activeMemberIdx;
+  const removedMem = JSON.parse(JSON.stringify(f.members[removedIdx]));
+  const mName = removedMem.q1 || ('સભ્ય-' + (removedIdx + 1));
+  if (!confirm(`શું "${mName}" ને કુટુંબમાંથી કાઢી નાખવું છે?`)) return;
+
+  f.members.splice(removedIdx, 1);
+  if (activeMemberIdx >= f.members.length) activeMemberIdx = f.members.length - 1;
+  if (activeMemberIdx === 0) f.members[0].q2 = 'પોતે';
+  persist(true);
+  renderMemberPills();
+  loadMemberIntoForm();
+
+  showToast(`🗑️ "${mName}" દૂર કર્યા`, () => {
+    const famNow = families.find(x => x.id === f.id);
+    if (!famNow) return;
+    famNow.members.splice(Math.min(removedIdx, famNow.members.length), 0, removedMem);
+    activeFamilyId = famNow.id;
+    activeMemberIdx = Math.min(removedIdx, famNow.members.length - 1);
+    persist(true);
+    renderMemberPills();
+    loadMemberIntoForm();
+    showToast(`♻️ "${mName}" પાછા ઉમેરાઈ ગયા!`);
+  });
+}
+
+function loadMemberIntoForm() {
+  const f = getActiveFamily();
+  if (!f) return;
+  const m = f.members[activeMemberIdx];
+  const fields = [
+    'q1','q2','q3','q4_dd','q4_mm','q4_yyyy','q4_age','q5','q6','q7','q8','q9','q10_cat','q10_sub',
+    'q11a','q11b_dd','q11b_mm','q11b_yyyy','q11b_age','q11c','q11d',
+    'q12a','q12b_dd','q12b_mm','q12b_yyyy','q12b_age','q12c','q12d',
+    'q13_has','q13_type','q14_m','q14_o1','q14_o2','q15_lit','q15_dig','q16_att','q16_det',
+    'q17_lvl','q17_str','q18','q19','q20','q21','q22','q25_dist','q25_time','q25_mode',
+    'q23','q24','q26','q27','q28','q29','q30',
+    'q31_son','q31_dau','q32_son','q32_dau','q33_son','q33_dau',
+    'q34_has','q34_dist','q35','q36_has','q36_no','q37_has','q37_no','q38_has','q38_no','q39_has','q39_no','q40'
+  ];
+  fields.forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.value = strVal(m[k]);
+  });
+  document.getElementById('chk-native').checked = !!m.isNative;
+  applyConditionalLogic();
+}
+
+function updateMemberField(key, val) {
+  const f = getActiveFamily();
+  if (!f) return;
+  const m = f.members[activeMemberIdx];
+  m[key] = val;
+  if (key === 'q1') renderMemberPills();
+  if (key === 'q4_age' && m.isNative) {
+    m.q29 = val;
+    document.getElementById('q29').value = val;
+  }
+  persist(true);
+}
+
+function onRelationChange(val) {
+  const f = getActiveFamily();
+  if (!f) return;
+  const m = f.members[activeMemberIdx];
+  m.q2 = val;
+  if (['પત્ની','પુત્રી','પુત્રવધૂ','પૌત્રી','માતા','બહેન','ભાભી'].includes(val)) {
+    m.q3 = 'સ્ત્રી'; document.getElementById('q3').value = 'સ્ત્રી';
+  } else if (['પતિ','પુત્ર','પૌત્ર','પિતા','ભાઈ'].includes(val)) {
+    m.q3 = 'પુરુષ'; document.getElementById('q3').value = 'પુરુષ';
+  }
+  if ((val === 'પત્ની' || val === 'પતિ') && f.members[0]) {
+    m.q5 = 'હાલમાં પરિણીત'; document.getElementById('q5').value = 'હાલમાં પરિણીત';
+    if (!m.q7 && f.members[0].q1) {
+      m.q7 = f.members[0].q1; document.getElementById('q7').value = m.q7;
+    }
+  }
+  if ((val === 'પુત્ર' || val === 'પુત્રી') && !m.q11a) {
+    copyMemberAsParent('father', true);
+    copyMemberAsParent('mother', true);
+  }
+  persist(true);
+  applyConditionalLogic();
+}
+
+function calcAgeFromDOB(prefix) {
+  const dd = document.getElementById(prefix + '_dd').value;
+  const mm = document.getElementById(prefix + '_mm').value;
+  const yyyy = document.getElementById(prefix + '_yyyy').value;
+  updateMemberField(prefix + '_dd', dd);
+  updateMemberField(prefix + '_mm', mm);
+  updateMemberField(prefix + '_yyyy', yyyy);
+  if (yyyy && yyyy.length === 4) {
+    const y = parseInt(yyyy, 10);
+    if (y >= 1900 && y <= 2027) {
+      let age = 2027 - y;
+      if (mm && parseInt(mm, 10) > 2) age = Math.max(0, age - 1);
+      document.getElementById(prefix + '_age').value = age;
+      updateMemberField(prefix + '_age', String(age));
+      if (prefix === 'q4') applyConditionalLogic();
+    }
+  }
+}
+
+function onNativeToggle(checked) {
+  const f = getActiveFamily();
+  if (!f) return;
+  const m = f.members[activeMemberIdx];
+  m.isNative = checked;
+  if (checked) {
+    if (!m.q26 && appSettings.place) {
+      m.q26 = appSettings.place; document.getElementById('q26').value = m.q26;
+    }
+    m.q27 = ''; document.getElementById('q27').value = '';
+    m.q28 = ''; document.getElementById('q28').value = '';
+    if (strVal(m.q4_age) !== '') { m.q29 = m.q4_age; document.getElementById('q29').value = m.q29; }
+  }
+  persist(true);
+  applyConditionalLogic();
+}
+
+function applyConditionalLogic() {
+  const f = getActiveFamily();
+  if (!f) return;
+  const m = f.members[activeMemberIdx];
+
+  const unmarried = (m.q5 === 'લગ્ન કરેલ ન હોય તેવા');
+  toggleHide('wrap-q6', unmarried);
+  toggleHide('wrap-q7', unmarried);
+  toggleHide('q10_sub', m.q10_cat === 'લાગુ પડતી નથી');
+  toggleHide('wrap-q13-type', m.q13_has !== 'હા');
+
+  const isLit = (m.q15_lit === 'હા');
+  toggleHide('wrap-q15-dig', !isLit);
+  toggleHide('wrap-q17-lvl', !isLit);
+  toggleHide('wrap-q17-str', !isLit);
+
+  document.getElementById('lbl-q16-det').textContent = (m.q16_att === 'હા')
+    ? 'હા તો કઈ શૈક્ષણિક સંસ્થામાં જાય છે?'
+    : 'ના તો પહેલા સંસ્થામાં જતા હતા કે નહિ?';
+
+  const isWorking = (m.q18 !== 'કામ ન કરનાર');
+  ['wrap-q19','wrap-q20','wrap-q21','wrap-q22','wrap-q25'].forEach(id => toggleHide(id, !isWorking));
+  toggleHide('wrap-q23', isWorking);
+  toggleHide('wrap-q24', m.q18 === '6 મહિનાથી વધુ');
+
+  toggleHide('wrap-q27', !!m.isNative);
+  toggleHide('wrap-q28', !!m.isNative);
+
+  const showFertility = (m.q3 === 'સ્ત્રી' && !unmarried);
+  toggleHide('sec-6', !showFertility);
+  toggleHide('wrap-q33', m.q5 !== 'હાલમાં પરિણીત');
+
+  toggleHide('q34_dist', m.q34_has !== 'હા');
+  toggleHide('q36_no', m.q36_has !== 'હા');
+  toggleHide('q37_no', m.q37_has !== 'હા');
+  toggleHide('q38_no', m.q38_has !== 'હા');
+  toggleHide('q39_no', m.q39_has !== 'હા');
+}
+
+function toggleHide(id, hide) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('cond-hidden', hide);
+}
+
+function toggleSec(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+function copyCommonFromHead() {
+  const f = getActiveFamily();
+  if (!f || !f.members[0]) return;
+  if (activeMemberIdx === 0) { showToast('આ મુખ્ય માણસ પોતે જ છે!'); return; }
+  const h = f.members[0], m = f.members[activeMemberIdx];
+  ['q8','q9','q10_cat','q10_sub','q14_m','q14_o1','q14_o2','q26','q34_dist'].forEach(k => m[k] = h[k]);
+  m.q11d = h.q9; m.q12d = h.q9;
+  persist(true);
+  loadMemberIntoForm();
+  showToast('📋 મુખ્ય માણસની સામાન્ય વિગતો કોપી થઈ ગઈ!');
+}
+
+function copyMemberAsParent(which, silent = false) {
+  const f = getActiveFamily();
+  if (!f) return;
+  const m = f.members[activeMemberIdx];
+  let src = null;
+  if (which === 'father') {
+    src = f.members.find(x => x.q3 === 'પુરુષ' && (x.q2 === 'પોતે' || x.q2 === 'પતિ')) || f.members[0];
+    if (!src || src === m) { if (!silent) showToast('પિતા તરીકે કોપી કરવા મુખ્ય માણસ ઉપલબ્ધ નથી'); return; }
+    m.q11a = src.q1 || ''; m.q11b_dd = src.q4_dd || ''; m.q11b_mm = src.q4_mm || '';
+    m.q11b_yyyy = src.q4_yyyy || ''; m.q11b_age = src.q4_age || '';
+    m.q11c = src.q26 || appSettings.place || ''; m.q11d = src.q9 || appSettings.religion;
+  } else {
+    src = f.members.find(x => x.q3 === 'સ્ત્રી' && (x.q2 === 'પત્ની' || x.q2 === 'પોતે')) || f.members[1];
+    if (!src || src === m) { if (!silent) showToast('માતા તરીકે કોપી કરવા પત્ની/સભ્ય-૨ ઉમેરેલ નથી'); return; }
+    m.q12a = src.q1 || ''; m.q12b_dd = src.q4_dd || ''; m.q12b_mm = src.q4_mm || '';
+    m.q12b_yyyy = src.q4_yyyy || ''; m.q12b_age = src.q4_age || '';
+    m.q12c = src.q26 || appSettings.place || ''; m.q12d = src.q9 || appSettings.religion;
+  }
+  persist(true);
+  if (!silent) {
+    loadMemberIntoForm();
+    showToast(which === 'father' ? '👨 પિતાની વિગત (મુદ્દો ૧૧) કોપી થઈ ગઈ!' : '👩 માતાની વિગત (મુદ્દો ૧૨) કોપી થઈ ગઈ!');
+  }
+}
+
+function saveCurrentAndToast() {
+  syncFamilyMeta();
+  showToast('✅ કુટુંબની માહિતી ઓફલાઈન સેવ થઈ ગઈ!');
+}
+
+/* Gujarati Voice Typing */
+function startVoice(inputId, btn) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert('તમારા બ્રાઉઝરમાં વોઈસ ટાઈપિંગ ઉપલબ્ધ નથી. કૃપા કરીને Google Chrome અથવા કીબોર્ડનો માઈક વાપરો.');
+    return;
+  }
+  try {
+    const rec = new SR();
+    rec.lang = 'gu-IN';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    btn.classList.add('listening');
+    showToast('🎤 ગુજરાતીમાં બોલો...');
+    rec.onresult = (e) => {
+      const txt = e.results[0][0].transcript;
+      const el = document.getElementById(inputId);
+      el.value = txt;
+      el.dispatchEvent(new Event('input'));
+      showToast('✔️ લખાઈ ગયું: ' + txt);
+    };
+    rec.onerror = () => showToast('⚠️ અવાજ સંભળાયો નથી');
+    rec.onend = () => btn.classList.remove('listening');
+    rec.start();
+  } catch (e) { btn.classList.remove('listening'); }
+}
+
+/* ================= MOBILE AUTO-FIT + FOOTER GUARANTEE ENGINE ================= */
+function guaranteeSheetsFit() {
+  document.querySelectorAll('#print-area .a4-sheet').forEach(sheet => {
+    sheet.classList.remove('compact-1', 'compact-2');
+    const wrap = sheet.querySelector('.reg-table-wrap');
+    const tbl = sheet.querySelector('.reg-main-table');
+    if (!wrap || !tbl) return;
+    // Check if table content overflows available wrapper height
+    if (tbl.scrollHeight > wrap.clientHeight + 1 || sheet.scrollHeight > sheet.clientHeight + 1) {
+      sheet.classList.add('compact-1');
+    }
+    if (tbl.scrollHeight > wrap.clientHeight + 1 || sheet.scrollHeight > sheet.clientHeight + 1) {
+      sheet.classList.add('compact-2');
+    }
+  });
+}
+
+function applyPreviewScale(kind) {
+  const vpId = kind === 'reg' ? 'viewport-reg' : 'viewport-slip';
+  const lblId = kind === 'reg' ? 'zoom-status-reg' : 'zoom-status-slip';
+  const vp = document.getElementById(vpId);
+  if (!vp) return;
+  const slots = vp.querySelectorAll('.scaled-page-slot');
+  if (slots.length === 0) return;
+
+  if (kind === 'reg') guaranteeSheetsFit();
+
+  const firstSheet = slots[0].querySelector('.a4-sheet, .slip-a4-sheet');
+  if (!firstSheet) return;
+  const natW = firstSheet.offsetWidth || 756;
+  const natH = firstSheet.offsetHeight || 1070;
+
+  const availW = Math.max(260, vp.clientWidth - 16);
+  let scale;
+  if (zoomState[kind] === 'fit') {
+    scale = Math.min(1, availW / natW);
+  } else {
+    scale = Math.max(0.32, Math.min(1.5, zoomState[kind]));
+  }
+
+  slots.forEach(slot => {
+    const inner = slot.querySelector('.scaled-inner');
+    const sheet = slot.querySelector('.a4-sheet, .slip-a4-sheet');
+    const w = sheet.offsetWidth || natW;
+    const h = sheet.offsetHeight || natH;
+    inner.style.transform = `scale(${scale})`;
+    slot.style.width = Math.round(w * scale) + 'px';
+    slot.style.height = Math.round(h * scale) + 'px';
+  });
+
+  const pct = Math.round(scale * 100);
+  const lbl = document.getElementById(lblId);
+  if (lbl) lbl.textContent = (zoomState[kind] === 'fit' ? '📱 સ્ક્રીન ફિટ' : '🔍 ઝૂમ') + ` (${pct}%)`;
+}
+
+function setZoom(kind, mode) { zoomState[kind] = mode; applyPreviewScale(kind); }
+function adjustZoom(kind, delta) {
+  const vp = document.getElementById(kind === 'reg' ? 'viewport-reg' : 'viewport-slip');
+  const firstSheet = vp?.querySelector('.a4-sheet, .slip-a4-sheet');
+  const natW = firstSheet?.offsetWidth || 756;
+  const current = zoomState[kind] === 'fit' ? Math.min(1, Math.max(260, (vp?.clientWidth || 360) - 16) / natW) : zoomState[kind];
+  zoomState[kind] = Math.max(0.35, Math.min(1.4, current + delta));
+  applyPreviewScale(kind);
+}
+
+window.addEventListener('resize', () => {
+  applyPreviewScale('reg');
+  applyPreviewScale('slip');
+});
+
+/* ================= FULL-PAGE A4 REGISTER RENDERING ================= */
+function wrapScaledSlot(sheetHtml) {
+  return `<div class="scaled-page-slot"><div class="scaled-inner">${sheetHtml}</div></div>`;
+}
+
+function buildRegisterSheet(fam, chunk, chunkIdx) {
+  const cols = [chunk[0] || null, chunk[1] || null, chunk[2] || null, chunk[3] || null];
+  const colTitle = (i) => {
+    const g = chunkIdx * 4 + i;
+    return g === 0 ? 'મુખ્ય માણસ' : 'સભ્ય-' + toGujDigits(g + 1);
+  };
+  const cell = (fn) => cols.map(m => `<td class="col-m">${m ? fn(m) : ''}</td>`).join('');
+
+  const dobCell = (m, p) => {
+    if (!m) return `<div class="sub-grid-4"><span class="sub-muted">DD</span><span class="sub-muted">MM</span><span class="sub-muted">YYYY</span><span class="sub-muted">AGE</span></div>`;
+    const dd = strVal(m[p+'_dd']) !== '' ? toGujDigits(m[p+'_dd']) : '-';
+    const mm = strVal(m[p+'_mm']) !== '' ? toGujDigits(m[p+'_mm']) : '-';
+    const yy = strVal(m[p+'_yyyy']) !== '' ? toGujDigits(m[p+'_yyyy']) : '-';
+    const ag = strVal(m[p+'_age']) !== '' ? toGujDigits(m[p+'_age']) : '-';
+    return `<div class="sub-grid-4"><span>${esc(dd)}</span><span>${esc(mm)}</span><span>${esc(yy)}</span><span><b>${esc(ag)}</b></span></div>`;
+  };
+
+  const childCell = (m, p) => {
+    if (!m || m.q3 !== 'સ્ત્રી' || m.q5 === 'લગ્ન કરેલ ન હોય તેવા') return `<div class="sub-grid-2"><span>-</span><span>-</span></div>`;
+    const son = strVal(m[p+'_son']) !== '' ? m[p+'_son'] : '0';
+    const dau = strVal(m[p+'_dau']) !== '' ? m[p+'_dau'] : '0';
+    return `<div class="sub-grid-2"><span>પુત્ર: <b>${fmt(son)}</b></span><span>પુત્રી: <b>${fmt(dau)}</b></span></div>`;
+  };
+
+  const yesNoVal = (has, val) => has === 'હા' ? (strVal(val) !== '' ? `હા (${fmt(val)})` : 'હા') : (has || '-');
+
+  const sheet = `<div class="a4-sheet">
+    <div class="reg-top-bar">
+      <div class="reg-top-title">વસ્તી ગણતરી રજીસ્ટર ૨૦૨૭ (બીજો તબક્કો)</div>
+      <div class="reg-top-sub">સચોટ માહિતી • સશક્ત રાષ્ટ્ર નિર્માણ ${chunkIdx > 0 ? '(ચાલુ પાનું - ' + toGujDigits(chunkIdx+1) + ')' : ''}</div>
+    </div>
+
+    <table class="reg-meta-table">
+      <tr>
+        <td class="reg-meta-lbl" style="width:12%">બ્લોક નં.</td>
+        <td class="reg-meta-val" style="width:18%">${fmt(fam.block)}</td>
+        <td class="reg-meta-lbl" style="width:16%">વિસ્તારનું નામ</td>
+        <td class="reg-meta-val" colspan="3">${fmt(fam.area)}</td>
+      </tr>
+      <tr>
+        <td class="reg-meta-lbl" style="width:12%">મકાન નં.</td>
+        <td class="reg-meta-val" style="width:18%">${fmt(fam.building)}</td>
+        <td class="reg-meta-lbl" style="width:16%">જનગણના ઘર નં.</td>
+        <td class="reg-meta-val" style="width:18%">${fmt(fam.house)}</td>
+        <td class="reg-meta-lbl" style="width:15%">કુટુંબ નંબર</td>
+        <td class="reg-meta-val" style="width:21%">${fmt(fam.familyNo)}</td>
+      </tr>
+    </table>
+
+    <div class="reg-table-wrap">
+      <table class="reg-main-table">
+        <thead>
+          <tr>
+            <th class="col-q">પ્રશ્નની વિગત</th>
+            <th class="col-no">ક્રમ</th>
+            <th class="col-m">${colTitle(0)}</th>
+            <th class="col-m">${colTitle(1)}</th>
+            <th class="col-m">${colTitle(2)}</th>
+            <th class="col-m">${colTitle(3)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-q">વ્યક્તિનું નામ</td><td class="col-no">${fmt('1')}</td>${cell(m => `<b>${fmt(m.q1)}</b>`)}</tr>
+          <tr><td class="col-q">મુખ્ય માણસ સાથે સંબંધ</td><td class="col-no">${fmt('2')}</td>${cell(m => fmt(m.q2))}</tr>
+          <tr><td class="col-q">લિંગ (પુરુષ/સ્ત્રી/ટ્રાન્સજેન્ડર)</td><td class="col-no">${fmt('3')}</td>${cell(m => fmt(m.q3))}</tr>
+          <tr><td class="col-q">જન્મતારીખ અને ઉંમર (DD/MM/YYYY/AGE)</td><td class="col-no">${fmt('4')}</td>${cols.map(m => `<td class="col-m" style="padding:0;">${dobCell(m,'q4')}</td>`).join('')}</tr>
+          <tr><td class="col-q">હાલનો વૈવાહિક દરજ્જો</td><td class="col-no">${fmt('5')}</td>${cell(m => fmt(m.q5))}</tr>
+          <tr><td class="col-q">લગ્ન સમયે ઉંમર</td><td class="col-no">${fmt('6')}</td>${cell(m => m.q5 === 'લગ્ન કરેલ ન હોય તેવા' ? '-' : fmt(m.q6))}</tr>
+          <tr><td class="col-q">પતિ/પત્નીનું નામ</td><td class="col-no">${fmt('7')}</td>${cell(m => m.q5 === 'લગ્ન કરેલ ન હોય તેવા' ? '-' : fmt(m.q7))}</tr>
+          <tr><td class="col-q">જાહેર કર્યા મુજબ રાષ્ટ્રીયતા</td><td class="col-no">${fmt('8')}</td>${cell(m => fmt(m.q8))}</tr>
+          <tr><td class="col-q">ધર્મ</td><td class="col-no">${fmt('9')}</td>${cell(m => fmt(m.q9))}</tr>
+          <tr><td class="col-q">પેટા જ્ઞાતિ (SC/ST માટે જ લાગુ)</td><td class="col-no">${fmt('10')}</td>${cell(m => m.q10_cat === 'લાગુ પડતી નથી' ? 'લાગુ નથી' : `${esc(m.q10_cat)}${m.q10_sub ? ' - '+fmt(m.q10_sub) : ''}`)}</tr>
+
+          <tr><td class="col-q">પિતાની માહિતી — નામ</td><td class="col-no">${fmt('11A')}</td>${cell(m => fmt(m.q11a))}</tr>
+          <tr><td class="col-q">પિતાની જન્મતારીખ / ઉંમર</td><td class="col-no">${fmt('11B')}</td>${cols.map(m => `<td class="col-m" style="padding:0;">${dobCell(m,'q11b')}</td>`).join('')}</tr>
+          <tr><td class="col-q">પિતાનું જન્મસ્થળ (જિલ્લો, તાલુકો, ગામ)</td><td class="col-no">${fmt('11C')}</td>${cell(m => fmt(m.q11c))}</tr>
+          <tr><td class="col-q">પિતાનો ધર્મ</td><td class="col-no">${fmt('11D')}</td>${cell(m => fmt(m.q11d))}</tr>
+
+          <tr><td class="col-q">માતાની માહિતી — નામ</td><td class="col-no">${fmt('12A')}</td>${cell(m => fmt(m.q12a))}</tr>
+          <tr><td class="col-q">માતાની જન્મતારીખ / ઉંમર</td><td class="col-no">${fmt('12B')}</td>${cols.map(m => `<td class="col-m" style="padding:0;">${dobCell(m,'q12b')}</td>`).join('')}</tr>
+          <tr><td class="col-q">માતાનું જન્મસ્થળ (જિલ્લો, તાલુકો, ગામ)</td><td class="col-no">${fmt('12C')}</td>${cell(m => fmt(m.q12c))}</tr>
+          <tr><td class="col-q">માતાનો ધર્મ</td><td class="col-no">${fmt('12D')}</td>${cell(m => fmt(m.q12d))}</tr>
+
+          <tr><td class="col-q">દિવ્યાંગતા (હા/ના) — જો હા તો કઈ?</td><td class="col-no">${fmt('13')}</td>${cell(m => yesNoVal(m.q13_has, m.q13_type))}</tr>
+          <tr><td class="col-q">માતૃભાષા / અન્ય ભાષા ૧ / અન્ય ભાષા ૨</td><td class="col-no">${fmt('14')}</td>${cell(m => [m.q14_m, m.q14_o1, m.q14_o2].filter(Boolean).map(fmt).join(', '))}</tr>
+          <tr><td class="col-q">સાક્ષર છે? (હા/ના) • ડિજિટલ સાક્ષર?</td><td class="col-no">${fmt('15')}</td>${cell(m => m.q15_lit === 'હા' ? `હા (ડિજિટલ: ${fmt(m.q15_dig)})` : 'ના')}</tr>
+          <tr><td class="col-q">સંસ્થામાં જાય છે? (હા તો કઈ / ના તો પહેલા?)</td><td class="col-no">${fmt('16')}</td>${cell(m => `${fmt(m.q16_att)} (${fmt(m.q16_det)})`)}</tr>
+          <tr><td class="col-q">ઉચ્ચતમ શૈક્ષણિક સ્તર / પ્રવાહ-શાખા</td><td class="col-no">${fmt('17')}</td>${cell(m => m.q15_lit === 'ના' ? '-' : [m.q17_lvl, m.q17_str].filter(Boolean).map(fmt).join(' - '))}</tr>
+
+          <tr><td class="col-q">છેલ્લા વર્ષ દરમિયાન કરેલ કામ</td><td class="col-no">${fmt('18')}</td>${cell(m => fmt(m.q18))}</tr>
+          <tr><td class="col-q">આર્થિક પ્રવૃત્તિની શ્રેણી (કાર્ય કરતા હોય તો)</td><td class="col-no">${fmt('19')}</td>${cell(m => m.q18 === 'કામ ન કરનાર' ? '-' : fmt(m.q19))}</tr>
+          <tr><td class="col-q">વ્યવસાય</td><td class="col-no">${fmt('20')}</td>${cell(m => m.q18 === 'કામ ન કરનાર' ? '-' : fmt(m.q20))}</tr>
+          <tr><td class="col-q">ઉદ્યોગ ધંધાનું સ્વરૂપ</td><td class="col-no">${fmt('21')}</td>${cell(m => m.q18 === 'કામ ન કરનાર' ? '-' : fmt(m.q21))}</tr>
+          <tr><td class="col-q">કામ કરનારનો વર્ગ</td><td class="col-no">${fmt('22')}</td>${cell(m => m.q18 === 'કામ ન કરનાર' ? '-' : fmt(m.q22))}</tr>
+          <tr><td class="col-q">કામના સ્થળે મુસાફરી (અંતર / સમય / માધ્યમ)</td><td class="col-no">${fmt('25')}</td>${cell(m => m.q18 === 'કામ ન કરનાર' ? '-' : [m.q25_dist, m.q25_time, m.q25_mode].filter(Boolean).map(fmt).join(' / '))}</tr>
+          <tr><td class="col-q">બિન આર્થિક પ્રવૃત્તિ (વિદ્યાર્થી/ઘરકામ વગેરે)</td><td class="col-no">${fmt('23')}</td>${cell(m => m.q18 !== 'કામ ન કરનાર' ? '-' : fmt(m.q23))}</tr>
+          <tr><td class="col-q">કામની શોધમાં અથવા કામ માટે ઉપલબ્ધ</td><td class="col-no">${fmt('24')}</td>${cell(m => m.q18 === '6 મહિનાથી વધુ' ? '-' : fmt(m.q24))}</tr>
+
+          <tr><td class="col-q">જન્મસ્થળ (જિલ્લો/તાલુકો/ગામ)</td><td class="col-no">${fmt('26')}</td>${cell(m => fmt(m.q26))}</tr>
+          <tr><td class="col-q">છેલ્લા રહેઠાણનું સ્થળ (ગ્રામ્ય/શહેર)</td><td class="col-no">${fmt('27')}</td>${cell(m => m.isNative ? '-' : fmt(m.q27))}</tr>
+          <tr><td class="col-q">સ્થળાંતરનું કારણ</td><td class="col-no">${fmt('28')}</td>${cell(m => m.isNative ? '-' : fmt(m.q28))}</tr>
+          <tr><td class="col-q">આ ગામ/શહેરમાં રહેવાનો સમયગાળો (વર્ષ)</td><td class="col-no">${fmt('29')}</td>${cell(m => fmt(m.q29))}</tr>
+          <tr><td class="col-q">કાયમી રહેઠાણનું સરનામું (જો અલગ હોય તો)</td><td class="col-no">${fmt('30')}</td>${cell(m => fmt(m.q30 || '-'))}</tr>
+
+          <tr><td class="col-q">હાલમાં જીવિત બાળકોની સંખ્યા (સ્ત્રી માટે)</td><td class="col-no">${fmt('31')}</td>${cols.map(m => `<td class="col-m" style="padding:0;">${childCell(m,'q31')}</td>`).join('')}</tr>
+          <tr><td class="col-q">ક્યારેય જીવિત બાળકોની સંખ્યા (સ્ત્રી માટે)</td><td class="col-no">${fmt('32')}</td>${cols.map(m => `<td class="col-m" style="padding:0;">${childCell(m,'q32')}</td>`).join('')}</tr>
+          <tr><td class="col-q">છેલ્લા એક વર્ષમાં જન્મેલ બાળકો (સ્ત્રી માટે)</td><td class="col-no">${fmt('33')}</td>${cols.map(m => `<td class="col-m" style="padding:0;">${childCell(m,'q33')}</td>`).join('')}</tr>
+
+          <tr><td class="col-q">કોવિડ-૧૯ રસી મુકાવેલ છે? / જિલ્લો</td><td class="col-no">${fmt('34')}</td>${cell(m => yesNoVal(m.q34_has, m.q34_dist))}</tr>
+          <tr><td class="col-q">બેંક ખાતાઓની ફક્ત કુલ સંખ્યા</td><td class="col-no">${fmt('35')}</td>${cell(m => fmt(m.q35))}</tr>
+          <tr><td class="col-q">મોબાઈલ નંબર (હા/ના) — નંબર</td><td class="col-no">${fmt('36')}</td>${cell(m => yesNoVal(m.q36_has, m.q36_no))}</tr>
+          <tr><td class="col-q">આધારકાર્ડ નં. (હા/ના) — નંબર</td><td class="col-no">${fmt('37')}</td>${cell(m => yesNoVal(m.q37_has, m.q37_no))}</tr>
+          <tr><td class="col-q">વોટર આઈડી (ચૂંટણીકાર્ડ) (હા/ના) — નંબર</td><td class="col-no">${fmt('38')}</td>${cell(m => yesNoVal(m.q38_has, m.q38_no))}</tr>
+          <tr><td class="col-q">પાસપોર્ટ નં. (હા/ના) — નંબર</td><td class="col-no">${fmt('39')}</td>${cell(m => yesNoVal(m.q39_has, m.q39_no))}</tr>
+          <tr><td class="col-q">ડ્રાઈવિંગ લાયસન્સ છે? (ફક્ત હા કે ના)</td><td class="col-no">${fmt('40')}</td>${cell(m => fmt(m.q40))}</tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reg-footer">
+      <span>ગણતરીદાર: <b>${fmt(appSettings.enumName || '__________________')}</b></span>
+      <span>સહી: ______________</span>
+      <span>તૈયાર કરનાર: જતીન સુથાર &amp; દિગ્વિજયસિંહ ઝાલા (dbzala.blogspot.com)</span>
+    </div>
+  </div>`;
+
+  return wrapScaledSlot(sheet);
+}
+
+function buildSummarySheet() {
+  const s = computeSummaryStats();
+  const today = new Date().toLocaleDateString('gu-IN');
+  const sheet = `<div class="a4-sheet">
+    <div>
+      <div class="reg-top-bar">
+        <div class="reg-top-title">વસ્તી ગણતરી ૨૦૨૭ — બ્લોક સારાંશ રિપોર્ટ</div>
+        <div class="reg-top-sub">તારીખ: ${fmt(today)}</div>
+      </div>
+
+      <table class="reg-meta-table">
+        <tr>
+          <td class="reg-meta-lbl" style="width:18%">બ્લોક નં.</td>
+          <td class="reg-meta-val" style="width:22%">${fmt(appSettings.block || '-')}</td>
+          <td class="reg-meta-lbl" style="width:18%">વિસ્તારનું નામ</td>
+          <td class="reg-meta-val">${fmt(appSettings.area || '-')}</td>
+        </tr>
+        <tr>
+          <td class="reg-meta-lbl">ગણતરીદારનું નામ</td>
+          <td class="reg-meta-val" colspan="3">${fmt(appSettings.enumName || '-')}</td>
+        </tr>
+      </table>
+
+      <table class="summary-table">
+        <thead>
+          <tr><th>ક્રમ</th><th>સારાંશ વિગત</th><th style="text-align:center;">કુલ સંખ્યા</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>${fmt(1)}</td><td>નોંધાયેલા કુલ કુટુંબોની સંખ્યા</td><td class="num">${fmt(s.families)}</td></tr>
+          <tr><td>${fmt(2)}</td><td>કુલ વસ્તી (તમામ સભ્યો)</td><td class="num">${fmt(s.total)}</td></tr>
+          <tr><td>${fmt(3)}</td><td>પુરુષ / સ્ત્રી / ટ્રાન્સજેન્ડર</td><td class="num">${fmt(s.male)} / ${fmt(s.female)} / ${fmt(s.trans)}</td></tr>
+          <tr><td>${fmt(4)}</td><td>અનુસૂચિત જાતિ (SC) / અનુસૂચિત જનજાતિ (ST)</td><td class="num">${fmt(s.sc)} / ${fmt(s.st)}</td></tr>
+          <tr><td>${fmt(5)}</td><td>દિવ્યાંગ વ્યક્તિઓની સંખ્યા</td><td class="num">${fmt(s.disabled)}</td></tr>
+          <tr><td>${fmt(6)}</td><td>સાક્ષર વ્યક્તિઓ / ડિજિટલ સાક્ષર વ્યક્તિઓ</td><td class="num">${fmt(s.literate)} / ${fmt(s.digitalLit)}</td></tr>
+          <tr><td>${fmt(7)}</td><td>આર્થિક પ્રવૃત્તિ કરતા (કામદાર) / બિન-કામદાર</td><td class="num">${fmt(s.working)} / ${fmt(s.nonWorking)}</td></tr>
+          <tr><td>${fmt(8)}</td><td>કોવિડ-૧૯ રસી મુકાવેલ વ્યક્તિઓ</td><td class="num">${fmt(s.covid)}</td></tr>
+          <tr><td>${fmt(9)}</td><td>કુલ બેંક ખાતાઓની સંખ્યા</td><td class="num">${fmt(s.bankTotal)}</td></tr>
+          <tr><td>${fmt(10)}</td><td>મોબાઈલ નંબર ધરાવતા સભ્યો</td><td class="num">${fmt(s.mobile)}</td></tr>
+          <tr><td>${fmt(11)}</td><td>આધારકાર્ડ ધરાવતા સભ્યો</td><td class="num">${fmt(s.aadhaar)}</td></tr>
+          <tr><td>${fmt(12)}</td><td>વોટર આઈડી (ચૂંટણીકાર્ડ) ધરાવતા સભ્યો</td><td class="num">${fmt(s.voter)}</td></tr>
+          <tr><td>${fmt(13)}</td><td>પાસપોર્ટ / ડ્રાઈવિંગ લાયસન્સ ધરાવતા સભ્યો</td><td class="num">${fmt(s.passport)} / ${fmt(s.dl)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reg-footer">
+      <span>ગણતરીદારની સહી: __________________</span>
+      <span>સુપરવાઈઝરની સહી: __________________</span>
+      <span>તૈયાર કરનાર: જતીન સુથાર &amp; દિગ્વિજયસિંહ ઝાલા</span>
+    </div>
+  </div>`;
+  return wrapScaledSlot(sheet);
+}
+
+function renderPrintPreview() {
+  const scope = document.getElementById('print-scope').value;
+  const area = document.getElementById('print-area');
+
+  if (families.length === 0) {
+    area.innerHTML = `<div style="background:#fff; padding:24px; text-align:center; border-radius:8px;">પ્રિન્ટ માટે કોઈ કુટુંબ ઉપલબ્ધ નથી.</div>`;
+    return;
+  }
+
+  let html = '';
+  if (scope === 'summary') {
+    html = buildSummarySheet();
+  } else {
+    const list = scope === 'all' ? families : (getActiveFamily() ? [getActiveFamily()] : []);
+    list.forEach(fam => {
+      const totalChunks = Math.max(1, Math.ceil(fam.members.length / 4));
+      for (let c = 0; c < totalChunks; c++) {
+        html += buildRegisterSheet(fam, fam.members.slice(c * 4, c * 4 + 4), c);
+      }
+    });
+    if (scope === 'all') html += buildSummarySheet();
+  }
+  area.innerHTML = html;
+  requestAnimationFrame(() => applyPreviewScale('reg'));
+}
+
+function printRegisterPDF() {
+  document.body.classList.remove('printing-slips');
+  document.body.classList.add('printing-register');
+  renderPrintPreview();
+  setTimeout(() => {
+    guaranteeSheetsFit();
+    window.print();
+  }, 240);
+}
+
+/* ================= CITIZEN PREPARATION SLIPS ================= */
+function getChecklistMessage() {
+  const enumName = document.getElementById('slip-enum-name').value.trim() || appSettings.enumName || 'ગણતરીદાર';
+  const visitDate = document.getElementById('slip-visit-date').value.trim() || 'ટૂંક સમયમાં';
+  return `🙏 *નમસ્કાર! વસ્તી ગણતરી ૨૦૨૭ (બીજો તબક્કો) અંગે અગત્યની સૂચના* 🙏\n\nઆપના વિસ્તારમાં વસ્તી ગણતરી માટે મુલાકાત: *${visitDate}*\n\nકામગીરી ઝડપી અને ચોકસાઈપૂર્વક પૂર્ણ થાય તે માટે પરિવારના દરેક સભ્યની નીચે મુજબની વિગતો અને કાગળો એકસાથે તૈયાર રાખવા વિનંતી:\n\n1️⃣ *માતા-પિતાની વિગત (મુદ્દા ૧૧-૧૨):* દરેક સભ્યના પિતા અને માતાનું નામ, જન્મતારીખ (અથવા અંદાજિત વર્ષ/ઉંમર) અને જન્મસ્થળ (ગામ, તાલુકો, જિલ્લો).\n2️⃣ *બેંક અને મોબાઈલ (મુદ્દા ૩૫-૩૬):* દરેક સભ્યના કુલ બેંક ખાતાની સંખ્યા અને મોબાઈલ નંબર.\n3️⃣ *ઓળખપત્રો (મુદ્દા ૩૭-૩૮):* આધારકાર્ડ અને ચૂંટણીકાર્ડ (Voter ID).\n4️⃣ *અન્ય દસ્તાવેજો (મુદ્દા ૩૯-૪૦):* પાસપોર્ટ (જો હોય તો) અને ડ્રાઈવિંગ લાયસન્સની વિગત.\n5️⃣ *અન્ય વિગત:* જન્મતારીખ, લગ્ન સમયે ઉંમર, અભ્યાસ, વ્યવસાય અને કોવિડ-૧૯ રસી મુકાવેલ જિલ્લો.\n\nઆપના સહકાર બદલ આભાર!\n— *${enumName}*`;
+}
+
+function shareChecklistWA() {
+  window.open('https://wa.me/?text=' + encodeURIComponent(getChecklistMessage()), '_blank');
+}
+
+function copyChecklistText() {
+  navigator.clipboard.writeText(getChecklistMessage())
+    .then(() => showToast('📋 સૂચના મેસેજ કોપી થઈ ગયો!'))
+    .catch(() => showToast('કોપીમાં મુશ્કેલી — WhatsApp બટન વાપરો'));
+}
+
+function renderSlips() {
+  const enumName = document.getElementById('slip-enum-name').value.trim() || appSettings.enumName || '__________________';
+  const visitDate = document.getElementById('slip-visit-date').value.trim() || '__________________';
+  const oneSlip = `<div class="slip-box">
+    <div>
+      <div class="slip-head">
+        <h4>📋 વસ્તી ગણતરી ૨૦૨૭ — નાગરિક સૂચના</h4>
+        <small>મુલાકાત સમય: <b>${esc(visitDate)}</b></small>
+      </div>
+      <p style="margin-bottom:5px; font-weight:600;">વસ્તી ગણતરી માટે પરિવારના દરેક સભ્યના નીચેના કાગળો / વિગતો તૈયાર રાખવા વિનંતી:</p>
+      <ol class="slip-list">
+        <li><b>માતા-પિતાની વિગત (મુદ્દા ૧૧-૧૨):</b> દરેક સભ્યના પિતા અને માતાનું નામ, જન્મવર્ષ/ઉંમર અને જન્મસ્થળ (ગામ, તા., જિ.).</li>
+        <li><b>બેંક અને મોબાઈલ (મુદ્દા ૩૫-૩૬):</b> દરેક સભ્યના કુલ બેંક ખાતાની સંખ્યા અને ચાલુ મોબાઈલ નંબર.</li>
+        <li><b>ઓળખપત્રો (મુદ્દા ૩૭-૩૮):</b> તમામ સભ્યોના આધારકાર્ડ અને ચૂંટણીકાર્ડ (Voter ID).</li>
+        <li><b>પાસપોર્ટ / લાયસન્સ (મુદ્દા ૩૯-૪૦):</b> પાસપોર્ટ નંબર (જો હોય તો) અને ડ્રાઈવિંગ લાયસન્સ છે કે નહીં.</li>
+        <li><b>અન્ય વિગત:</b> જન્મતારીખ, લગ્ન સમયે ઉંમર, ઉચ્ચતમ અભ્યાસ, વ્યવસાય અને કોવિડ-૧૯ રસી મુકાવેલ જિલ્લો.</li>
+      </ol>
+    </div>
+    <div class="slip-foot">
+      <span>ગણતરીદાર: <b>${esc(enumName)}</b></span>
+      <span>સહકાર બદલ આભાર 🙏</span>
+    </div>
+  </div>`;
+
+  const sheet = `<div class="slip-a4-sheet">${oneSlip}${oneSlip}${oneSlip}${oneSlip}</div>`;
+  document.getElementById('slips-print-area').innerHTML = wrapScaledSlot(sheet);
+  requestAnimationFrame(() => applyPreviewScale('slip'));
+}
+
+function printSlipsPDF() {
+  renderSlips();
+  document.body.classList.remove('printing-register');
+  document.body.classList.add('printing-slips');
+  setTimeout(() => window.print(), 220);
+}
+
+/* ================= 100% NATIVE OOXML .XLSX GENERATOR ================= */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function buildZipStore(entries) {
+  const enc = new TextEncoder();
+  const localParts = [], centralParts = [];
+  let offset = 0;
+
+  entries.forEach(entry => {
+    const nameB = enc.encode(entry.name);
+    const dataB = enc.encode(entry.content);
+    const crc = crc32(dataB);
+    const size = dataB.length;
+
+    const lh = new Uint8Array(30 + nameB.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);
+    lv.setUint32(22, size, true);
+    lv.setUint16(26, nameB.length, true);
+    lh.set(nameB, 30);
+    localParts.push(lh, dataB);
+
+    const ch = new Uint8Array(46 + nameB.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameB.length, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameB, 46);
+    centralParts.push(ch);
+
+    offset += lh.length + size;
+  });
+
+  let cdSize = 0;
+  centralParts.forEach(p => cdSize += p.length);
+
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  });
+}
+
+function xmlEsc(v) {
+  return strVal(v)
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function colRef(idx) {
+  let s = '', n = idx + 1;
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+function buildWorksheetXml(headers, rows, colWidths, freezeTop = true) {
+  let colsXml = '<cols>';
+  headers.forEach((h, i) => {
+    const w = colWidths && colWidths[i] ? colWidths[i] : Math.min(34, Math.max(14, h.length + 5));
+    colsXml += `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`;
+  });
+  colsXml += '</cols>';
+
+  let dataXml = '<sheetData>';
+  dataXml += '<row r="1" ht="28" customHeight="1">';
+  headers.forEach((h, c) => {
+    dataXml += `<c r="${colRef(c)}1" t="inlineStr" s="1"><is><t>${xmlEsc(h)}</t></is></c>`;
+  });
+  dataXml += '</row>';
+
+  rows.forEach((row, rIdx) => {
+    const rNum = rIdx + 2;
+    dataXml += `<row r="${rNum}" ht="21" customHeight="1">`;
+    row.forEach((val, c) => {
+      dataXml += `<c r="${colRef(c)}${rNum}" t="inlineStr" s="2"><is><t>${xmlEsc(val)}</t></is></c>`;
+    });
+    dataXml += '</row>';
+  });
+  dataXml += '</sheetData>';
+
+  const views = freezeTop
+    ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+    : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${views}${colsXml}${dataXml}</worksheet>`;
+}
+
+function getFlatRows() {
+  const headers = [
+    'બ્લોક નં.','વિસ્તાર','મકાન નં.','જનગણના ઘર નં.','કુટુંબ નં.','સભ્ય ક્રમ',
+    '1.વ્યક્તિનું નામ','2.સંબંધ','3.લિંગ','4.જન્મતારીખ','4.ઉંમર','5.વૈવાહિક દરજ્જો','6.લગ્ન સમયે ઉંમર','7.પતિ/પત્નીનું નામ',
+    '8.રાષ્ટ્રીયતા','9.ધર્મ','10.SC/ST પેટા જ્ઞાતિ',
+    '11A.પિતાનું નામ','11B.પિતાની જન્મતારીખ/ઉંમર','11C.પિતાનું જન્મસ્થળ','11D.પિતાનો ધર્મ',
+    '12A.માતાનું નામ','12B.માતાની જન્મતારીખ/ઉંમર','12C.માતાનું જન્મસ્થળ','12D.માતાનો ધર્મ',
+    '13.દિવ્યાંગતા','14.ભાષાઓ','15.સાક્ષર / ડિજિટલ સાક્ષર','16.સંસ્થામાં જાય છે?','17.શૈક્ષણિક સ્તર / પ્રવાહ',
+    '18.છેલ્લા વર્ષનું કામ','19.આર્થિક પ્રવૃત્તિ શ્રેણી','20.વ્યવસાય','21.ઉદ્યોગ સ્વરૂપ','22.કામદાર વર્ગ','25.મુસાફરી (અંતર/સમય/માધ્યમ)',
+    '23.બિન આર્થિક પ્રવૃત્તિ','24.કામની શોધમાં','26.જન્મસ્થળ','27.છેલ્લું રહેઠાણ','28.સ્થળાંતર કારણ','29.રહેવાનો સમયગાળો','30.કાયમી સરનામું',
+    '31.જીવિત બાળકો (પુત્ર/પુત્રી)','32.ક્યારેય જીવિત બાળકો','33.છેલ્લા ૧ વર્ષમાં જન્મેલ',
+    '34.કોવિડ રસી / જિલ્લો','35.બેંક ખાતા સંખ્યા','36.મોબાઈલ નં.','37.આધારકાર્ડ નં.','38.વોટર આઈડી','39.પાસપોર્ટ નં.','40.ડ્રાઈવિંગ લાયસન્સ'
+  ];
+
+  const rows = [];
+  families.forEach(f => {
+    f.members.forEach((m, idx) => {
+      const dob = (p) => [m[p+'_dd'], m[p+'_mm'], m[p+'_yyyy']].filter(x => strVal(x) !== '').join('/');
+      const yn = (h, v) => h === 'હા' ? (strVal(v) !== '' ? `હા (${v})` : 'હા') : (h || '');
+      rows.push([
+        f.block, f.area, f.building, f.house, f.familyNo, idx === 0 ? 'મુખ્ય માણસ' : 'સભ્ય-'+(idx+1),
+        m.q1, m.q2, m.q3, dob('q4'), m.q4_age, m.q5, m.q6, m.q7,
+        m.q8, m.q9, m.q10_cat === 'લાગુ પડતી નથી' ? 'લાગુ નથી' : `${m.q10_cat} ${m.q10_sub}`,
+        m.q11a, `${dob('q11b')} (${strVal(m.q11b_age)})`, m.q11c, m.q11d,
+        m.q12a, `${dob('q12b')} (${strVal(m.q12b_age)})`, m.q12c, m.q12d,
+        yn(m.q13_has, m.q13_type), [m.q14_m, m.q14_o1, m.q14_o2].filter(Boolean).join(', '),
+        m.q15_lit === 'હા' ? `હા (ડિજિટલ:${m.q15_dig})` : 'ના', `${m.q16_att} (${m.q16_det})`,
+        [m.q17_lvl, m.q17_str].filter(Boolean).join(' - '),
+        m.q18, m.q19, m.q20, m.q21, m.q22, [m.q25_dist, m.q25_time, m.q25_mode].filter(Boolean).join(' / '),
+        m.q23, m.q24, m.q26, m.q27, m.q28, m.q29, m.q30,
+        m.q3 === 'સ્ત્રી' && m.q5 !== 'લગ્ન કરેલ ન હોય તેવા' ? `પુત્ર:${strVal(m.q31_son)||0}, પુત્રી:${strVal(m.q31_dau)||0}` : '-',
+        m.q3 === 'સ્ત્રી' && m.q5 !== 'લગ્ન કરેલ ન હોય તેવા' ? `પુત્ર:${strVal(m.q32_son)||0}, પુત્રી:${strVal(m.q32_dau)||0}` : '-',
+        m.q3 === 'સ્ત્રી' && m.q5 === 'હાલમાં પરિણીત' ? `પુત્ર:${strVal(m.q33_son)||0}, પુત્રી:${strVal(m.q33_dau)||0}` : '-',
+        yn(m.q34_has, m.q34_dist), m.q35, yn(m.q36_has, m.q36_no), yn(m.q37_has, m.q37_no),
+        yn(m.q38_has, m.q38_no), yn(m.q39_has, m.q39_no), m.q40
+      ]);
+    });
+  });
+  return { headers, rows };
+}
+
+function getSafeFilePrefix() {
+  const b = (appSettings.block || 'Register').replace(/[^a-zA-Z0-9_-]/g, '');
+  const d = new Date().toISOString().slice(0, 10);
+  return `Vasti_Ganatari_2027_${b ? 'Block_' + b + '_' : ''}${d}`;
+}
+
+function exportToXLSX() {
+  if (families.length === 0) { showToast('ડાઉનલોડ કરવા માટે કોઈ ડેટા નથી!'); return; }
+  const { headers, rows } = getFlatRows();
+  const s = computeSummaryStats();
+
+  const sumHeaders = ['ક્રમ', 'બ્લોક સારાંશ વિગત', 'કુલ સંખ્યા'];
+  const sumRows = [
+    ['1', 'બ્લોક નં. / વિસ્તાર', `${appSettings.block || '-'} / ${appSettings.area || '-'}`],
+    ['2', 'ગણતરીદારનું નામ', appSettings.enumName || '-'],
+    ['3', 'કુલ કુટુંબ', String(s.families)],
+    ['4', 'કુલ વસ્તી', String(s.total)],
+    ['5', 'પુરુષ', String(s.male)],
+    ['6', 'સ્ત્રી', String(s.female)],
+    ['7', 'ટ્રાન્સજેન્ડર', String(s.trans)],
+    ['8', 'SC (અનુસૂચિત જાતિ)', String(s.sc)],
+    ['9', 'ST (અનુસૂચિત જનજાતિ)', String(s.st)],
+    ['10', 'દિવ્યાંગ વ્યક્તિઓ', String(s.disabled)],
+    ['11', 'સાક્ષર વ્યક્તિઓ', String(s.literate)],
+    ['12', 'ડિજિટલ સાક્ષર', String(s.digitalLit)],
+    ['13', 'કામ કરતા સભ્યો (આર્થિક પ્રવૃત્તિ)', String(s.working)],
+    ['14', 'કામ ન કરનાર સભ્યો', String(s.nonWorking)],
+    ['15', 'કોવિડ-૧૯ રસી મુકાવેલ', String(s.covid)],
+    ['16', 'કુલ બેંક ખાતા', String(s.bankTotal)],
+    ['17', 'મોબાઈલ ધારક', String(s.mobile)],
+    ['18', 'આધારકાર્ડ ધારક', String(s.aadhaar)],
+    ['19', 'વોટર આઈડી ધારક', String(s.voter)],
+    ['20', 'પાસપોર્ટ ધારક', String(s.passport)],
+    ['21', 'ડ્રાઈવિંગ લાયસન્સ ધારક', String(s.dl)]
+  ];
+
+  const sheet1Xml = buildWorksheetXml(headers, rows, null, true);
+  const sheet2Xml = buildWorksheetXml(sumHeaders, sumRows, [10, 36, 26], true);
+
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="2">
+    <font><sz val="11"/><name val="Hind Vadodara"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Hind Vadodara"/></font>
+  </fonts>
+  <fills count="3">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1A4D8F"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FF94A3B8"/></left>
+      <right style="thin"><color rgb="FF94A3B8"/></right>
+      <top style="thin"><color rgb="FF94A3B8"/></top>
+      <bottom style="thin"><color rgb="FF94A3B8"/></bottom>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="3">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+  </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+
+  const entries = [
+    { name: '[Content_Types].xml', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>` },
+    { name: '_rels/.rels', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>` },
+    { name: 'xl/_rels/workbook.xml.rels', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>` },
+    { name: 'xl/workbook.xml', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="વસ્તી ગણતરી ડેટા" sheetId="1" r:id="rId1"/>
+    <sheet name="બ્લોક સારાંશ" sheetId="2" r:id="rId2"/>
+  </sheets>
+</workbook>` },
+    { name: 'xl/styles.xml', content: stylesXml },
+    { name: 'xl/worksheets/sheet1.xml', content: sheet1Xml },
+    { name: 'xl/worksheets/sheet2.xml', content: sheet2Xml }
+  ];
+
+  downloadBlob(buildZipStore(entries), getSafeFilePrefix() + '.xlsx');
+  showToast('📊 અસલી Excel (.xlsx) ફાઈલ ડાઉનલોડ થઈ ગઈ!');
+}
+
+function exportCSV() {
+  if (families.length === 0) { showToast('ડાઉનલોડ કરવા માટે કોઈ ડેટા નથી!'); return; }
+  const { headers, rows } = getFlatRows();
+  const csvEsc = v => '"' + strVal(v).replace(/"/g, '""') + '"';
+  const csv = '\ufeff' + [headers.map(csvEsc).join(','), ...rows.map(r => r.map(csvEsc).join(','))].join('\n');
+  downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), getSafeFilePrefix() + '.csv');
+  showToast('📄 CSV ફાઈલ ડાઉનલોડ થઈ ગઈ!');
+}
+
+/* ================= SAFE JSON BACKUP & MERGE/REPLACE RESTORE ================= */
+function exportJSON() {
+  const payload = {
+    version: 3,
+    exportedAt: new Date().toISOString(),
+    settings: appSettings,
+    families,
+    trashFamilies
+  };
+  downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), getSafeFilePrefix() + '_Backup.json');
+  appMeta.lastBackupAt = new Date().toISOString();
+  appMeta.changesSinceBackup = 0;
+  localStorage.setItem(META_KEY, JSON.stringify(appMeta));
+  updateSetupAndBackupUI();
+  showToast('✅ સુરક્ષિત JSON બેકઅપ ડાઉનલોડ થઈ ગયો! તેને Google Drive માં સાચવી લો.');
+}
+
+function handleImportFileSelect(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const obj = JSON.parse(e.target.result);
+      if (!obj || !Array.isArray(obj.families)) {
+        alert('❌ અમાન્ય બેકઅપ ફાઈલ! કૃપા કરીને આ જ ટૂલમાંથી ડાઉનલોડ કરેલી .json ફાઈલ પસંદ કરો.');
+        return;
+      }
+      pendingImportObj = obj;
+      const dt = obj.exportedAt ? new Date(obj.exportedAt).toLocaleString('gu-IN') : 'અજ્ઞાત';
+      const memCnt = obj.families.reduce((acc, f) => acc + (f.members ? f.members.length : 0), 0);
+      document.getElementById('restore-summary').innerHTML = `
+        <b>📁 ફાઈલ:</b> ${esc(file.name)}<br>
+        <b>🏠 કુટુંબો:</b> ${obj.families.length} | <b>👥 સભ્યો:</b> ${memCnt}<br>
+        <b>🕒 બેકઅપ સમય:</b> ${esc(dt)}
+      `;
+      document.getElementById('restore-modal').classList.add('open');
+    } catch (err) {
+      alert('❌ JSON ફાઈલ વાંચવામાં ભૂલ આવી! ફાઈલ અધૂરી અથવા ખોટી છે.');
+    }
+  };
+  reader.readAsText(file);
+  evt.target.value = '';
+}
+
+function confirmImportJSON(mode) {
+  if (!pendingImportObj) return;
+  const obj = pendingImportObj;
+  pendingImportObj = null;
+  closeModal('restore-modal');
+
+  // Always capture a rollback snapshot first!
+  saveSafetySnapshot('before_' + mode);
+
+  if (mode === 'merge') {
+    const existingIds = new Set(families.map(f => f.id));
+    let added = 0;
+    obj.families.forEach(f => {
+      if (!existingIds.has(f.id)) {
+        families.push(f);
+        added++;
+      } else {
+        // Clone with new ID only if head name differs
+        const exist = families.find(x => x.id === f.id);
+        if (exist && exist.members[0]?.q1 !== f.members[0]?.q1) {
+          families.push({ ...f, id: uid() });
+          added++;
+        }
+      }
+    });
+    if (Array.isArray(obj.trashFamilies)) {
+      const trIds = new Set(trashFamilies.map(t => t.id));
+      obj.trashFamilies.forEach(t => { if (!trIds.has(t.id)) trashFamilies.push(t); });
+    }
+    if (obj.settings && !appSettings.configured) {
+      appSettings = { ...appSettings, ...obj.settings };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+    }
+    activeFamilyId = families[0]?.id || null;
+    persist(false);
+    renderFamilyList();
+    showToast(`✅ મર્જ સફળ! ${added} નવા કુટુંબો ઉમેરાયા (હાલનો ડેટા સુરક્ષિત છે).`);
+  } else {
+    families = obj.families;
+    if (Array.isArray(obj.trashFamilies)) trashFamilies = obj.trashFamilies;
+    if (obj.settings) {
+      appSettings = { ...appSettings, ...obj.settings };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
+    }
+    activeFamilyId = families[0]?.id || null;
+    persist(false);
+    loadFromStorage();
+    showToast(`✅ બેકઅપ રિસ્ટોર થઈ ગયો (${families.length} કુટુંબો). જૂનો ડેટા સ્નેપશોટમાં સચવાયેલ છે.`);
+  }
+}
+
+/* ================= DOUBLE-SAFE CLEAR ALL ================= */
+function openClearAllModal() {
+  document.getElementById('clear-fam-count').textContent = families.length;
+  document.getElementById('clear-confirm-input').value = '';
+  document.getElementById('clear-modal').classList.add('open');
+}
+
+function executeClearAllData() {
+  const txt = document.getElementById('clear-confirm-input').value.trim().toUpperCase();
+  if (txt !== 'DELETE') {
+    showToast('⚠️ ખાતરી માટે ખાનામાં બરાબર DELETE લખો!');
+    return;
+  }
+  saveSafetySnapshot('before_clear_all');
+  // Move active families to trash too so even after clear they can be recovered!
+  const now = new Date().toISOString();
+  families.forEach(f => trashFamilies.unshift({ ...f, deletedAt: now }));
+  families = [];
+  activeFamilyId = null;
+  persist(false);
+  closeModal('clear-modal');
+  renderFamilyList();
+  switchTab('list');
+  showToast('🗑️ તમામ કુટુંબો સાફ કરી રિસાયકલ બિનમાં મોકલ્યા છે. જરૂર હોય તો રિસ્ટોર કરી શકશો.');
+}
+
+function downloadBlob(blob, filename) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+}
+
+window.addEventListener('DOMContentLoaded', loadFromStorage);
+</script>
+</body>
+</html>
