@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>તમાકુ અને ડ્રગ મુક્ત શાળા — HD બોર્ડ/પોસ્ટર જનરેટર (TOFEI)</title>
+  <!-- Google Font (gracefully falls back to system Gujarati fonts 100% offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-guj: 'Hind Vadodara', 'Noto Sans Gujarati', 'Nirmala UI', 'Shruti', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-guj);
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+    }
+    .poster-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      cursor: zoom-in;
+    }
+    /* Dedicated single-page print area (prevents blank 2nd page) */
+    #print-area {
+      display: none;
+    }
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+      body > *:not(#print-area) {
+        display: none !important;
+      }
+      #print-area {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100vw !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #print-area.print-land {
+        height: 208mm !important;
+      }
+      #print-area.print-port {
+        height: 295mm !important;
+      }
+      #print-area img {
+        max-width: 100% !important;
+        max-height: 100% !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain !important;
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+
+  <!-- Sticky Top Toolbar -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-lg border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-bold text-xl shrink-0">🏫</div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg font-bold leading-tight text-white truncate">
+              તમાકુ અને ડ્રગ મુક્ત શાળા (TOFEI) — HD બોર્ડ જનરેટર
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-300 truncate">
+              ૧૦૦% ઓફલાઇન • ૧૦ પ્રિન્ટ-રેડી બોર્ડ • Full HD+ PNG &amp; ઓટો આડા/ઊભા PDF
+            </p>
+          </div>
+        </div>
+        <button id="btn-toggle-sidebar" type="button" class="lg:hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-600 shrink-0">
+          ⚙️ વિગતો
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="sel-resolution" class="px-2.5 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold border border-slate-600 outline-none">
+          <option value="uhd" selected>Full HD+ A4 (2480×1754 / 1754×2480)</option>
+          <option value="fhd">Standard Full HD (1920×1358 / 1358×1920)</option>
+        </select>
+        <button id="btn-pdf-all" type="button" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 active:scale-95 transition text-white text-xs sm:text-sm font-bold shadow">
+          📄 તમામ ૧૦ બોર્ડ PDF (ઓટો આડા/ઊભા)
+        </button>
+        <button id="btn-png-all" type="button" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 active:scale-95 transition text-white text-xs sm:text-sm font-bold shadow">
+          ⬇️ બધા PNG ડાઉનલોડ
+        </button>
+        <button id="btn-clear-top" type="button" class="px-3 py-2 rounded-lg bg-slate-700 hover:bg-red-600 active:scale-95 transition text-white text-xs font-bold">
+          🗑️ ડેટા સાફ કરો
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Disclaimer Banner -->
+  <div class="bg-amber-50 border-b border-amber-200 px-3 sm:px-5 py-2 text-amber-950 text-xs leading-relaxed">
+    <div class="max-w-7xl mx-auto flex items-start gap-2">
+      <span class="shrink-0 mt-0.5">ℹ️</span>
+      <p>
+        <strong>અસ્વીકરણ (Disclaimer):</strong> આ કોઈ સત્તાવાર સરકારી પોર્ટલ કે એપ્લિકેશન નથી. આ માત્ર શાળાઓને જાગૃતિ બોર્ડ પ્રિન્ટ કરવામાં મદદરૂપ થતું ૧૦૦% ઓફલાઇન (બ્રાઉઝર આધારિત) સાધન છે; કોઈ પણ માહિતી સર્વર પર જતી નથી. પ્રિન્ટ કરતાં પહેલાં તાજેતરના સત્તાવાર પરિપત્ર મુજબ લખાણની ખાતરી કરવી અને બોર્ડ શાળા પરિસરમાં લગાવીને જ તેના વાસ્તવિક ફોટા અપલોડ કરવા.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 flex flex-col lg:flex-row gap-5">
+
+    <!-- Left Input Sidebar -->
+    <aside id="sidebar-panel" class="w-full lg:w-96 shrink-0">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] flex flex-col">
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="font-bold text-slate-800 text-sm sm:text-base">✏️ શાળા અને બોર્ડની વિગતો</h2>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">ઓટો-સેવ</span>
+        </div>
+
+        <div class="p-4 overflow-y-auto space-y-3 flex-1">
+          <!-- Group 1: School Details -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-800">🏫 શાળાની વિગતો</h3>
+            <div>
+              <label for="inp-schoolName" class="block text-xs font-semibold text-slate-700 mb-1">શાળાનું નામ</label>
+              <input id="inp-schoolName" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+            </div>
+            <div>
+              <label for="inp-schoolLocation" class="block text-xs font-semibold text-slate-700 mb-1">તાલુકો અને જિલ્લો</label>
+              <input id="inp-schoolLocation" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+            </div>
+            <div>
+              <label for="inp-authority" class="block text-xs font-semibold text-slate-700 mb-1">આદેશકર્તા (બોર્ડ ૧, ૩, ૫, ૬, ૧૦)</label>
+              <input id="inp-authority" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+            </div>
+            <div>
+              <label for="inp-authorityPrincipal" class="block text-xs font-semibold text-slate-700 mb-1">આદેશકર્તા (બોર્ડ ૪ અને ૯)</label>
+              <input id="inp-authorityPrincipal" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+            </div>
+            <div>
+              <label for="inp-organizer" class="block text-xs font-semibold text-slate-700 mb-1">આયોજન (બોર્ડ ૨)</label>
+              <input id="inp-organizer" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+            </div>
+          </div>
+
+          <!-- Group 2: Legal Distance & Fine -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-800">📏 કાયદાકીય અંતર અને દંડ</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="inp-drugDistance" class="block text-xs font-semibold text-slate-700 mb-1">ડ્રગ-મુક્ત અંતર</label>
+                <input id="inp-drugDistance" type="text" class="w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+              </div>
+              <div>
+                <label for="inp-tobaccoDistance" class="block text-xs font-semibold text-slate-700 mb-1">તમાકુ સીમા (COTPA)</label>
+                <input id="inp-tobaccoDistance" type="text" class="w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="inp-yardsNum" class="block text-xs font-semibold text-slate-700 mb-1">English Yards (બોર્ડ ૧૦)</label>
+                <input id="inp-yardsNum" type="text" class="w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+              </div>
+              <div>
+                <label for="inp-penalty" class="block text-xs font-semibold text-slate-700 mb-1">દંડની રકમ (બોર્ડ ૪)</label>
+                <input id="inp-penalty" type="text" class="w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Group 3: Board 8 Committee Details -->
+          <details class="border border-slate-200 rounded-xl overflow-hidden" open>
+            <summary class="bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 cursor-pointer select-none">
+              👥 બોર્ડ ૮: TOFEI મોનિટર સમિતિના સભ્યો
+            </summary>
+            <div class="p-3 space-y-2.5 bg-white">
+              <div>
+                <label for="inp-member1" class="block text-xs font-semibold text-slate-700 mb-1">૧. અધ્યક્ષ (આચાર્ય)</label>
+                <input id="inp-member1" type="text" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="inp-member2" class="block text-xs font-semibold text-slate-700 mb-1">૨. નોડલ શિક્ષક / TOFEI મોનિટર</label>
+                <input id="inp-member2" type="text" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="inp-member3" class="block text-xs font-semibold text-slate-700 mb-1">૩. વિદ્યાર્થી મોનિટર (ગર્લ્સ)</label>
+                <input id="inp-member3" type="text" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="inp-member4" class="block text-xs font-semibold text-slate-700 mb-1">૪. વિદ્યાર્થી મોનિટર (બોયઝ)</label>
+                <input id="inp-member4" type="text" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="inp-member5" class="block text-xs font-semibold text-slate-700 mb-1">૫. શાળા વ્યવસ્થાપન સમિતિ સભ્ય</label>
+                <input id="inp-member5" type="text" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="inp-helpline" class="block text-xs font-semibold text-slate-700 mb-1">સંપર્ક / ફરિયાદ હેલ્પલાઈન</label>
+                <input id="inp-helpline" type="text" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+          </details>
+
+          <!-- Group 4: Board 9 Rule 5 Policy -->
+          <details class="border border-slate-200 rounded-xl overflow-hidden">
+            <summary class="bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 cursor-pointer select-none">
+              📜 બોર્ડ ૯: આચારસંહિતા નિયમ ૫ નીતિ
+            </summary>
+            <div class="p-3 space-y-2 bg-white">
+              <label for="inp-rule5Text" class="block text-xs font-semibold text-slate-700">નિયમ ૫ લખાણ</label>
+              <textarea id="inp-rule5Text" rows="4" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+          </details>
+        </div>
+
+        <!-- Sidebar Bottom Buttons -->
+        <div class="p-3 bg-slate-50 border-t border-slate-200 flex items-center gap-2">
+          <button id="btn-reset" type="button" class="flex-1 px-2.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+            🔄 નમૂનાની વિગતો
+          </button>
+          <button id="btn-clear" type="button" class="flex-1 px-2.5 py-2 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold">
+            🗑️ બધી વિગતો સાફ કરો
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Gallery Section -->
+    <main class="flex-1 min-w-0 flex flex-col gap-4">
+      <!-- Filter Tabs -->
+      <div class="bg-white rounded-xl p-2 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-filter="all" type="button" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white">
+            બધા ૧૦ બોર્ડ
+          </button>
+          <button data-filter="Landscape" type="button" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            આડા બોર્ડ (૧, ૨, ૪, ૫, ૧૦)
+          </button>
+          <button data-filter="Portrait" type="button" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            ઊભા બોર્ડ (૩, ૬, ૭, ૮, ૯)
+          </button>
+        </div>
+        <span class="text-[11px] text-slate-500 font-semibold px-2">🔍 મોટું જોવા પોસ્ટર પર ક્લિક કરો</span>
+      </div>
+
+      <!-- Hidden File Input for Board 7 Custom Poster Upload -->
+      <input id="inp-board7-file" type="file" accept="image/*" class="hidden" />
+
+      <!-- 10 Posters Grid -->
+      <div id="posters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-xs text-slate-500">
+    ૧૦૦% ઓફલાઇન શૈક્ષણિક જાગૃતિ બોર્ડ મેકર • કોઈ ડેટા સર્વર પર સંગ્રહિત થતો નથી • પ્રિન્ટ કરતાં પહેલાં સત્તાવાર પરિપત્ર મુજબ ચકાસણી કરવી.
+  </footer>
+
+  <!-- Progress Loading Overlay -->
+  <div id="progress-overlay" class="fixed inset-0 z-50 hidden bg-slate-950/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 text-center">
+      <div class="text-2xl mb-2">⏳</div>
+      <h3 id="progress-title" class="text-sm sm:text-base font-bold text-slate-900 mb-3">ફાઇલ તૈયાર થઈ રહી છે...</h3>
+      <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-2">
+        <div id="progress-bar" class="h-full bg-blue-600 transition-all duration-200" style="width: 0%"></div>
+      </div>
+      <p id="progress-sub" class="text-xs text-slate-600 font-semibold">કૃપા કરીને થોડી રાહ જુઓ...</p>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Zoom Modal -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden bg-slate-950/92 flex flex-col items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-5xl flex flex-wrap items-center justify-between text-white mb-3 gap-2">
+      <h3 id="zoom-title" class="font-bold text-sm sm:text-base truncate">બોર્ડ પ્રીવ્યુ</h3>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="zoom-btn-png" type="button" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold">⬇️ PNG (HD)</button>
+        <button id="zoom-btn-pdf" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold">📄 PDF (૧ પેજ)</button>
+        <button id="zoom-close" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold">✕ બંધ કરો</button>
+      </div>
+    </div>
+    <div class="flex-1 w-full flex items-center justify-center overflow-auto">
+      <img id="zoom-img" src="" alt="Poster Preview" class="max-w-full max-h-[84vh] object-contain rounded-lg shadow-2xl" />
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No native alert/confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900 mb-2">બધી વિગતો સાફ કરવી છે?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+        આનાથી બ્રાઉઝરમાં સેવ કરેલી શાળાની વિગતો, સમિતિના નામો અને કસ્ટમ ફોટો સાફ થઈ જશે.
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirm-no" type="button" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">રદ કરો</button>
+        <button id="confirm-yes" type="button" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold">હા, સાફ કરો</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-bold border border-slate-700"></div>
+
+  <!-- Dedicated Single-Page Print Area -->
+  <div id="print-area"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'tofei_gujarat_hd_boards_v4';
+    const FONT = "'Hind Vadodara', 'Noto Sans Gujarati', 'Nirmala UI', 'Shruti', sans-serif";
+
+    const DEFAULTS = {
+      schoolName: 'નમૂના પ્રાથમિક શાળા',
+      schoolLocation: 'તા. નમૂના, જિ. નમૂના',
+      authority: 'મુખ્ય શિક્ષક / શાળા વ્યવસ્થાપન સમિતિ (SMC)',
+      authorityPrincipal: 'આચાર્ય / શાળા વ્યવસ્થાપન સમિતિ (SMC)',
+      organizer: 'શાળા વ્યવસ્થાપન સમિતિ (SMC) અને વિદ્યાર્થી મંડળ',
+      drugDistance: '૫૦૦ મીટર',
+      tobaccoDistance: '૧૦૦ યાર્ડ',
+      yardsNum: '100',
+      penalty: 'રૂ. ૨૦૦/-',
+      member1: 'શ્રી એ. બી. પટેલ',
+      member2: 'શ્રી સી. ડી. શાહ',
+      member3: 'કુ. કાવ્યા એમ. પટેલ (ધોરણ ૮)',
+      member4: 'કુમાર આરવ કે. પટેલ (ધોરણ ૭)',
+      member5: 'શ્રી આર. એસ. પરમાર',
+      helpline: 'શાળા કાર્યાલય',
+      rule5Text: 'શાળા પરિસરમાં તમાકુ, બીડી, સિગારેટ, ગુટખા, ડ્રગ્સ કે કોઈપણ માદક પદાર્થોના સેવન, સંગ્રહ અથવા વેચાણ પર સખત પ્રતિબંધ છે. આ નીતિનું ઉલ્લંઘન કરનાર સામે કડક કાયદાકીય અને શિસ્તભંગના પગલાં લેવામાં આવશે.'
+    };
+
+    let state = Object.assign({}, DEFAULTS);
+    let customBoard7Img = null; // Optional uploaded Image object for Board 7
+    let activeZoomBoardId = null;
+    let renderDebounceTimer = null;
+
+    // Reusable single offscreen canvas for Full HD+ export
+    const exportCanvas = document.createElement('canvas');
+
+    const RES_MAP = {
+      uhd: { landW: 2480, landH: 1754, portW: 1754, portH: 2480 },
+      fhd: { landW: 1920, landH: 1358, portW: 1358, portH: 1920 }
+    };
+
+    // Normalized coordinate system: Landscape 2480x1754, Portrait 1754x2480
+    // Lightweight preview canvases: 720x510 (Landscape), 510x720 (Portrait)
+    const BOARDS = [
+      { id: 1, title: 'બોર્ડ ૧: ડ્રગ-મુક્ત ક્ષેત્ર (DRUG-FREE ZONE)', orient: 'Landscape', badge: 'A4 આડું', baseW: 2480, baseH: 1754, prevW: 720, prevH: 510, file: 'Board_01_Drug_Free_Zone' },
+      { id: 2, title: 'બોર્ડ ૨: નશા મુક્તિ અને ડ્રગ્સ વિરોધી જાગૃતિ કાર્યક્રમ', orient: 'Landscape', badge: 'A4 આડું', baseW: 2480, baseH: 1754, prevW: 720, prevH: 510, file: 'Board_02_Awareness_Program' },
+      { id: 3, title: 'બોર્ડ ૩: તમાકુ મુક્ત વિસ્તાર (TOBACCO FREE AREA)', orient: 'Portrait', badge: 'A4 ઊભું', baseW: 1754, baseH: 2480, prevW: 510, prevH: 720, file: 'Board_03_Tobacco_Free_Area' },
+      { id: 4, title: 'બોર્ડ ૪: તમાકુ મુક્ત શૈક્ષણિક સંસ્થા (TOFEI)', orient: 'Landscape', badge: 'A4 આડું', baseW: 2480, baseH: 1754, prevW: 720, prevH: 510, file: 'Board_04_TOFEI_Signage' },
+      { id: 5, title: 'બોર્ડ ૫: ચેતવણી / તમાકુ વેચાણ પ્રતિબંધિત ક્ષેત્ર', orient: 'Landscape', badge: 'A4 આડું', baseW: 2480, baseH: 1754, prevW: 720, prevH: 510, file: 'Board_05_Tobacco_Sale_Prohibited' },
+      { id: 6, title: 'બોર્ડ ૬: સ્વચ્છ અને નશામુક્ત શાળા પરિસર', orient: 'Portrait', badge: 'A4 ઊભું', baseW: 1754, baseH: 2480, prevW: 510, prevH: 720, file: 'Board_06_Clean_Campus' },
+      { id: 7, title: 'બોર્ડ ૭: તમાકુ અને વ્યસનના હાનિકારક પ્રભાવો', orient: 'Portrait', badge: 'A4 ઊભું', baseW: 1754, baseH: 2480, prevW: 510, prevH: 720, file: 'Board_07_Harmful_Effects' },
+      { id: 8, title: 'બોર્ડ ૮: TOFEI મોનિટર સમિતિ (Committee)', orient: 'Portrait', badge: 'A4 ઊભું', baseW: 1754, baseH: 2480, prevW: 510, prevH: 720, file: 'Board_08_TOFEI_Committee' },
+      { id: 9, title: 'બોર્ડ ૯: શાળા આચારસંહિતા અને નિયમો', orient: 'Portrait', badge: 'A4 ઊભું', baseW: 1754, baseH: 2480, prevW: 510, prevH: 720, file: 'Board_09_Code_Of_Conduct' },
+      { id: 10, title: 'બોર્ડ ૧૦: ૧૦૦ યાર્ડ સીમા - તમાકુ મુક્ત વિસ્તાર', orient: 'Landscape', badge: 'A4 આડું', baseW: 2480, baseH: 1754, prevW: 720, prevH: 510, file: 'Board_10_100_Yards_Boundary' }
+    ];
+
+    function getFullSchoolLine() {
+      const n = (state.schoolName || '').trim();
+      const l = (state.schoolLocation || '').trim();
+      if (n && l) return n + ', ' + l;
+      return n || l || '';
+    }
+
+    // =========================================================================
+    // CUSTOM SAFE CANVAS 2D HELPERS (ZERO ctx.roundRect USAGE)
+    // =========================================================================
+
+    function drawRoundRect(ctx, x, y, w, h, radii) {
+      let tl, tr, br, bl;
+      if (Array.isArray(radii)) {
+        tl = radii[0] || 0;
+        tr = radii[1] || 0;
+        br = radii[2] || 0;
+        bl = radii[3] || 0;
+      } else {
+        tl = tr = br = bl = radii || 0;
+      }
+      const maxR = Math.min(w / 2, h / 2);
+      tl = Math.max(0, Math.min(tl, maxR));
+      tr = Math.max(0, Math.min(tr, maxR));
+      br = Math.max(0, Math.min(br, maxR));
+      bl = Math.max(0, Math.min(bl, maxR));
+
+      ctx.beginPath();
+      ctx.moveTo(x + tl, y);
+      ctx.lineTo(x + w - tr, y);
+      if (tr > 0) ctx.quadraticCurveTo(x + w, y, x + w, y + tr);
+      else ctx.lineTo(x + w, y);
+      ctx.lineTo(x + w, y + h - br);
+      if (br > 0) ctx.quadraticCurveTo(x + w, y + h, x + w - br, y + h);
+      else ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x + bl, y + h);
+      if (bl > 0) ctx.quadraticCurveTo(x, y + h, x, y + h - bl);
+      else ctx.lineTo(x, y + h);
+      ctx.lineTo(x, y + tl);
+      if (tl > 0) ctx.quadraticCurveTo(x, y, x + tl, y);
+      else ctx.lineTo(x, y);
+      ctx.closePath();
+    }
+
+    function fillRoundRect(ctx, x, y, w, h, radii, fillStyle) {
+      drawRoundRect(ctx, x, y, w, h, radii);
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    }
+
+    function strokeRoundRect(ctx, x, y, w, h, radii, strokeStyle, lineWidth) {
+      drawRoundRect(ctx, x, y, w, h, radii);
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+
+    function drawFittedText(ctx, text, x, y, maxWidth, startSize, weight, color, align) {
+      let size = startSize;
+      const str = String(text || '');
+      ctx.fillStyle = color;
+      ctx.textAlign = align || 'center';
+      ctx.textBaseline = 'middle';
+      while (size > 20) {
+        ctx.font = weight + ' ' + size + 'px ' + FONT;
+        if (ctx.measureText(str).width <= maxWidth) break;
+        size -= 3;
+      }
+      ctx.fillText(str, x, y);
+      return size;
+    }
+
+    function wrapTextLines(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let current = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = current ? current + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = words[i];
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawWrappedBlock(ctx, text, x, y, maxWidth, lineHeight, align) {
+      ctx.textAlign = align || 'center';
+      ctx.textBaseline = 'top';
+      const lines = wrapTextLines(ctx, text, maxWidth);
+      let currY = y;
+      for (let i = 0; i < lines.length; i++) {
+        ctx.fillText(lines[i], x, currY);
+        currY += lineHeight;
+      }
+      return currY;
+    }
+
+    function drawCenteredSegments(ctx, segments, cx, y, maxWidth, startSize, weight) {
+      let size = startSize;
+      let totalW = 0;
+      while (size > 20) {
+        ctx.font = weight + ' ' + size + 'px ' + FONT;
+        totalW = 0;
+        for (let i = 0; i < segments.length; i++) {
+          totalW += ctx.measureText(segments[i].text).width;
+        }
+        if (totalW <= maxWidth) break;
+        size -= 3;
+      }
+      ctx.font = weight + ' ' + size + 'px ' + FONT;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      let curX = cx - totalW / 2;
+      for (let i = 0; i < segments.length; i++) {
+        ctx.fillStyle = segments[i].color;
+        ctx.fillText(segments[i].text, curX, y);
+        curX += ctx.measureText(segments[i].text).width;
+      }
+    }
+
+    // =========================================================================
+    // CRISP VECTOR ICONS & MEDICAL ILLUSTRATIONS
+    // =========================================================================
+
+    function drawProhibitionRing(ctx, cx, cy, r, ringColor) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.9, 0, Math.PI * 2);
+      ctx.strokeStyle = ringColor || '#D32F2F';
+      ctx.lineWidth = r * 0.16;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.63, cy - r * 0.63);
+      ctx.lineTo(cx + r * 0.63, cy + r * 0.63);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawNoSmokingIcon(ctx, cx, cy, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      const cw = r * 1.12;
+      const ch = r * 0.21;
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(cx - cw * 0.5, cy + r * 0.04, cw * 0.72, ch);
+      ctx.fillStyle = '#D97706';
+      ctx.fillRect(cx + cw * 0.22, cy + r * 0.04, cw * 0.28, ch);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(cx - cw * 0.36, cy + r * 0.04, cw * 0.04, ch);
+
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = r * 0.065;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx + cw * 0.35, cy - r * 0.06);
+      ctx.quadraticCurveTo(cx + cw * 0.52, cy - r * 0.34, cx + cw * 0.28, cy - r * 0.56);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + cw * 0.16, cy - r * 0.06);
+      ctx.quadraticCurveTo(cx + cw * 0.32, cy - r * 0.3, cx + cw * 0.1, cy - r * 0.52);
+      ctx.stroke();
+
+      drawProhibitionRing(ctx, cx, cy, r, '#D61C1C');
+      ctx.restore();
+    }
+
+    function drawNoSyringeIcon(ctx, cx, cy, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-Math.PI / 4);
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(-r * 0.44, -r * 0.15, r * 0.74, r * 0.3);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(-r * 0.38, -r * 0.09, r * 0.6, r * 0.18);
+      ctx.fillStyle = '#111827';
+      for (let t = -0.28; t <= 0.12; t += 0.13) {
+        ctx.fillRect(r * t, -r * 0.09, r * 0.035, r * 0.09);
+      }
+      ctx.fillRect(-r * 0.72, -r * 0.045, r * 0.28, r * 0.09);
+      ctx.fillRect(-r * 0.76, -r * 0.2, r * 0.08, r * 0.4);
+      ctx.fillRect(r * 0.3, -r * 0.06, r * 0.1, r * 0.12);
+      ctx.fillRect(r * 0.4, -r * 0.025, r * 0.36, r * 0.05);
+      ctx.restore();
+
+      drawProhibitionRing(ctx, cx, cy, r, '#D61C1C');
+      ctx.restore();
+    }
+
+    function drawNoTobaccoPouchIcon(ctx, cx, cy, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(cx + r * 0.1, cy + r * 0.04);
+      ctx.rotate(0.28);
+      fillRoundRect(ctx, -r * 0.32, -r * 0.42, r * 0.64, r * 0.84, r * 0.07, '#9A5B25');
+      strokeRoundRect(ctx, -r * 0.32, -r * 0.42, r * 0.64, r * 0.84, r * 0.07, '#5C3310', r * 0.03);
+      fillRoundRect(ctx, -r * 0.23, -r * 0.24, r * 0.46, r * 0.48, r * 0.04, '#E8C391');
+      ctx.restore();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(cx - r * 0.56, cy - r * 0.02, r * 0.8, r * 0.17);
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = r * 0.03;
+      ctx.strokeRect(cx - r * 0.56, cy - r * 0.02, r * 0.8, r * 0.17);
+      ctx.fillStyle = '#D97706';
+      ctx.fillRect(cx + r * 0.24, cy - r * 0.02, r * 0.32, r * 0.17);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(cx - r * 0.58, cy - r * 0.02, r * 0.07, r * 0.17);
+
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = r * 0.05;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.5, cy - r * 0.1);
+      ctx.quadraticCurveTo(cx - r * 0.6, cy - r * 0.34, cx - r * 0.42, cy - r * 0.5);
+      ctx.stroke();
+
+      drawProhibitionRing(ctx, cx, cy, r, '#CC1E1E');
+      ctx.restore();
+    }
+
+    function drawNoSaleCartIcon(ctx, cx, cy, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFDE00';
+      ctx.fill();
+
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = r * 0.085;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.56, cy - r * 0.28);
+      ctx.lineTo(cx - r * 0.34, cy - r * 0.28);
+      ctx.lineTo(cx - r * 0.18, cy + r * 0.3);
+      ctx.lineTo(cx + r * 0.42, cy + r * 0.3);
+      ctx.lineTo(cx + r * 0.54, cy - r * 0.1);
+      ctx.lineTo(cx - r * 0.28, cy - r * 0.1);
+      ctx.stroke();
+      ctx.lineWidth = r * 0.04;
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.22, cy + r * 0.1);
+      ctx.lineTo(cx + r * 0.47, cy + r * 0.1);
+      ctx.stroke();
+      ctx.fillStyle = '#111111';
+      ctx.beginPath();
+      ctx.arc(cx - r * 0.12, cy + r * 0.46, r * 0.09, 0, Math.PI * 2);
+      ctx.arc(cx + r * 0.34, cy + r * 0.46, r * 0.09, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(cx - r * 0.16, cy - r * 0.4, r * 0.48, r * 0.13);
+      ctx.fillStyle = '#D97706';
+      ctx.fillRect(cx + r * 0.32, cy - r * 0.4, r * 0.2, r * 0.13);
+
+      drawProhibitionRing(ctx, cx, cy, r, '#C81D25');
+      ctx.restore();
+    }
+
+    function drawNoSpittingIcon(ctx, cx, cy, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath();
+      ctx.arc(cx - r * 0.18, cy - r * 0.24, r * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx - r * 0.24, cy + r * 0.42, r * 0.34, Math.PI, 0);
+      ctx.fill();
+
+      ctx.fillStyle = '#2563EB';
+      ctx.beginPath();
+      ctx.arc(cx + r * 0.2, cy + r * 0.04, r * 0.075, 0, Math.PI * 2);
+      ctx.arc(cx + r * 0.38, cy + r * 0.24, r * 0.085, 0, Math.PI * 2);
+      ctx.fill();
+
+      drawProhibitionRing(ctx, cx, cy, r, '#CC1E1E');
+      ctx.restore();
+    }
+
+    function drawWarningTriangle(ctx, cx, cy, size) {
+      ctx.save();
+      const h = size * 0.88;
+      // Outer dark outline for crisp contrast
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - h * 0.56);
+      ctx.lineTo(cx + size * 0.54, cy + h * 0.46);
+      ctx.lineTo(cx - size * 0.54, cy + h * 0.46);
+      ctx.closePath();
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#2B1B17';
+      ctx.lineWidth = size * 0.16;
+      ctx.stroke();
+
+      // Crimson red border + bright yellow fill
+      ctx.fillStyle = '#FFD426';
+      ctx.fill();
+      ctx.strokeStyle = '#D32F2F';
+      ctx.lineWidth = size * 0.11;
+      ctx.stroke();
+
+      // Bold exclamation mark
+      drawFittedText(ctx, '!', cx, cy + h * 0.1, size * 0.5, Math.round(size * 0.58), '700', '#1A1A1A', 'center');
+      ctx.restore();
+    }
+
+    // --- BOARD 7 DETAILED MEDICAL ILLUSTRATIONS ---
+
+    function drawDetailedLungsPair(ctx, cx, cy, isDamaged) {
+      ctx.save();
+      const tracheaColor = isDamaged ? '#8F645B' : '#E28B88';
+      const tracheaDark = isDamaged ? '#4E312B' : '#A94F4C';
+
+      // Ringed Trachea
+      ctx.fillStyle = tracheaColor;
+      ctx.strokeStyle = tracheaDark;
+      ctx.lineWidth = 4;
+      fillRoundRect(ctx, cx - 18, cy - 155, 36, 115, 8, tracheaColor);
+      strokeRoundRect(ctx, cx - 18, cy - 155, 36, 115, 8, tracheaDark, 3.5);
+      for (let ry = cy - 140; ry <= cy - 58; ry += 16) {
+        ctx.beginPath();
+        ctx.moveTo(cx - 16, ry);
+        ctx.lineTo(cx + 16, ry);
+        ctx.strokeStyle = tracheaDark;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      // Main Bronchi fork
+      ctx.strokeStyle = tracheaColor;
+      ctx.lineWidth = 18;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 48); ctx.lineTo(cx - 48, cy - 18);
+      ctx.moveTo(cx, cy - 48); ctx.lineTo(cx + 48, cy - 18);
+      ctx.stroke();
+
+      // Left & Right Lung Lobes
+      function drawLobe(side) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx + side * 14, cy - 68);
+        ctx.bezierCurveTo(cx + side * 72, cy - 115, cx + side * 138, cy - 40, cx + side * 142, cy + 70);
+        ctx.bezierCurveTo(cx + side * 144, cy + 146, cx + side * 95, cy + 166, cx + side * 42, cy + 138);
+        ctx.bezierCurveTo(cx + side * 18, cy + 124, cx + side * 10, cy + 68, cx + side * 14, cy - 68);
+        ctx.closePath();
+
+        const grad = ctx.createRadialGradient(
+          cx + side * 68, cy + 10, 14,
+          cx + side * 75, cy + 30, 145
+        );
+        if (isDamaged) {
+          grad.addColorStop(0, '#9E6E66');
+          grad.addColorStop(0.65, '#764943');
+          grad.addColorStop(1, '#53302D');
+        } else {
+          grad.addColorStop(0, '#FBB4B1');
+          grad.addColorStop(0.65, '#EE8F8C');
+          grad.addColorStop(1, '#D56A67');
+        }
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = isDamaged ? '#422320' : '#A64643';
+        ctx.lineWidth = 4.5;
+        ctx.stroke();
+
+        // Delicate bronchial tree lines inside lobe
+        ctx.strokeStyle = isDamaged ? 'rgba(42, 20, 18, 0.55)' : 'rgba(255, 224, 222, 0.65)';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx + side * 26, cy - 16);
+        ctx.quadraticCurveTo(cx + side * 68, cy + 8, cx + side * 102, cy + 64);
+        ctx.moveTo(cx + side * 52, cy);
+        ctx.lineTo(cx + side * 96, cy - 22);
+        ctx.moveTo(cx + side * 68, cy + 28);
+        ctx.lineTo(cx + side * 116, cy + 24);
+        ctx.moveTo(cx + side * 62, cy + 30);
+        ctx.lineTo(cx + side * 66, cy + 98);
+        ctx.stroke();
+
+        // Tar patches & cancerous lesions on damaged lungs
+        if (isDamaged) {
+          const patches = side < 0
+            ? [
+                { x: -86, y: -10, rx: 18, ry: 14 },
+                { x: -58, y: 54, rx: 24, ry: 18 },
+                { x: -106, y: 84, rx: 16, ry: 20 },
+                { x: -72, y: 112, rx: 20, ry: 13 }
+              ]
+            : [
+                { x: 78, y: -18, rx: 16, ry: 14 },
+                { x: 96, y: 42, rx: 26, ry: 20 },
+                { x: 56, y: 88, rx: 20, ry: 16 },
+                { x: 108, y: 104, rx: 18, ry: 14 }
+              ];
+          patches.forEach(function (p) {
+            ctx.beginPath();
+            ctx.ellipse(cx + p.x, cy + p.y, p.rx, p.ry, 0.35 * side, 0, Math.PI * 2);
+            ctx.fillStyle = '#3B201C';
+            ctx.fill();
+            ctx.strokeStyle = '#22100E';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          });
+        }
+        ctx.restore();
+      }
+
+      drawLobe(-1);
+      drawLobe(1);
+      ctx.restore();
+    }
+
+    function drawDetailedCigaretteCard(ctx, cx, cy) {
+      ctx.save();
+      // Soft rising grey smoke wisps from burning tip (bottom-left)
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - 172, cy + 52);
+      ctx.bezierCurveTo(cx - 210, cy - 22, cx - 125, cy - 68, cx - 165, cy - 162);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(cx - 140, cy + 36);
+      ctx.bezierCurveTo(cx - 165, cy - 20, cx - 95, cy - 58, cx - 120, cy - 135);
+      ctx.stroke();
+
+      // Diagonal Cigarette (~32 degrees)
+      ctx.save();
+      ctx.translate(cx - 15, cy - 8);
+      ctx.rotate(-0.56);
+
+      // White paper tube with subtle cylindrical gradient
+      const tubeGrad = ctx.createLinearGradient(0, -34, 0, 34);
+      tubeGrad.addColorStop(0, '#FFFFFF');
+      tubeGrad.addColorStop(0.6, '#F1F5F9');
+      tubeGrad.addColorStop(1, '#CBD5E1');
+      ctx.fillStyle = tubeGrad;
+      ctx.fillRect(-170, -34, 240, 68);
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(-170, -34, 240, 68);
+
+      // Cork filter (upper-right)
+      const corkGrad = ctx.createLinearGradient(0, -34, 0, 34);
+      corkGrad.addColorStop(0, '#E69F52');
+      corkGrad.addColorStop(0.55, '#D68536');
+      corkGrad.addColorStop(1, '#A8611D');
+      fillRoundRect(ctx, 70, -34, 132, 68, [0, 14, 14, 0], corkGrad);
+      strokeRoundRect(ctx, 70, -34, 132, 68, [0, 14, 14, 0], '#854D0E', 4);
+
+      // Tiny cork speckles
+      ctx.fillStyle = 'rgba(255, 243, 214, 0.55)';
+      const dots = [[90,-14],[114,8],[136,-18],[158,14],[178,-6],[104,20],[146,2]];
+      dots.forEach(function (d) {
+        ctx.beginPath(); ctx.arc(d[0], d[1], 3.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Glowing orange-red ember + grey crumpled ash at bottom-left
+      ctx.fillStyle = '#FF5722';
+      ctx.fillRect(-184, -34, 18, 68);
+      ctx.fillStyle = '#FACC15';
+      ctx.fillRect(-176, -24, 6, 48);
+
+      ctx.beginPath();
+      ctx.moveTo(-184, -34);
+      ctx.lineTo(-210, -26);
+      ctx.lineTo(-218, -6);
+      ctx.lineTo(-208, 18);
+      ctx.lineTo(-194, 34);
+      ctx.lineTo(-184, 34);
+      ctx.closePath();
+      ctx.fillStyle = '#64748B';
+      ctx.fill();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Overlapping bottom-right Warning Triangle
+      drawWarningTriangle(ctx, cx + 108, cy + 56, 178);
+      ctx.restore();
+    }
+
+    function drawDetailedMouthCard(ctx, cx, cy) {
+      ctx.save();
+      const mx = cx - 26;
+      const my = cy - 6;
+
+      // Outer lips
+      const lipGrad = ctx.createRadialGradient(mx, my - 15, 30, mx, my, 185);
+      lipGrad.addColorStop(0, '#E87E78');
+      lipGrad.addColorStop(0.7, '#C95A56');
+      lipGrad.addColorStop(1, '#9E3C3B');
+
+      ctx.beginPath();
+      ctx.moveTo(mx - 188, my);
+      ctx.bezierCurveTo(mx - 125, my - 126, mx - 35, my - 134, mx, my - 106);
+      ctx.bezierCurveTo(mx + 35, my - 134, mx + 125, my - 126, mx + 188, my);
+      ctx.bezierCurveTo(mx + 128, my + 136, mx - 128, my + 136, mx - 188, my);
+      ctx.closePath();
+      ctx.fillStyle = lipGrad;
+      ctx.fill();
+      ctx.strokeStyle = '#6B2426';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      // Lip lesion/sore blotches
+      ctx.fillStyle = 'rgba(105, 32, 34, 0.55)';
+      ctx.beginPath(); ctx.ellipse(mx + 78, my - 88, 22, 11, 0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(mx - 88, my + 84, 26, 12, -0.2, 0, Math.PI * 2); ctx.fill();
+
+      // Dark inner oral cavity
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(mx - 146, my);
+      ctx.bezierCurveTo(mx - 95, my - 72, mx + 95, my - 72, mx + 146, my);
+      ctx.bezierCurveTo(mx + 95, my + 78, mx - 95, my + 78, mx - 146, my);
+      ctx.closePath();
+      ctx.fillStyle = '#4A181A';
+      ctx.fill();
+      ctx.clip();
+
+      // Reddish-pink upper & lower gums
+      ctx.fillStyle = '#B84A4E';
+      ctx.fillRect(mx - 155, my - 76, 310, 26);
+      ctx.fillRect(mx - 155, my + 50, 310, 28);
+
+      // Upper & Lower individual rounded teeth with tobacco stains/decay
+      const upperColors = ['#F5E6C4', '#EAD2A2', '#F8EED6', '#D4A86A', '#F3E3BE', '#C9965B', '#EAD2A2'];
+      const lowerColors = ['#EAD2A2', '#C28E52', '#F5E6C4', '#DFBA82', '#F3E3BE', '#D4A86A', '#EAD2A2'];
+      for (let i = 0; i < 7; i++) {
+        const tx = mx - 124 + i * 36;
+        // Upper tooth
+        fillRoundRect(ctx, tx, my - 56, 33, 46, [6, 6, 12, 12], upperColors[i]);
+        strokeRoundRect(ctx, tx, my - 56, 33, 46, [6, 6, 12, 12], '#7C5836', 2.5);
+        // Lower tooth
+        fillRoundRect(ctx, tx, my + 14, 33, 44, [12, 12, 6, 6], lowerColors[i]);
+        strokeRoundRect(ctx, tx, my + 14, 33, 44, [12, 12, 6, 6], '#7C5836', 2.5);
+      }
+
+      // Dark brown/black decay blotches on teeth
+      ctx.fillStyle = '#4A2C16';
+      ctx.beginPath(); ctx.ellipse(mx + 4, my - 24, 14, 11, 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(mx - 74, my + 34, 13, 10, -0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(mx + 74, my - 36, 10, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Overlapping bottom-right Warning Triangle
+      drawWarningTriangle(ctx, cx + 114, cy + 68, 166);
+      ctx.restore();
+    }
+
+    function drawDetailedDrugsProhibitionCard(ctx, cx, cy) {
+      ctx.save();
+      const R = 166;
+
+      // White circle backing
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      // 1. Left: Brown glass alcohol bottle with green cap & tan label
+      ctx.fillStyle = '#7C431E';
+      ctx.strokeStyle = '#4A240D';
+      ctx.lineWidth = 4;
+      fillRoundRect(ctx, cx - 102, cy - 36, 66, 146, [18, 18, 10, 10], '#7C431E');
+      strokeRoundRect(ctx, cx - 102, cy - 36, 66, 146, [18, 18, 10, 10], '#4A240D', 4);
+      // Bottle neck
+      ctx.fillStyle = '#7C431E';
+      ctx.fillRect(cx - 82, cy - 92, 26, 60);
+      ctx.strokeRect(cx - 82, cy - 92, 26, 60);
+      // Green neck foil/cap
+      fillRoundRect(ctx, cx - 84, cy - 114, 30, 32, [6, 6, 0, 0], '#2E7D32');
+      strokeRoundRect(ctx, cx - 84, cy - 114, 30, 32, [6, 6, 0, 0], '#1B5E20', 3);
+      // Tan rectangular label
+      fillRoundRect(ctx, cx - 96, cy + 6, 54, 62, 6, '#F5DEB3');
+      strokeRoundRect(ctx, cx - 96, cy + 6, 54, 62, 6, '#A67C52', 2.5);
+
+      // 2. Center-diagonal: Detailed medical syringe
+      ctx.save();
+      ctx.translate(cx + 20, cy - 18);
+      ctx.rotate(-0.78);
+      // Barrel
+      fillRoundRect(ctx, -64, -18, 118, 36, 6, '#E2E8F0');
+      strokeRoundRect(ctx, -64, -18, 118, 36, 6, '#334155', 3.5);
+      // Amber fluid inside
+      ctx.fillStyle = '#F59E0B';
+      ctx.fillRect(-58, -14, 48, 28);
+      // Tick marks
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 3;
+      for (let tx = -42; tx <= 36; tx += 16) {
+        ctx.beginPath(); ctx.moveTo(tx, -18); ctx.lineTo(tx, -4); ctx.stroke();
+      }
+      // Plunger (top-right)
+      ctx.fillStyle = '#60A5FA';
+      ctx.fillRect(54, -8, 42, 16);
+      ctx.strokeRect(54, -8, 42, 16);
+      fillRoundRect(ctx, 94, -26, 14, 52, 5, '#3B82F6');
+      strokeRoundRect(ctx, 94, -26, 14, 52, 5, '#1E3A8A', 3);
+      // Needle (bottom-left)
+      ctx.fillStyle = '#64748B';
+      ctx.fillRect(-82, -8, 18, 16);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(-82, 0); ctx.lineTo(-142, 0); ctx.stroke();
+      ctx.restore();
+
+      // 3. Bottom-center: White round tablet with score line
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx + 12, cy + 94, 34, 24, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fill();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - 18, cy + 94);
+      ctx.lineTo(cx + 42, cy + 94);
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. Bottom-right: Angled two-tone capsule (red + white)
+      ctx.save();
+      ctx.translate(cx + 88, cy + 44);
+      ctx.rotate(0.75);
+      fillRoundRect(ctx, -40, -18, 40, 36, [18, 0, 0, 18], '#D32F2F');
+      fillRoundRect(ctx, 0, -18, 40, 36, [0, 18, 18, 0], '#F8FAFC');
+      strokeRoundRect(ctx, -40, -18, 80, 36, 18, '#334155', 3.5);
+      // Glossy highlight
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-26, -8); ctx.lineTo(22, -8); ctx.stroke();
+      ctx.restore();
+
+      // Bold Red Prohibition Circle + Slash over items
+      drawProhibitionRing(ctx, cx, cy, R, '#D32F2F');
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 10 BOARD RENDERERS (Normalized 2480x1754 Landscape / 1754x2480 Portrait)
+    // =========================================================================
+
+    const RENDERERS = {
+
+      // BOARD 1: Drug-Free Zone (Landscape 2480x1754)
+      1: function (ctx, W, H) {
+        ctx.fillStyle = '#243496';
+        ctx.fillRect(0, 0, W, H);
+
+        // Golden inner cut-out corner border
+        const m = 52;
+        const n = 56;
+        ctx.beginPath();
+        ctx.moveTo(m + n, m);
+        ctx.lineTo(W - m - n, m);
+        ctx.quadraticCurveTo(W - m - n, m + n, W - m, m + n);
+        ctx.lineTo(W - m, H - m);
+        ctx.lineTo(m, H - m);
+        ctx.lineTo(m, m + n);
+        ctx.quadraticCurveTo(m + n, m + n, m + n, m);
+        ctx.closePath();
+        ctx.strokeStyle = '#F2D024';
+        ctx.lineWidth = 12;
+        ctx.stroke();
+
+        // Icons & Titles
+        drawNoSmokingIcon(ctx, 290, 356, 164);
+        drawNoSyringeIcon(ctx, W - 290, 356, 164);
+
+        drawFittedText(ctx, 'ડ્રગ-મુક્ત ક્ષેત્ર', W / 2, 330, 1520, 216, '700', '#FFEB00', 'center');
+        drawFittedText(ctx, 'DRUG-FREE ZONE', W / 2, 572, 1640, 132, '700', '#FFFFFF', 'center');
+
+        const dist = (state.drugDistance || '૫૦૦ મીટર').trim();
+        drawFittedText(ctx, 'શાળાના પ્રવેશદ્વાર અને સીમાથી ' + dist + 'ની ત્રિજ્યામાં', W / 2, 824, W - 280, 84, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, 'તમામ પ્રકારના નશાકારક પદાર્થો, તમાકુ અને ડ્રગ્સનું સેવન, સંગ્રહ', W / 2, 960, W - 280, 84, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, 'તથા વેચાણ સખત પ્રતિબંધિત છે અને તે કાયદેસરનો દંડનીય ગુનો છે.', W / 2, 1096, W - 280, 84, '700', '#FFFFFF', 'center');
+
+        // Full-width bright yellow bottom strip
+        const footH = 344;
+        ctx.fillStyle = '#FFEB00';
+        ctx.fillRect(m + 6, H - m - footH, W - (m + 6) * 2, footH - 6);
+
+        drawFittedText(ctx, 'આદેશ અનુસાર: ' + (state.authority || ''), W / 2, H - m - 228, W - 240, 68, '700', '#0F172A', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, H - m - 108, W - 240, 76, '700', '#111827', 'center');
+      },
+
+      // BOARD 2: Awareness Program (Landscape 2480x1754)
+      2: function (ctx, W, H) {
+        ctx.fillStyle = '#FFFDF2';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#E67E22';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.strokeStyle = '#197A42';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(72, 72, W - 144, H - 144);
+
+        function drawTricolorCorner(flipX, flipY) {
+          ctx.save();
+          ctx.translate(flipX ? W : 0, flipY ? H : 0);
+          ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(510, 0); ctx.quadraticCurveTo(216, 124, 0, 480); ctx.closePath();
+          ctx.fillStyle = '#F2711C'; ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(410, 0); ctx.quadraticCurveTo(172, 100, 0, 384); ctx.closePath();
+          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(310, 0); ctx.quadraticCurveTo(128, 76, 0, 288); ctx.closePath();
+          ctx.fillStyle = '#138808'; ctx.fill();
+          ctx.restore();
+        }
+        drawTricolorCorner(false, false);
+        drawTricolorCorner(true, false);
+        drawTricolorCorner(false, true);
+        drawTricolorCorner(true, true);
+
+        // Top curved navy ribbon
+        const rx = 430, ry = 132, rw = W - 860, rh = 172;
+        ctx.fillStyle = '#0D2A52';
+        ctx.beginPath();
+        ctx.moveTo(rx + 50, ry + 36); ctx.lineTo(rx - 104, ry + 36); ctx.lineTo(rx - 44, ry + rh / 2 + 16);
+        ctx.lineTo(rx - 104, ry + rh + 8); ctx.lineTo(rx + 50, ry + rh + 8); ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#E8871E'; ctx.lineWidth = 8; ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(rx + rw - 50, ry + 36); ctx.lineTo(rx + rw + 104, ry + 36); ctx.lineTo(rx + rw + 44, ry + rh / 2 + 16);
+        ctx.lineTo(rx + rw + 104, ry + rh + 8); ctx.lineTo(rx + rw - 50, ry + rh + 8); ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        fillRoundRect(ctx, rx, ry, rw, rh, 56, '#113768');
+        strokeRoundRect(ctx, rx, ry, rw, rh, 56, '#E8871E', 10);
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, ry + rh / 2 + 4, rw - 100, 68, '700', '#FFFFFF', 'center');
+
+        drawCenteredSegments(ctx, [
+          { text: 'નશા મુક્તિ ', color: '#C61A1A' },
+          { text: 'અને ', color: '#113768' },
+          { text: 'ડ્રગ્સ', color: '#C61A1A' }
+        ], W / 2, 500, W - 360, 184, '700');
+
+        drawFittedText(ctx, 'વિરોધી જાગૃતિ કાર્યક્રમ', W / 2, 724, W - 360, 184, '700', '#113768', 'center');
+        drawFittedText(ctx, 'તમાકુ, ડ્રગ અને અન્ય પદાર્થોના દુરુપયોગ અંગે જાગૃતિ અભિયાન', W / 2, 924, W - 280, 72, '700', '#0E6B32', 'center');
+
+        // Two Side-by-Side Pill Badges
+        fillRoundRect(ctx, 270, 1070, 840, 256, 44, '#F9C823');
+        strokeRoundRect(ctx, 270, 1070, 840, 256, 44, '#D97706', 6);
+        drawNoSmokingIcon(ctx, 290, 1198, 136);
+        drawFittedText(ctx, 'નશાને ના કહો -', 756, 1152, 620, 68, '700', '#111111', 'center');
+        drawFittedText(ctx, 'જીવનને હા કહો!', 756, 1252, 620, 68, '700', '#111111', 'center');
+
+        fillRoundRect(ctx, 1190, 1070, 1020, 256, 44, '#1C7D3D');
+        strokeRoundRect(ctx, 1190, 1070, 1020, 256, 44, '#14532D', 6);
+        drawNoSyringeIcon(ctx, 2190, 1198, 136);
+        drawFittedText(ctx, 'તમાકુ મુક્ત અને ડ્રગ્સ મુક્ત શાળા,', 1630, 1152, 780, 56, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, 'સ્વસ્થ વિદ્યાર્થી, શ્રેષ્ઠ ભવિષ્ય', 1630, 1252, 780, 60, '700', '#FFFFFF', 'center');
+
+        // Bottom Navy Ribbon
+        const fy = H - 284, fh = 144, fx = 280, fw = W - 560;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy); ctx.lineTo(fx + fw, fy); ctx.lineTo(fx + fw - 52, fy + fh / 2);
+        ctx.lineTo(fx + fw, fy + fh); ctx.lineTo(fx, fy + fh); ctx.lineTo(fx + 52, fy + fh / 2);
+        ctx.closePath();
+        ctx.fillStyle = '#113768';
+        ctx.fill();
+        drawFittedText(ctx, 'આયોજન: ' + (state.organizer || ''), W / 2, fy + fh / 2 + 2, fw - 180, 60, '700', '#FFFFFF', 'center');
+      },
+
+      // BOARD 3: Tobacco Free Area (Portrait 1754x2480)
+      3: function (ctx, W, H) {
+        ctx.fillStyle = '#FAF9F0';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#004C97';
+        ctx.lineWidth = 44;
+        ctx.strokeRect(22, 22, W - 44, H - 44);
+        ctx.lineWidth = 8;
+        ctx.strokeRect(68, 68, W - 136, H - 136);
+
+        drawNoTobaccoPouchIcon(ctx, W / 2, 470, 290);
+
+        drawFittedText(ctx, 'તમાકુ મુક્ત વિસ્તાર', W / 2, 930, W - 220, 164, '700', '#C91C1C', 'center');
+        drawFittedText(ctx, 'TOBACCO FREE AREA', W / 2, 1120, W - 220, 104, '700', '#004C97', 'center');
+
+        drawFittedText(ctx, 'આ શૈક્ષણિક સંસ્થાના પરિસરમાં', W / 2, 1320, W - 240, 68, '700', '#111111', 'center');
+        drawFittedText(ctx, 'તમાકુ, બીડી, સિગારેટ, ગુટખા કે પાન મસાલાનું સેવન', W / 2, 1436, W - 240, 68, '700', '#111111', 'center');
+        drawFittedText(ctx, 'સખત પ્રતિબંધિત છે.', W / 2, 1552, W - 240, 68, '700', '#111111', 'center');
+        drawFittedText(ctx, 'ઉલ્લંઘન કરનાર નિયમાનુસાર દંડને પાત્ર રહેશે.', W / 2, 1668, W - 240, 68, '700', '#111111', 'center');
+
+        fillRoundRect(ctx, 376, 1816, W - 752, 172, 44, '#FFFFFF');
+        strokeRoundRect(ctx, 376, 1816, W - 752, 172, 44, '#C91C1C', 10);
+        drawFittedText(ctx, 'નશા મુક્ત વિદ્યાલય', W / 2, 1904, W - 820, 88, '700', '#C91C1C', 'center');
+
+        drawFittedText(ctx, 'આદેશ અનુસાર: ' + (state.authority || ''), W / 2, 2136, W - 220, 54, '700', '#111111', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, 2252, W - 220, 66, '700', '#C91C1C', 'center');
+      },
+
+      // BOARD 4: TOFEI Signage (Landscape 2480x1754)
+      4: function (ctx, W, H) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#152354';
+        ctx.lineWidth = 44;
+        ctx.strokeRect(22, 22, W - 44, H - 44);
+        ctx.strokeStyle = '#BE1B1B';
+        ctx.lineWidth = 12;
+        ctx.strokeRect(60, 60, W - 120, H - 120);
+
+        drawNoTobaccoPouchIcon(ctx, W / 2, 244, 136);
+
+        drawFittedText(ctx, 'તમાકુ મુક્ત શૈક્ષણિક સંસ્થા', W / 2, 480, W - 240, 148, '700', '#BE1B1B', 'center');
+        drawFittedText(ctx, 'TOBACCO FREE EDUCATIONAL INSTITUTION (TOFEI)', W / 2, 628, W - 240, 72, '700', '#152354', 'center');
+
+        const dist = (state.tobaccoDistance || '૧૦૦ યાર્ડ').trim();
+        const pen = (state.penalty || 'રૂ. ૨૦૦/-').trim();
+        const bullets = [
+          'આ શૈક્ષણિક સંસ્થા તમાકુ મુક્ત જાહેર કરેલ છે.',
+          'સંસ્થાની અંદર કે સીમા પર તમાકુ પદાર્થોનું સેવન કાયદેસર પ્રતિબંધિત છે (COTPA ૨૦૦૩, કલમ-૪).',
+          'શાળાના ' + dist + 'ની અંદર તમાકુ પદાર્થોનું વેચાણ કાયદેસર ગુનો છે (COTPA કલમ-૬(b)).',
+          'ઉલ્લંઘન કરનાર સામે ' + pen + ' સુધીના દંડની જોગવાઈ છે.'
+        ];
+        ctx.font = '700 58px ' + FONT;
+        let y = 744;
+        bullets.forEach(function (b) {
+          ctx.fillStyle = '#152354';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillText('•', 148, y);
+          ctx.fillStyle = '#111111';
+          y = drawWrappedBlock(ctx, b, 204, y, W - 350, 84, 'left') + 28;
+        });
+
+        ctx.fillStyle = '#152354';
+        ctx.fillRect(66, H - 312, W - 132, 246);
+        drawFittedText(ctx, 'આદેશ અનુસાર: ' + (state.authorityPrincipal || ''), W / 2, H - 232, W - 240, 58, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, H - 128, W - 240, 68, '700', '#FCE414', 'center');
+      },
+
+      // BOARD 5: Warning - Tobacco Sale Prohibited Zone (Landscape 2480x1754)
+      5: function (ctx, W, H) {
+        ctx.fillStyle = '#FFDE00';
+        ctx.fillRect(0, 0, W, H);
+
+        strokeRoundRect(ctx, 44, 44, W - 88, H - 88, 52, '#111111', 24);
+        fillRoundRect(ctx, 88, 88, W - 176, 268, 32, '#C81D25');
+        drawFittedText(ctx, 'ચેતવણી / WARNING', W / 2, 224, W - 280, 164, '700', '#FFFFFF', 'center');
+
+        drawNoSaleCartIcon(ctx, 350, 596, 184);
+        drawFittedText(ctx, 'તમાકુ વેચાણ પ્રતિબંધિત ક્ષેત્ર', 1470, 520, 1660, 128, '700', '#111111', 'center');
+        drawFittedText(ctx, 'TOBACCO SALE PROHIBITED ZONE', 1470, 676, 1660, 88, '700', '#C81D25', 'center');
+
+        const dist = (state.tobaccoDistance || '૧૦૦ યાર્ડ').trim();
+        drawFittedText(ctx, 'શાળાના ' + dist + 'ની અંદર', W / 2, 868, W - 260, 84, '700', '#111111', 'center');
+        drawFittedText(ctx, 'તમાકુ ઉત્પાદનોનું વેચાણ કાયદેસર ગુનો છે.', W / 2, 984, W - 260, 84, '700', '#111111', 'center');
+
+        drawFittedText(ctx, 'COTPA ૨૦૦૩, કલમ ૬-(b) અંતર્ગત શાળાની સીમાથી ' + dist + 'ની અંદર', W / 2, 1120, W - 260, 60, '700', '#111111', 'center');
+        drawFittedText(ctx, 'તમાકુ, ગુટખા, બીડી કે સિગારેટનું વેચાણ સખત પ્રતિબંધિત છે.', W / 2, 1212, W - 260, 60, '700', '#111111', 'center');
+        drawFittedText(ctx, 'ઉલ્લંઘન કરનાર સામે કાયદેસર અને દંડનીય કાર્યવાહી કરવામાં આવશે.', W / 2, 1304, W - 260, 60, '700', '#111111', 'center');
+
+        const bx = 220, bw = W - 440, bh = 256, by = H - 56 - bh;
+        fillRoundRect(ctx, bx, by, bw, bh, [44, 44, 0, 0], '#0B0B0B');
+        drawFittedText(ctx, 'આદેશ અનુસાર: ' + (state.authority || ''), W / 2, by + 88, bw - 120, 58, '700', '#FFDE00', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, by + 184, bw - 120, 64, '700', '#FFDE00', 'center');
+      },
+
+      // BOARD 6: Clean & Drug-Free School Campus (Portrait 1754x2480)
+      6: function (ctx, W, H) {
+        ctx.fillStyle = '#F0FAF0';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = '#86EFAC';
+        function arcCorner(cx, cy) {
+          ctx.beginPath(); ctx.arc(cx, cy, 170, 0, Math.PI * 2); ctx.fill();
+        }
+        arcCorner(0, 0); arcCorner(W, 0); arcCorner(0, H); arcCorner(W, H);
+
+        ctx.fillStyle = '#F0FAF0';
+        ctx.fillRect(48, 48, W - 96, H - 96);
+        ctx.strokeStyle = '#196A34';
+        ctx.lineWidth = 12;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.lineWidth = 5;
+        ctx.strokeRect(72, 72, W - 144, H - 144);
+
+        // Top-left icons
+        ctx.fillStyle = '#22C55E';
+        ctx.beginPath(); ctx.ellipse(144, 136, 36, 16, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(196, 124, 32, 14, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#136532';
+        ctx.beginPath(); ctx.arc(228, 204, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(216, 232, 24, 56);
+        ctx.fillRect(144, 244, 44, 56);
+        ctx.strokeStyle = '#136532'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.moveTo(216, 244); ctx.lineTo(188, 228); ctx.stroke();
+        drawNoSmokingIcon(ctx, 204, 412, 76);
+
+        // Top-right icons
+        ctx.fillStyle = '#22C55E';
+        ctx.beginPath(); ctx.ellipse(W - 144, 136, 36, 16, 0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(W - 196, 124, 32, 14, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#136532';
+        ctx.beginPath(); ctx.moveTo(W - 204, 176); ctx.lineTo(W - 268, 224); ctx.lineTo(W - 140, 224); ctx.closePath(); ctx.fill();
+        ctx.fillRect(W - 256, 224, 104, 72);
+        ctx.fillStyle = '#F0FAF0';
+        ctx.fillRect(W - 218, 252, 28, 44);
+        drawNoSpittingIcon(ctx, W - 204, 412, 76);
+
+        fillRoundRect(ctx, 356, 164, W - 712, 324, 52, 'rgba(19, 101, 50, 0.22)');
+        fillRoundRect(ctx, 344, 148, W - 688, 324, 52, '#136532');
+        drawFittedText(ctx, 'સ્વચ્છ અને નશામુક્ત', W / 2, 252, W - 760, 100, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, 'શાળા પરિસર', W / 2, 384, W - 760, 104, '700', '#FFFFFF', 'center');
+
+        drawFittedText(ctx, 'સ્વચ્છ શાળા, સુંદર શાળા, વ્યસનમુક્ત શાળા', W / 2, 580, W - 200, 72, '700', '#111111', 'center');
+
+        const rules = [
+          { n: '૧.', t: 'શાળા પરિસરમાં કચરો કે પાઉચ ફેંકવા નહીં, કચરો હંમેશા કચરાપેટીમાં જ નાખો.' },
+          { n: '૨.', t: 'શાળા પરિસરમાં સિગારેટ, બીડી, ગુટખા, પાન મસાલા કે નશાકારક પદાર્થો સખત પ્રતિબંધિત છે.' },
+          { n: '૩.', t: 'પરિસરમાં ગમે ત્યાં થૂંકવું કાયદેસર ગુનો છે અને દંડને પાત્ર છે.' },
+          { n: '૪.', t: 'શાળા પરિસર સંપૂર્ણપણે પ્લાસ્ટિક અને વ્યસન મુક્ત ક્ષેત્ર છે.' },
+          { n: '૫.', t: 'શાળાની સ્વચ્છતા અને પવિત્રતા જાળવવી તે આપણી ફરજ છે.' }
+        ];
+        ctx.font = '700 58px ' + FONT;
+        let y = 696;
+        rules.forEach(function (r) {
+          ctx.fillStyle = '#136532';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillText(r.n, 140, y);
+          ctx.fillStyle = '#111111';
+          y = drawWrappedBlock(ctx, r.t, 228, y, W - 370, 88, 'left') + 48;
+        });
+
+        fillRoundRect(ctx, 148, 1928, W - 296, 144, 72, '#FFFFFF');
+        strokeRoundRect(ctx, 148, 1928, W - 296, 144, 72, '#136532', 8);
+        drawFittedText(ctx, 'કચરો કચરાપેટીમાં જ નાખો • સ્વચ્છતા ત્યાં પ્રભુતા', W / 2, 2000, W - 380, 60, '700', '#111111', 'center');
+
+        drawFittedText(ctx, 'આદેશ અનુસાર: ' + (state.authority || ''), W / 2, 2188, W - 220, 54, '700', '#111111', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, 2296, W - 220, 62, '700', '#111111', 'center');
+      },
+
+      // BOARD 7: EXACT REFERENCE DESIGN (Portrait 1754x2480) + Optional Custom Image Mode
+      7: function (ctx, W, H) {
+        // Optional Custom Uploaded Poster Mode
+        if (customBoard7Img && customBoard7Img.complete && customBoard7Img.naturalWidth > 0) {
+          ctx.fillStyle = '#C8232C';
+          ctx.fillRect(0, 0, W, H);
+          ctx.drawImage(customBoard7Img, 0, 0, W, H);
+          // Paint crisp solid crimson strip over bottom 148px to replace old school name/watermark
+          ctx.fillStyle = '#C8232C';
+          ctx.fillRect(0, H - 148, W, 148);
+          drawFittedText(ctx, getFullSchoolLine(), W / 2, H - 74, W - 120, 62, '700', '#FFFFFF', 'center');
+          return;
+        }
+
+        // 1. Vibrant warm orange outer frame
+        ctx.fillStyle = '#EA7C22';
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Inner warm soft cream body (inset 52px from left/right, below yellow header down to red footer)
+        ctx.fillStyle = '#FFF8E6';
+        ctx.fillRect(52, 437, W - 104, 2152 - 437);
+
+        // 3. Top Header Banner: Rounded-top golden yellow (#FDC728)
+        fillRoundRect(ctx, 52, 52, 1650, 385, [46, 46, 0, 0], '#FDC728');
+        drawFittedText(ctx, 'તમાકુ અને વ્યસનકારક પદાર્થોના', W / 2, 182, 1540, 102, '700', '#7B0C0C', 'center');
+        drawFittedText(ctx, 'હાનિકારક પ્રભાવો', W / 2, 326, 1540, 112, '700', '#7B0C0C', 'center');
+
+        // 4. Attached Deep Navy Subtitle Tab flush against bottom of yellow banner
+        fillRoundRect(ctx, (W - 1070) / 2, 437, 1070, 165, [0, 0, 38, 38], '#1B3B6B');
+        drawFittedText(ctx, 'તમાકુ મુક્ત શાળા - જાગૃતિ બોર્ડ', W / 2, 437 + 84, 1010, 76, '700', '#FFFFFF', 'center');
+
+        // 5. 2x2 Grid of Four Rounded Awareness Cards
+        const cw = 754, ch = 686, gapX = 44, gapY = 46;
+        const startX = (W - (cw * 2 + gapX)) / 2; // 101px
+        const startY = 666;
+
+        const cards = [
+          { x: startX, y: startY, head: 'તમાકુથી કેન્સર થાય છે', foot: 'વ્યસન છોડો, જીવન બચાવો', type: 'lungs' },
+          { x: startX + cw + gapX, y: startY, head: 'બીડી, સિગારેટના જોખમો', foot: 'હૃદય અને ફેફસાંના ગંભીર રોગો', type: 'cig' },
+          { x: startX, y: startY + ch + gapY, head: 'ગુટખા અને પાન મસાલા', foot: 'મોંનું કેન્સર અને અકાળે મૃત્યુ', type: 'mouth' },
+          { x: startX + cw + gapX, y: startY + ch + gapY, head: 'નશાથી પરિવારની બરબાદી', foot: 'ડ્રગ્સ અને નશાને કહો ના!', type: 'drugs' }
+        ];
+
+        cards.forEach(function (c) {
+          // Card body & orange border
+          fillRoundRect(ctx, c.x, c.y, cw, ch, 36, '#FFF5DB');
+          strokeRoundRect(ctx, c.x, c.y, cw, ch, 36, '#EA7C22', 8);
+
+          // Solid orange top header band
+          fillRoundRect(ctx, c.x, c.y, cw, 136, [32, 32, 0, 0], '#EA7C22');
+          drawFittedText(ctx, c.head, c.x + cw / 2, c.y + 68, cw - 48, 58, '700', '#FFFFFF', 'center');
+
+          // Detailed Medical / Awareness Illustration centered in card body
+          const ix = c.x + cw / 2;
+          const iy = c.y + 356;
+
+          if (c.type === 'lungs') {
+            // Vertical center divider
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(ix, iy - 165);
+            ctx.lineTo(ix, iy + 165);
+            ctx.stroke();
+            drawDetailedLungsPair(ctx, ix - 178, iy, true);
+            drawDetailedLungsPair(ctx, ix + 178, iy, false);
+          } else if (c.type === 'cig') {
+            drawDetailedCigaretteCard(ctx, ix, iy);
+          } else if (c.type === 'mouth') {
+            drawDetailedMouthCard(ctx, ix, iy);
+          } else if (c.type === 'drugs') {
+            drawDetailedDrugsProhibitionCard(ctx, ix, iy);
+          }
+
+          // Bold black Gujarati caption near bottom of card
+          drawFittedText(ctx, c.foot, c.x + cw / 2, c.y + ch - 62, cw - 48, 48, '700', '#111111', 'center');
+        });
+
+        // 6. Full-Width Solid Crimson Footer Bar (NO watermark)
+        ctx.fillStyle = '#C8232C';
+        ctx.fillRect(0, 2152, W, 328);
+        drawFittedText(ctx, 'નશાને કહો ના - સ્વસ્થ જીવન અપનાવો!', W / 2, 2262, W - 120, 84, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, 2386, W - 120, 62, '700', '#FFFFFF', 'center');
+      },
+
+      // BOARD 8: TOFEI Monitor Committee (Portrait 1754x2480)
+      8: function (ctx, W, H) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = '#143E78';
+        function tri(x1, y1, x2, y2, x3, y3) {
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.closePath(); ctx.fill();
+        }
+        tri(0, 0, 240, 0, 0, 240);
+        tri(W, 0, W - 240, 0, W, 240);
+        tri(0, H, 240, H, 0, H - 240);
+        tri(W, H, W - 240, H, W, H - 240);
+
+        ctx.strokeStyle = '#B59436';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.lineWidth = 5;
+        ctx.strokeRect(68, 68, W - 136, H - 136);
+
+        drawNoSmokingIcon(ctx, W / 2, 216, 112);
+
+        ctx.fillStyle = '#123A72';
+        ctx.fillRect(68, 364, W - 136, 268);
+        ctx.fillStyle = '#C9A43B';
+        ctx.fillRect(68, 364, W - 136, 12);
+        ctx.fillRect(68, 620, W - 136, 12);
+
+        drawFittedText(ctx, 'TOFEI (તમાકુ મુક્ત શૈક્ષણિક સંસ્થા) મોનિટર સમિતિ', W / 2, 452, W - 200, 64, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, 'તમાકુ મુક્ત શાળા નિરીક્ષણ અને નિયંત્રણ સમિતિ', W / 2, 556, W - 200, 56, '700', '#F7D748', 'center');
+
+        const members = [
+          { role: '૧. અધ્યક્ષ (આચાર્ય):', name: state.member1 },
+          { role: '૨. નોડલ શિક્ષક / TOFEI મોનિટર:', name: state.member2 },
+          { role: '૩. વિદ્યાર્થી મોનિટર (ગર્લ્સ):', name: state.member3 },
+          { role: '૪. વિદ્યાર્થી મોનિટર (બોયઝ):', name: state.member4 },
+          { role: '૫. શાળા વ્યવસ્થાપન સમિતિ સભ્ય:', name: state.member5 }
+        ];
+        let y = 736;
+        members.forEach(function (m) {
+          drawFittedText(ctx, m.role, 156, y, W - 300, 62, '700', '#123A72', 'left');
+          drawFittedText(ctx, m.name || '—', 236, y + 96, W - 380, 68, '700', '#000000', 'left');
+          y += 248;
+        });
+
+        fillRoundRect(ctx, 148, 1988, W - 296, 144, 40, '#123A72');
+        strokeRoundRect(ctx, 148, 1988, W - 296, 144, 40, '#C9A43B', 8);
+        drawFittedText(ctx, 'સંપર્ક / ફરિયાદ હેલ્પલાઈન: ' + (state.helpline || 'શાળા કાર્યાલય'), W / 2, 2060, W - 380, 58, '700', '#F7D748', 'center');
+
+        drawFittedText(ctx, 'TOFEI MONITOR COMMITTEE - TOBACCO FREE SCHOOL', W / 2, 2212, W - 220, 46, '700', '#000000', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, 2308, W - 220, 58, '700', '#000000', 'center');
+      },
+
+      // BOARD 9: School Code of Conduct (Portrait 1754x2480)
+      9: function (ctx, W, H) {
+        ctx.fillStyle = '#FFFDF5';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#96191D';
+        ctx.lineWidth = 16;
+        ctx.strokeRect(52, 52, W - 104, H - 104);
+        ctx.strokeStyle = '#16325C';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(80, 80, W - 160, H - 160);
+
+        drawFittedText(ctx, 'શાળા આચારસંહિતા અને નિયમો', W / 2, 268, W - 220, 116, '700', '#8E161A', 'center');
+        drawFittedText(ctx, 'વિદ્યાર્થીઓ, શિક્ષકો અને સ્ટાફ માટેની આચારસંહિતા', W / 2, 416, W - 220, 62, '700', '#16325C', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, 524, W - 220, 64, '700', '#16325C', 'center');
+
+        const rules = [
+          '૧. શાળા સમયપાલન અને નિયમિતતા જાળવવી.',
+          '૨. શાળામાં નિયત ગણવેશ અને સ્વચ્છતા જાળવવી.',
+          '૩. તમામ વિદ્યાર્થીઓ અને સ્ટાફે શિસ્તબદ્ધ રહેવું.',
+          '૪. શાળા મિલકત અને પરિસરની કાળજી રાખવી.'
+        ];
+        let y = 712;
+        rules.forEach(function (r) {
+          drawFittedText(ctx, r, 156, y, W - 312, 64, '700', '#111111', 'left');
+          y += 148;
+        });
+
+        fillRoundRect(ctx, 136, 1336, W - 272, 784, 48, '#FDF3BE');
+        strokeRoundRect(ctx, 136, 1336, W - 272, 784, 48, '#B82025', 10);
+        drawFittedText(ctx, 'નિયમ ૫: તમાકુ, ડ્રગ્સ અને નશાકારક પદાર્થોનો', W / 2, 1448, W - 360, 62, '700', '#A61B20', 'center');
+        drawFittedText(ctx, 'દુરુપયોગ નિષેધ નીતિ', W / 2, 1544, W - 360, 66, '700', '#A61B20', 'center');
+
+        ctx.fillStyle = '#111111';
+        ctx.font = '700 56px ' + FONT;
+        drawWrappedBlock(ctx, state.rule5Text || DEFAULTS.rule5Text, W / 2, 1640, W - 380, 92, 'center');
+
+        drawFittedText(ctx, 'આદેશ અનુસાર: ' + (state.authorityPrincipal || ''), W / 2, 2268, W - 220, 58, '700', '#16325C', 'center');
+      },
+
+      // BOARD 10: 100 Yards Boundary (Landscape 2480x1754)
+      10: function (ctx, W, H) {
+        ctx.fillStyle = '#FFF200';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top diagonal warning stripes
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 92, W, 112);
+        ctx.clip();
+        ctx.fillStyle = '#1D2266';
+        for (let sx = -120; sx < W + 120; sx += 92) {
+          ctx.beginPath();
+          ctx.moveTo(sx, 204);
+          ctx.lineTo(sx + 46, 204);
+          ctx.lineTo(sx + 92, 92);
+          ctx.lineTo(sx + 46, 92);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#FFF200';
+        ctx.fillRect(W / 2 - 312, 72, 624, 152);
+
+        drawNoSmokingIcon(ctx, W / 2 - 152, 148, 116);
+
+        ctx.beginPath();
+        ctx.arc(W / 2 + 152, 148, 116, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#D41414';
+        ctx.lineWidth = 20;
+        ctx.stroke();
+        const yNum = (state.yardsNum || '100').trim();
+        drawFittedText(ctx, yNum, W / 2 + 152, 116, 172, 76, '700', '#111111', 'center');
+        drawFittedText(ctx, 'Yards', W / 2 + 152, 192, 172, 46, '700', '#111111', 'center');
+
+        const dist = (state.tobaccoDistance || '૧૦૦ યાર્ડ').trim();
+        ctx.fillStyle = '#1D2266';
+        ctx.fillRect(0, 304, W, 400);
+        drawFittedText(ctx, dist + ' સીમા - તમાકુ મુક્ત વિસ્તાર', W / 2, 444, W - 180, 136, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, yNum + ' YARDS BOUNDARY - TOBACCO FREE ZONE', W / 2, 608, W - 180, 84, '700', '#FFF200', 'center');
+
+        drawFittedText(ctx, 'આ રેખાથી શાળાની સીમા ' + dist + 'ની અંદર શરૂ થાય છે.', W / 2, 836, W - 200, 80, '700', '#111111', 'center');
+
+        drawCenteredSegments(ctx, [
+          { text: 'આ સીમાની અંદર ', color: '#111111' },
+          { text: 'તમાકુ, બીડી, સિગારેટ, ગુટખા કે પાન મસાલાનું', color: '#D41414' }
+        ], W / 2, 976, W - 200, 76, '700');
+
+        drawFittedText(ctx, 'સેવન, સંગ્રહ તથા વેચાણ કાયદેસર દંડનીય ગુનો છે.', W / 2, 1108, W - 200, 76, '700', '#111111', 'center');
+        drawFittedText(ctx, 'COTPA ૨૦૦૩, કલમ ૬-(b) અનુસાર આ વિસ્તાર પ્રતિબંધિત ક્ષેત્ર છે.', W / 2, 1256, W - 200, 68, '700', '#111111', 'center');
+
+        ctx.fillStyle = '#1D2266';
+        ctx.fillRect(0, H - 316, W, 316);
+        drawFittedText(ctx, 'આદેશ અનુસાર: ' + (state.authority || ''), W / 2, H - 216, W - 200, 62, '700', '#FFFFFF', 'center');
+        drawFittedText(ctx, getFullSchoolLine(), W / 2, H - 104, W - 200, 72, '700', '#FFFFFF', 'center');
+      }
+    };
+
+    // Unified Scalable Drawing Engine
+    function drawBoard(id, canvas, width, height) {
+      const board = BOARDS.find(function (b) { return b.id === id; });
+      if (!board || !canvas) return;
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(width / board.baseW, height / board.baseH);
+      try {
+        RENDERERS[id](ctx, board.baseW, board.baseH);
+      } catch (err) {
+        console.error('Render error on board #' + id, err);
+      }
+      ctx.restore();
+    }
+
+    function getExportDims(board) {
+      const sel = document.getElementById('sel-resolution');
+      const preset = RES_MAP[(sel && sel.value) || 'uhd'] || RES_MAP.uhd;
+      return board.orient === 'Landscape'
+        ? { w: preset.landW, h: preset.landH }
+        : { w: preset.portW, h: preset.portH };
+    }
+
+    // =========================================================================
+    // 100% OFFLINE PURE-JS BINARY PDF 1.4 BUILDER (INDIVIDUAL /MediaBox)
+    // =========================================================================
+
+    function strToBytes(str) {
+      const out = new Uint8Array(str.length);
+      for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+      return out;
+    }
+
+    function base64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function createPdfBlob(pageItems) {
+      const chunks = [];
+      let offset = 0;
+      const offsets = [0];
+
+      function pushBytes(u8) { chunks.push(u8); offset += u8.length; }
+      function pushStr(s) { pushBytes(strToBytes(s)); }
+
+      pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+      offsets[1] = offset;
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      const pageObjIds = pageItems.map(function (_, i) { return 5 + i * 3; });
+      offsets[2] = offset;
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [' + pageObjIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + pageItems.length + ' >>\nendobj\n');
+
+      const MARGIN = 14.0; // ~5mm margin
+
+      pageItems.forEach(function (item, idx) {
+        const imgId = 3 + idx * 3;
+        const cntId = 4 + idx * 3;
+        const pgId = 5 + idx * 3;
+
+        const isLand = item.orient === 'Landscape';
+        const pageW = isLand ? 841.89 : 595.28;
+        const pageH = isLand ? 595.28 : 841.89;
+
+        const availW = pageW - MARGIN * 2;
+        const availH = pageH - MARGIN * 2;
+        const ratio = item.width / item.height;
+        let drawW = availW;
+        let drawH = drawW / ratio;
+        if (drawH > availH) {
+          drawH = availH;
+          drawW = drawH * ratio;
+        }
+        const drawX = (pageW - drawW) / 2;
+        const drawY = (pageH - drawH) / 2;
+
+        offsets[imgId] = offset;
+        pushStr(
+          imgId + ' 0 obj\n' +
+          '<< /Type /XObject /Subtype /Image /Width ' + item.width + ' /Height ' + item.height +
+          ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + item.jpegBytes.length + ' >>\n' +
+          'stream\n'
+        );
+        pushBytes(item.jpegBytes);
+        pushStr('\nendstream\nendobj\n');
+
+        const cmd = 'q\n' + drawW.toFixed(2) + ' 0 0 ' + drawH.toFixed(2) + ' ' + drawX.toFixed(2) + ' ' + drawY.toFixed(2) + ' cm\n/Im0 Do\nQ\n';
+        const cmdBytes = strToBytes(cmd);
+        offsets[cntId] = offset;
+        pushStr(cntId + ' 0 obj\n<< /Length ' + cmdBytes.length + ' >>\nstream\n');
+        pushBytes(cmdBytes);
+        pushStr('endstream\nendobj\n');
+
+        offsets[pgId] = offset;
+        pushStr(
+          pgId + ' 0 obj\n' +
+          '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW.toFixed(2) + ' ' + pageH.toFixed(2) + ']' +
+          ' /Resources << /XObject << /Im0 ' + imgId + ' 0 R >> >> /Contents ' + cntId + ' 0 R >>\n' +
+          'endobj\n'
+        );
+      });
+
+      const xrefPos = offset;
+      pushStr('xref\n0 ' + offsets.length + '\n');
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i < offsets.length; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr('trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+
+    // =========================================================================
+    // UI FEEDBACK & EXPORTS
+    // =========================================================================
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+    }
+
+    function setOverlay(show, pct, title, sub) {
+      const ov = document.getElementById('progress-overlay');
+      if (!ov) return;
+      if (show) {
+        ov.classList.remove('hidden');
+        document.getElementById('progress-bar').style.width = pct + '%';
+        if (title) document.getElementById('progress-title').textContent = title;
+        if (sub) document.getElementById('progress-sub').textContent = sub;
+      } else {
+        ov.classList.add('hidden');
+      }
+    }
+
+    function exportSinglePng(boardId) {
+      try {
+        const board = BOARDS.find(function (b) { return b.id === boardId; });
+        if (!board) return;
+        const dims = getExportDims(board);
+        drawBoard(board.id, exportCanvas, dims.w, dims.h);
+        const filename = board.file + '_' + dims.w + 'x' + dims.h + '.png';
+
+        if (exportCanvas.toBlob) {
+          exportCanvas.toBlob(function (blob) {
+            if (blob) {
+              triggerDownload(blob, filename);
+            } else {
+              const a = document.createElement('a');
+              a.download = filename;
+              a.href = exportCanvas.toDataURL('image/png', 1.0);
+              a.click();
+            }
+            showToast('✅ ' + filename + ' ડાઉનલોડ થઈ ગયું!');
+          }, 'image/png', 1.0);
+        } else {
+          const a = document.createElement('a');
+          a.download = filename;
+          a.href = exportCanvas.toDataURL('image/png', 1.0);
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('✅ ' + filename + ' ડાઉનલોડ થઈ ગયું!');
+        }
+      } catch (e) {
+        console.error(e);
+        showToast('❌ PNG ડાઉનલોડમાં ભૂલ આવી.');
+      }
+    }
+
+    function renderPdfPageItem(board) {
+      const dims = getExportDims(board);
+      drawBoard(board.id, exportCanvas, dims.w, dims.h);
+      const dataUrl = exportCanvas.toDataURL('image/jpeg', 0.93);
+      const jpegBytes = base64ToBytes(dataUrl.split(',')[1]);
+      return { orient: board.orient, width: dims.w, height: dims.h, jpegBytes: jpegBytes };
+    }
+
+    function exportSinglePdf(boardId) {
+      const board = BOARDS.find(function (b) { return b.id === boardId; });
+      if (!board) return;
+      showToast('📄 ' + board.badge + ' PDF તૈયાર થઈ રહી છે...');
+      setTimeout(function () {
+        try {
+          const item = renderPdfPageItem(board);
+          const pdfBlob = createPdfBlob([item]);
+          triggerDownload(pdfBlob, board.file + '_A4.pdf');
+          showToast('✅ ' + board.file + '_A4.pdf (૧ પેજ, ' + board.badge + ') ડાઉનલોડ થઈ ગઈ!');
+        } catch (err) {
+          console.error(err);
+          showToast('❌ PDF બનાવવામાં ભૂલ આવી.');
+        }
+      }, 30);
+    }
+
+    async function exportAllPdf() {
+      try {
+        setOverlay(true, 5, 'તમામ ૧૦ બોર્ડની PDF બની રહી છે...', '૧ / ૧૦ પ્રોસેસ થઈ રહ્યું છે');
+        const pageItems = [];
+        for (let i = 0; i < BOARDS.length; i++) {
+          const board = BOARDS[i];
+          setOverlay(true, Math.round(((i + 1) / BOARDS.length) * 95), 'તમામ ૧૦ બોર્ડની PDF બની રહી છે...', (i + 1) + ' / ૧૦ — ' + board.badge);
+          await new Promise(function (r) { setTimeout(r, 30); });
+          pageItems.push(renderPdfPageItem(board));
+        }
+        const pdfBlob = createPdfBlob(pageItems);
+        triggerDownload(pdfBlob, 'TOFEI_All_10_Boards_A4_Auto.pdf');
+        setOverlay(true, 100, '✅ PDF તૈયાર!', 'તમામ ૧૦ બોર્ડ (ઓટો આડા/ઊભા) ડાઉનલોડ થઈ રહ્યા છે.');
+        showToast('✅ તમામ ૧૦ બોર્ડની PDF (ઓટો આડા/ઊભા) ડાઉનલોડ થઈ ગઈ!');
+        setTimeout(function () { setOverlay(false, 0); }, 1300);
+      } catch (err) {
+        console.error(err);
+        setOverlay(false, 0);
+        showToast('❌ PDF બનાવવામાં ભૂલ આવી.');
+      }
+    }
+
+    async function exportAllPng() {
+      try {
+        setOverlay(true, 5, 'તમામ ૧૦ HD PNG ડાઉનલોડ...', '૧ / ૧૦ ડાઉનલોડ શરૂ');
+        for (let i = 0; i < BOARDS.length; i++) {
+          exportSinglePng(BOARDS[i].id);
+          setOverlay(true, Math.round(((i + 1) / BOARDS.length) * 100), 'તમામ ૧૦ HD PNG ડાઉનલોડ...', (i + 1) + ' / ૧૦');
+          await new Promise(function (r) { setTimeout(r, 450); });
+        }
+        setOverlay(true, 100, '✅ પૂર્ણ!', 'તમામ ૧૦ HD PNG ડાઉનલોડ પૂર્ણ.');
+        setTimeout(function () { setOverlay(false, 0); }, 1100);
+      } catch (err) {
+        console.error(err);
+        setOverlay(false, 0);
+        showToast('❌ PNG ડાઉનલોડમાં ભૂલ આવી.');
+      }
+    }
+
+    function printSingleBoard(boardId) {
+      try {
+        const board = BOARDS.find(function (b) { return b.id === boardId; });
+        if (!board) return;
+        let dynStyle = document.getElementById('dyn-print-page');
+        if (!dynStyle) {
+          dynStyle = document.createElement('style');
+          dynStyle.id = 'dyn-print-page';
+          document.head.appendChild(dynStyle);
+        }
+        const isLand = board.orient === 'Landscape';
+        dynStyle.textContent = '@media print { @page { size: A4 ' + (isLand ? 'landscape' : 'portrait') + '; margin: 0; } }';
+
+        const dims = getExportDims(board);
+        drawBoard(board.id, exportCanvas, dims.w, dims.h);
+        const dataUrl = exportCanvas.toDataURL('image/jpeg', 0.93);
+
+        const printArea = document.getElementById('print-area');
+        printArea.className = isLand ? 'print-land' : 'print-port';
+        printArea.innerHTML = '';
+        const img = document.createElement('img');
+        img.alt = board.title;
+        img.src = dataUrl;
+        printArea.appendChild(img);
+
+        if (img.decode) {
+          img.decode().then(function () {
+            setTimeout(function () { window.print(); }, 80);
+          }).catch(function () {
+            setTimeout(function () { window.print(); }, 150);
+          });
+        } else {
+          img.onload = function () { setTimeout(function () { window.print(); }, 100); };
+        }
+      } catch (e) {
+        console.error(e);
+        showToast('❌ પ્રિન્ટ તૈયાર કરવામાં ભૂલ આવી.');
+      }
+    }
+
+    function openZoom(boardId) {
+      try {
+        const board = BOARDS.find(function (b) { return b.id === boardId; });
+        if (!board) return;
+        activeZoomBoardId = board.id;
+        const zW = board.orient === 'Landscape' ? 1240 : 877;
+        const zH = board.orient === 'Landscape' ? 877 : 1240;
+        drawBoard(board.id, exportCanvas, zW, zH);
+        document.getElementById('zoom-img').src = exportCanvas.toDataURL('image/png', 1.0);
+        document.getElementById('zoom-title').textContent = board.title + ' (' + board.badge + ')';
+        document.getElementById('zoom-modal').classList.remove('hidden');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // =========================================================================
+    // GALLERY & BOARD 7 CUSTOM UPLOAD
+    // =========================================================================
+
+    function updateBoard7CustomUI() {
+      const btnReset7 = document.getElementById('btn-b7-reset');
+      if (btnReset7) {
+        if (customBoard7Img) btnReset7.classList.remove('hidden');
+        else btnReset7.classList.add('hidden');
+      }
+    }
+
+    function buildGallery() {
+      const grid = document.getElementById('posters-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      BOARDS.forEach(function (board) {
+        const card = document.createElement('article');
+        card.className = 'board-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col';
+        card.dataset.orient = board.orient;
+
+        const badgeCls = board.orient === 'Landscape'
+          ? 'bg-amber-100 text-amber-900 border-amber-300'
+          : 'bg-indigo-100 text-indigo-900 border-indigo-300';
+
+        const head = document.createElement('div');
+        head.className = 'px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2';
+        head.innerHTML =
+          '<h3 class="font-bold text-slate-900 text-xs sm:text-sm truncate">' + board.title + '</h3>' +
+          '<span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md border ' + badgeCls + '">' + board.badge + '</span>';
+
+        const body = document.createElement('div');
+        body.className = 'p-3 bg-slate-100 flex-1 flex items-center justify-center';
+        const canvas = document.createElement('canvas');
+        canvas.id = 'prev-' + board.id;
+        canvas.width = board.prevW;
+        canvas.height = board.prevH;
+        canvas.className = 'poster-canvas';
+        canvas.title = 'મોટું જોવા માટે ક્લિક કરો';
+        canvas.addEventListener('click', function () { openZoom(board.id); });
+        body.appendChild(canvas);
+
+        const foot = document.createElement('div');
+        foot.className = 'p-2.5 bg-white border-t border-slate-200 space-y-2';
+
+        const btnRow = document.createElement('div');
+        btnRow.className = 'grid grid-cols-3 gap-2';
+
+        const btnPng = document.createElement('button');
+        btnPng.type = 'button';
+        btnPng.className = 'px-2 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 transition text-white text-xs font-bold';
+        btnPng.textContent = '⬇️ PNG (HD)';
+        btnPng.addEventListener('click', function () { exportSinglePng(board.id); });
+
+        const btnPdf = document.createElement('button');
+        btnPdf.type = 'button';
+        btnPdf.className = 'px-2 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 active:scale-95 transition text-white text-xs font-bold';
+        btnPdf.textContent = '📄 PDF (૧ પેજ)';
+        btnPdf.addEventListener('click', function () { exportSinglePdf(board.id); });
+
+        const btnPrt = document.createElement('button');
+        btnPrt.type = 'button';
+        btnPrt.className = 'px-2 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition text-white text-xs font-bold';
+        btnPrt.textContent = '🖨️ પ્રિન્ટ';
+        btnPrt.addEventListener('click', function () { printSingleBoard(board.id); });
+
+        btnRow.appendChild(btnPng);
+        btnRow.appendChild(btnPdf);
+        btnRow.appendChild(btnPrt);
+        foot.appendChild(btnRow);
+
+        // Optional Custom Poster Upload bar strictly for Board 7
+        if (board.id === 7) {
+          const customRow = document.createElement('div');
+          customRow.className = 'flex items-center gap-2 pt-1 border-t border-slate-100';
+
+          const btnUp = document.createElement('button');
+          btnUp.type = 'button';
+          btnUp.className = 'flex-1 px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[11px] font-bold border border-amber-300';
+          btnUp.textContent = '🖼️ કસ્ટમ પોસ્ટર અપલોડ (બોર્ડ ૭)';
+          btnUp.addEventListener('click', function () {
+            document.getElementById('inp-board7-file').click();
+          });
+
+          const btnReset7 = document.createElement('button');
+          btnReset7.id = 'btn-b7-reset';
+          btnReset7.type = 'button';
+          btnReset7.className = 'hidden px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold';
+          btnReset7.textContent = '↩️ ડિફોલ્ટ ડિઝાઇન';
+          btnReset7.addEventListener('click', function () {
+            customBoard7Img = null;
+            document.getElementById('inp-board7-file').value = '';
+            updateBoard7CustomUI();
+            renderSinglePreview(7);
+            showToast('↩️ બોર્ડ ૭ ની ડિફોલ્ટ ડિઝાઇન ફરીથી લાગુ થઈ ગઈ.');
+          });
+
+          customRow.appendChild(btnUp);
+          customRow.appendChild(btnReset7);
+          foot.appendChild(customRow);
+        }
+
+        card.appendChild(head);
+        card.appendChild(body);
+        card.appendChild(foot);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSinglePreview(id) {
+      const board = BOARDS.find(function (b) { return b.id === id; });
+      const canvas = document.getElementById('prev-' + id);
+      if (board && canvas) drawBoard(board.id, canvas, board.prevW, board.prevH);
+    }
+
+    function renderAllPreviews() {
+      BOARDS.forEach(function (board) {
+        const canvas = document.getElementById('prev-' + board.id);
+        if (canvas) drawBoard(board.id, canvas, board.prevW, board.prevH);
+      });
+    }
+
+    function scheduleRender() {
+      clearTimeout(renderDebounceTimer);
+      renderDebounceTimer = setTimeout(renderAllPreviews, 60);
+    }
+
+    function applyFilter(filter) {
+      document.querySelectorAll('.filter-tab').forEach(function (btn) {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white'
+          : 'filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      document.querySelectorAll('.board-card').forEach(function (card) {
+        if (filter === 'all' || card.dataset.orient === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    const FIELD_KEYS = [
+      'schoolName', 'schoolLocation', 'authority', 'authorityPrincipal', 'organizer',
+      'drugDistance', 'tobaccoDistance', 'yardsNum', 'penalty',
+      'member1', 'member2', 'member3', 'member4', 'member5', 'helpline', 'rule5Text'
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = Object.assign({}, DEFAULTS, JSON.parse(raw));
+      } catch (e) {
+        state = Object.assign({}, DEFAULTS);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function syncInputsFromState() {
+      FIELD_KEYS.forEach(function (key) {
+        const el = document.getElementById('inp-' + key);
+        if (el) el.value = state[key] || '';
+      });
+    }
+
+    function init() {
+      loadState();
+      syncInputsFromState();
+      buildGallery();
+      renderAllPreviews();
+
+      // Re-render once Google Font loads
+      try {
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            try { renderAllPreviews(); } catch (e) {}
+          });
+        }
+      } catch (e) {}
+
+      // Input listeners
+      FIELD_KEYS.forEach(function (key) {
+        const el = document.getElementById('inp-' + key);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          state[key] = el.value;
+          saveState();
+          scheduleRender();
+        });
+      });
+
+      // Board 7 custom image upload handler
+      const fileInp = document.getElementById('inp-board7-file');
+      if (fileInp) {
+        fileInp.addEventListener('change', function (e) {
+          try {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              const img = new Image();
+              img.onload = function () {
+                customBoard7Img = img;
+                updateBoard7CustomUI();
+                renderSinglePreview(7);
+                showToast('✅ કસ્ટમ પોસ્ટર અપલોડ થયું અને શાળાનું નામ નીચે સ્ટેમ્પ થઈ ગયું!');
+              };
+              img.onerror = function () {
+                showToast('❌ આ ઇમેજ ફાઇલ લોડ થઈ શકી નથી.');
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            console.error(err);
+            showToast('❌ ફાઇલ અપલોડમાં ભૂલ આવી.');
+          }
+        });
+      }
+
+      // Global Toolbar Buttons
+      document.getElementById('btn-pdf-all').addEventListener('click', exportAllPdf);
+      document.getElementById('btn-png-all').addEventListener('click', exportAllPng);
+      document.getElementById('btn-toggle-sidebar').addEventListener('click', function () {
+        document.getElementById('sidebar-panel').classList.toggle('hidden');
+      });
+
+      // Filter Tabs
+      document.querySelectorAll('.filter-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { applyFilter(btn.dataset.filter); });
+      });
+
+      // Reset Sample
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        state = Object.assign({}, DEFAULTS);
+        saveState();
+        syncInputsFromState();
+        renderAllPreviews();
+        showToast('🔄 નમૂનાની વિગતો ફરીથી ભરાઈ ગઈ.');
+      });
+
+      // Clear Data Modal
+      const confirmModal = document.getElementById('confirm-modal');
+      function openConfirm() { confirmModal.classList.remove('hidden'); }
+      document.getElementById('btn-clear').addEventListener('click', openConfirm);
+      document.getElementById('btn-clear-top').addEventListener('click', openConfirm);
+      document.getElementById('confirm-no').addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+      });
+      document.getElementById('confirm-yes').addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        FIELD_KEYS.forEach(function (k) { state[k] = ''; });
+        customBoard7Img = null;
+        if (fileInp) fileInp.value = '';
+        updateBoard7CustomUI();
+        syncInputsFromState();
+        renderAllPreviews();
+        showToast('🗑️ બધી વિગતો સાફ કરી દેવામાં આવી.');
+      });
+
+      // Zoom Modal
+      const zoomModal = document.getElementById('zoom-modal');
+      document.getElementById('zoom-close').addEventListener('click', function () {
+        zoomModal.classList.add('hidden');
+      });
+      zoomModal.addEventListener('click', function (e) {
+        if (e.target === zoomModal) zoomModal.classList.add('hidden');
+      });
+      document.getElementById('zoom-btn-png').addEventListener('click', function () {
+        if (activeZoomBoardId) exportSinglePng(activeZoomBoardId);
+      });
+      document.getElementById('zoom-btn-pdf').addEventListener('click', function () {
+        if (activeZoomBoardId) exportSinglePdf(activeZoomBoardId);
+      });
+    }
+
+    if (document.readyState !== 'loading') {
+      init();
+    } else {
+      document.addEventListener('DOMContentLoaded', init);
+    }
+  })();
+  </script>
+</body>
+</html>
