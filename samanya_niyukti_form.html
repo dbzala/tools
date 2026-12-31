@@ -1,0 +1,3183 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>સામાન્ય નિયુક્તિ ફોર્મ (ફોર્મ-૧ અને ફોર્મ-૨) જનરેટર</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- High-DPI Lossless PDF Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #3b82f6;
+      --primary-bg: #eff6ff;
+      --accent: #0f766e;
+      --purple: #6d28d9;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Vadodara', 'Shruti', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 44px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+      color: #fff;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.25);
+    }
+    .app-header h1 { font-size: clamp(1.25rem, 4vw, 1.72rem); font-weight: 700; letter-spacing: 0.2px; }
+    .app-header p { font-size: clamp(0.8rem, 2.6vw, 0.94rem); opacity: 0.92; margin-top: 4px; }
+
+    .container {
+      max-width: 1220px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    /* Form Type Switcher */
+    .form-type-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .form-type-bar { grid-template-columns: 1fr; }
+    }
+
+    .form-type-btn {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .form-type-btn:hover { border-color: #93c5fd; background: #f8fafc; }
+    .form-type-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.16);
+    }
+    .form-type-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .form-type-btn.active .form-type-icon { background: var(--primary); color: #fff; }
+    .form-type-title { font-size: 1rem; font-weight: 700; color: #0f172a; }
+    .form-type-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #e2e8f0;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-save { background: var(--accent); color: #fff; }
+    .btn-save:hover { background: #115e59; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover { background: #5b21b6; }
+    .btn-pdf { background: #dc2626; color: #fff; }
+    .btn-pdf:hover { background: #b91c1c; }
+    .btn-word { background: #2563eb; color: #fff; }
+    .btn-word:hover { background: #1d4ed8; }
+    .btn-excel { background: #15803d; color: #fff; }
+    .btn-excel:hover { background: #166534; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger-outline:hover { background: #fef2f2; }
+    .btn-sm { padding: 5px 9px; font-size: 0.8rem; border-radius: 7px; }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+      max-width: 680px;
+    }
+    .mode-tab {
+      flex: 1;
+      min-width: 115px;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    .mode-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .badge-count {
+      background: var(--primary);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      margin-left: 3px;
+    }
+
+    /* Guide Accordion Card */
+    .guide-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+      border: 1.5px solid #fde68a;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.08);
+    }
+    .guide-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #92400e;
+      text-align: left;
+    }
+    .guide-body {
+      padding: 0 16px 14px 16px;
+      border-top: 1px dashed #fcd34d;
+      font-size: 0.87rem;
+      color: #334155;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px) { .guide-grid { grid-template-columns: 1fr; } }
+    .guide-item {
+      background: #fff;
+      border: 1px solid #fef3c7;
+      border-radius: 9px;
+      padding: 8px 11px;
+    }
+    .guide-item strong { color: #b45309; display: block; font-size: 0.85rem; margin-bottom: 2px; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 13px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Editing Banner */
+    .editing-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.89rem;
+      font-weight: 600;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 820px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 0.86rem; font-weight: 600; color: #334155; }
+    .field-hint { font-size: 0.76rem; color: var(--muted); }
+
+    .form-control {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 8px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    textarea.form-control { resize: vertical; min-height: 58px; }
+
+    /* Quick-Fill Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .chip-btn {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 2px 9px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip-btn:hover { background: #dbeafe; }
+
+    /* Nominee Box */
+    .nominee-box {
+      border: 1.5px solid #dbeafe;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 13px;
+    }
+    .nominee-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 11px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed #cbd5e1;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nominee-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .sub-section { margin-top: 11px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+    .sub-section-title { font-size: 0.86rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+
+    .share-pill { font-size: 0.84rem; padding: 4px 12px; border-radius: 20px; font-weight: 700; }
+    .share-ok { background: #dcfce7; color: #166534; }
+    .share-warn { background: #fef3c7; color: #92400e; }
+    .share-err { background: #fee2e2; color: #991b1b; }
+
+    .switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-top: 12px;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Saved Records Table */
+    .records-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .records-table-wrap { overflow-x: auto; }
+    .records-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .records-table th, .records-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 9px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    .records-table th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+    .records-table tr:hover td { background: #f8fafc; }
+    .tag-f1 { background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; }
+    .tag-f2 { background: #f3e8ff; color: #6d28d9; padding: 2px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; }
+
+    /* ================= MOBILE-RESPONSIVE AUTO-SCALING PREVIEW ================= */
+    .preview-bar {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 9px;
+    }
+    .zoom-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 6px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .zoom-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .zoom-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .preview-viewport {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      background: #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 8px;
+      display: flex;
+      justify-content: center;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .preview-scale-shell {
+      position: relative;
+      margin: 0 auto;
+    }
+
+    #formPreviewArea {
+      width: 794px; /* Exact 210mm at 96dpi */
+      transform-origin: top left;
+    }
+
+    /* Official A4 Sheet (Full-Page Balanced Layout) */
+    .a4-sheet {
+      width: 794px;
+      min-height: 1122px; /* Exact 297mm at 96dpi */
+      background: #ffffff;
+      color: #000000;
+      margin: 0 auto 18px auto;
+      padding: 34px 38px; /* Balanced A4 margins */
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+      font-family: 'Hind Vadodara', 'Shruti', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .a4-sheet:last-child { margin-bottom: 0; }
+    .a4-sheet.layout-1page {
+      font-size: 13.2px;
+      line-height: 1.44;
+      padding: 30px 36px;
+    }
+    .bottom-anchor {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    /* HALF-A4 LANDSCAPE SERVICE BOOK STICKER LAYOUT (297mm x 210mm = Left & Right A5 Portrait halves) */
+    .a4-sheet.layout-half-sheet {
+      width: 1122px;   /* Exact 297mm at 96dpi (Landscape A4 width) */
+      height: 794px;   /* Exact 210mm at 96dpi (Landscape A4 height) */
+      min-height: 794px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 0;
+    }
+    .half-sticker-box {
+      width: 526px;    /* ~139mm wide (A5 Portrait sticker width) */
+      height: 100%;    /* ~198mm tall (A5 Portrait sticker height) */
+      border: 1.5px solid #000;
+      padding: 12px 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .half-sticker-box .form-title-main {
+      font-size: 14.5px;
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+    .half-sticker-box .form-subtitle {
+      font-size: 9.2px;
+      margin-bottom: 1px;
+      line-height: 1.25;
+    }
+    .half-sticker-box .sticker-divider {
+      border-bottom: 1.2px solid #000;
+      margin: 3px 0 5px 0;
+    }
+    .half-sticker-box .declaration-text {
+      font-size: 9.8px;
+      line-height: 1.38;
+      margin-bottom: 4px;
+    }
+    .half-sticker-box .fill-blank {
+      min-width: 54px;
+      padding: 0 3px;
+    }
+    .half-sticker-box .points-list {
+      display: block;
+      font-size: 9.1px;
+      line-height: 1.3;
+      margin: 3px 0 5px 2px;
+    }
+    .half-sticker-box .points-list li {
+      margin-bottom: 1.5px;
+    }
+    .half-sticker-box .cancel-line {
+      font-size: 9.2px;
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+    .half-sticker-box .official-table {
+      font-size: 8.6px;
+      margin-bottom: 6px;
+      line-height: 1.22;
+    }
+    .half-sticker-box .official-table th {
+      font-size: 7.4px;
+      padding: 3px 1.5px;
+      line-height: 1.16;
+    }
+    .half-sticker-box .official-table td {
+      padding: 3px 2px;
+      border-width: 1px;
+    }
+    .half-sticker-box .col-num-row td {
+      font-size: 7.8px;
+      padding: 1.5px;
+    }
+    .half-sticker-box .official-table tbody tr.data-row td {
+      height: 60px;
+    }
+    .half-sticker-box.compact-rows .official-table tbody tr.data-row td {
+      height: 40px;
+      font-size: 8px;
+    }
+    .half-sticker-box .bottom-anchor {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .half-sticker-box .date-line {
+      margin: 4px 0 7px 0;
+      font-size: 9.8px;
+    }
+    .half-sticker-box .sig-grid {
+      margin-top: 3px;
+      gap: 10px;
+    }
+    .half-sticker-box .witness-col {
+      width: 58%;
+      font-size: 8.9px;
+      line-height: 1.32;
+    }
+    .half-sticker-box .witness-heading {
+      margin-bottom: 4px !important;
+      font-size: 9.2px;
+    }
+    .half-sticker-box .witness-item {
+      margin-bottom: 7px;
+      padding-left: 6px;
+      border-left-width: 1.5px;
+    }
+    .half-sticker-box .witness-sign-row {
+      margin-top: 4px !important;
+    }
+    .half-sticker-box .emp-sig-col {
+      width: 40%;
+      font-size: 8.9px;
+      padding-top: 2px;
+      line-height: 1.34;
+    }
+    .half-sticker-box .emp-sig-top {
+      margin-bottom: 16px !important;
+    }
+    .half-sticker-box .emp-name-box {
+      margin-top: 3px !important;
+      font-size: 9.6px !important;
+      min-height: 16px !important;
+    }
+    .half-sticker-box .hod-section {
+      margin-top: 12px;
+      font-size: 9.1px;
+      padding: 0 4px;
+    }
+    .half-sticker-box .stamp-box {
+      width: 92px !important;
+      height: 44px !important;
+      font-size: 8.5px !important;
+    }
+    .half-sticker-box .hod-box {
+      min-width: 145px;
+    }
+    .half-sticker-box .sig-line {
+      margin-top: 24px;
+      padding-top: 3px;
+      border-top-width: 1px;
+    }
+    .half-sticker-box .official-note {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top-width: 1px;
+      font-size: 8.2px;
+      line-height: 1.25;
+    }
+
+    /* Center Vertical Cut Line for Landscape A4 Split */
+    .cut-divider-v {
+      width: 30px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .cut-divider-v::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      border-left: 1.5px dashed #475569;
+    }
+    .cut-divider-v span {
+      background: #ffffff;
+      color: #334155;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 8px 2px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.3px;
+    }
+    .half-empty-guide {
+      width: 526px;
+      height: 100%;
+      flex-shrink: 0;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      padding: 26px;
+      background: #f8fafc;
+      line-height: 1.7;
+    }
+
+    /* Disclaimer Box */
+    .disclaimer-box {
+      max-width: 1220px;
+      margin: 22px auto 0 auto;
+      padding: 16px 18px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-left: 5px solid #d97706;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.08);
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.58;
+    }
+    .disclaimer-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .disclaimer-list {
+      margin-left: 18px;
+    }
+    .disclaimer-list li {
+      margin-bottom: 4px;
+    }
+    .disclaimer-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-title-main {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-bottom: 2px;
+      color: #000;
+    }
+    .form-subtitle {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: #000;
+    }
+    .form-notice {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid #000;
+      padding-bottom: 5px;
+      color: #000;
+    }
+    .declaration-text {
+      text-align: justify;
+      margin-bottom: 6px;
+      font-size: 13.2px;
+      color: #000;
+    }
+    .fill-blank {
+      font-weight: 700;
+      border-bottom: 1px solid #000;
+      padding: 0 5px;
+      display: inline-block;
+      min-width: 90px;
+      text-align: center;
+      color: #000;
+    }
+    .points-list {
+      margin: 4px 0 8px 6px;
+      font-size: 12.8px;
+      list-style-type: none;
+      color: #000;
+    }
+    .points-list li { margin-bottom: 2px; }
+    .cancel-line { font-size: 12.8px; margin-bottom: 8px; font-weight: 600; color: #000; }
+
+    /* Official Crisp Table */
+    .official-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: #000;
+    }
+    .official-table th, .official-table td {
+      border: 1.2px solid #000;
+      padding: 5px 4px;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      color: #000;
+    }
+    .official-table th {
+      text-align: center;
+      font-weight: 700;
+      background-color: #f1f5f9;
+      font-size: 11.2px;
+      line-height: 1.32;
+    }
+    .col-num-row td {
+      text-align: center;
+      font-weight: 700;
+      padding: 2px;
+      background: #e2e8f0;
+      font-size: 11.5px;
+    }
+    .official-table tbody tr.data-row td { height: 76px; }
+    .a4-sheet.layout-2p-p1 .official-table tbody tr.data-row td { height: 96px; }
+    .a4-sheet.layout-2p-p2 .official-table tbody tr.data-row td { height: 84px; }
+    .a4-sheet.layout-1page .official-table tbody tr.data-row td { height: 70px; }
+    .page-cont-note { text-align: right; font-weight: 700; font-size: 13px; margin-top: auto; padding-top: 10px; color: #000; }
+
+    /* Signatures */
+    .date-line { margin: 10px 0 16px 0; font-size: 13.6px; color: #000; }
+    .sig-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 8px;
+      align-items: flex-start;
+      color: #000;
+    }
+    .witness-col { width: 56%; font-size: 13px; }
+    .emp-sig-col { width: 42%; font-size: 13px; padding-top: 6px; }
+    .witness-item { margin-bottom: 14px; border-left: 2px solid #94a3b8; padding-left: 9px; }
+    .hod-section {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 10px;
+      color: #000;
+    }
+    .hod-box { text-align: center; min-width: 200px; }
+    .sig-line { border-top: 1.2px solid #000; margin-top: 34px; padding-top: 5px; }
+    .official-note {
+      margin-top: 18px;
+      padding-top: 9px;
+      border-top: 1.2px solid #000;
+      font-size: 12.4px;
+      text-align: justify;
+      color: #000;
+    }
+    .a4-sheet.layout-1page .date-line { margin: 8px 0 10px 0; }
+    .a4-sheet.layout-1page .witness-item { margin-bottom: 9px; }
+    .a4-sheet.layout-1page .hod-section { margin-top: 18px; }
+    .a4-sheet.layout-1page .sig-line { margin-top: 24px; }
+    .a4-sheet.layout-1page .official-note { margin-top: 12px; font-size: 11.8px; }
+
+    /* Footer Creator Credit */
+    .creator-footer {
+      max-width: 1220px;
+      margin: 26px auto 0 auto;
+      padding: 18px 14px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .creator-name { font-size: 0.98rem; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+    .creator-name span { color: var(--primary); }
+    .social-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .social-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16); }
+    .btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .btn-telegram { background: linear-gradient(135deg, #2aabee, #229ed9); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      left: 16px;
+      max-width: 400px;
+      margin: 0 auto;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 9999;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+    #batchPrintArea { display: none; }
+
+    /* Mobile tweaks */
+    @media (max-width: 600px) {
+      .toolbar { padding: 10px; }
+      .toolbar-group { width: 100%; justify-content: space-between; }
+      .toolbar-group .btn { flex: 1 1 auto; font-size: 0.82rem; padding: 8px 8px; }
+      .card { padding: 14px 12px; }
+      .preview-viewport { padding: 8px 4px; }
+    }
+
+    /* PRINT STYLES (100% Vector Crisp A4 - Orientation set dynamically via #dynamicPageStyle) */
+
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .preview-viewport {
+        overflow: visible !important;
+        background: #fff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .preview-scale-shell {
+        width: 100% !important;
+        height: auto !important;
+      }
+      #formPreviewArea {
+        width: 100% !important;
+        transform: none !important;
+      }
+
+      body.batch-printing #previewSection { display: none !important; }
+      body.batch-printing #batchPrintArea { display: block !important; }
+      body:not(.batch-printing) #previewSection { display: block !important; }
+
+      .a4-sheet {
+        width: 100% !important;
+        min-height: 279mm !important;
+        margin: 0 !important;
+        padding: 3mm 4mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-after: always;
+      }
+      .a4-sheet.layout-half-sheet {
+        width: 285mm !important;
+        height: 198mm !important;
+        min-height: 198mm !important;
+        padding: 2mm 2mm !important;
+        flex-direction: row !important;
+      }
+      .half-sticker-box {
+        width: 136mm !important;
+        height: 194mm !important;
+      }
+      .cut-divider-v {
+        width: 9mm !important;
+      }
+      .a4-sheet:last-child { page-break-after: auto; }
+      .official-table th, .col-num-row td {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+  <style id="dynamicPageStyle">@page { size: A4 portrait; margin: 7mm; }</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header no-print">
+    <h1>સામાન્ય નિયુક્તિ ફોર્મ જનરેટર (ફોર્મ–૧ અને ફોર્મ–૨)</h1>
+    <p>ગુજરાત સરકારના કર્મચારીઓ માટે • સર્વિસ બુક અડધા A4 સ્ટીકર સહિત • HD PDF / Word (.docx) / Excel (.xlsx)</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Form 1 vs Form 2 Selector -->
+    <div class="form-type-bar no-print">
+      <button type="button" class="form-type-btn active" id="btnForm1" onclick="setFormType('form1')">
+        <div class="form-type-icon">૧</div>
+        <div>
+          <div class="form-type-title">સામાન્ય નિયુક્તિ ફોર્મ – ૧</div>
+          <div class="form-type-sub">કર્મચારીને કુટુંબ હોય ત્યારે આપવાનું</div>
+        </div>
+      </button>
+
+      <button type="button" class="form-type-btn" id="btnForm2" onclick="setFormType('form2')">
+        <div class="form-type-icon">૨</div>
+        <div>
+          <div class="form-type-title">સામાન્ય નિયુક્તિ ફોર્મ – ૨</div>
+          <div class="form-type-sub">કર્મચારીને કુટુંબ ન હોય ત્યારે આપવાનું</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Action Toolbar -->
+    <div class="toolbar no-print">
+      <div class="toolbar-group">
+        <button class="btn btn-save" onclick="saveCurrentRecord()">💾 રેકોર્ડ સેવ</button>
+        <button class="btn btn-primary" onclick="printSingle()" title="સૌથી સ્પષ્ટ Vector PDF માટે પ્રિન્ટમાં Save as PDF પસંદ કરો">🖨️ પ્રિન્ટ / Vector PDF</button>
+        <button class="btn btn-pdf" onclick="exportHD_PDF()">📄 HD PDF ડાઉનલોડ</button>
+        <button class="btn btn-word" onclick="exportDocx()">📘 Word (.docx)</button>
+        <button class="btn btn-excel" onclick="exportXlsx()">📊 Excel (.xlsx)</button>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn btn-amber btn-sm" onclick="fillIdealSample()">✨ આદર્શ નમૂનો ભરો</button>
+        <button class="btn btn-outline btn-sm" onclick="startNewEntry()">➕ નવો કર્મચારી</button>
+        <button class="btn btn-danger-outline btn-sm" onclick="resetForm()">🗑️ સાફ કરો</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="mode-tabs no-print">
+      <button class="mode-tab active" id="tabBoth" onclick="switchView('both')">📝 ફોર્મ + પ્રિવ્યૂ</button>
+      <button class="mode-tab" id="tabPreview" onclick="switchView('preview')">📱 મોબાઇલ પ્રિવ્યૂ</button>
+      <button class="mode-tab" id="tabRecords" onclick="switchView('records')">
+        📂 સેવ રેકોર્ડ <span id="recordsCountBadge" class="badge-count">0</span>
+      </button>
+    </div>
+
+    <!-- Ideal Sample & Filling Guide Accordion -->
+    <div class="guide-card no-print">
+      <button type="button" class="guide-toggle" onclick="toggleGuide()">
+        <span>📖 આદર્શ નમૂનો અને કોલમ-વાઇઝ ફોર્મ ભરવાની માર્ગદર્શિકા (સર્વિસ બુક મુજબ)</span>
+        <span id="guideArrow">▼ ખોલો</span>
+      </button>
+      <div id="guideBody" class="guide-body hidden">
+        <div class="guide-grid">
+          <div class="guide-item">
+            <strong>કોલમ (૨) – નિયુક્તનું પૂરું નામ અને સરનામું</strong>
+            વારસદારનું આધાર/સર્વિસ રેકોર્ડ મુજબ પૂરું નામ તથા ગામ/શેરી, તાલુકો, જિલ્લો અને પિનકોડ સહિત સરનામું લખવું.
+          </div>
+          <div class="guide-item">
+            <strong>કોલમ (૩) અને (૪) – સગપણ, ઉંમર અને જન્મ તારીખ</strong>
+            કર્મચારી સાથેનું સાચું સગપણ (પત્ની, પતિ, પુત્ર, પુત્રી, માતા, પિતા) તથા જન્મ તારીખ પસંદ કરતાં ઉંમર આપોઆપ ગણાશે.
+          </div>
+          <div class="guide-item">
+            <strong>કોલમ (૫) – આપવાપાત્ર હિસ્સો (ટકામાં)</strong>
+            એક જ નિયુક્ત હોય તો ૧૦૦% અને એકથી વધુ હોય તો બધાનો સરવાળો બરાબર ૧૦૦% (દા.ત. ૫૦% + ૫૦%) થવો જરૂરી છે.
+          </div>
+          <div class="guide-item">
+            <strong>કોલમ (૬) – નિયુક્તિ અમાન્ય ઠરે તે આકસ્મિક ઘટના</strong>
+            ફોર્મ–૧: "નિયુક્તનું અવસાન થતાં અથવા કાયદેસર છૂટાછેડા થતાં" • ફોર્મ–૨: "કર્મચારીને કુટુંબ અસ્તિત્વમાં આવતાં (લગ્ન થતાં) અથવા નિયુક્તનું અવસાન થતાં".
+          </div>
+          <div class="guide-item">
+            <strong>કોલમ (૭) અને (૮) – વૈકલ્પિક નિયુક્તિ અને હિસ્સો</strong>
+            બચતદારની પહેલાં મુખ્ય નિયુક્તનું અવસાન થાય તો રકમ જે વ્યક્તિ(ઓ)ને મળે તેમના પૂરા નામ, સગપણ, સરનામું અને હિસ્સો (દા.ત. ૧૦૦% અથવા સરખે ભાગે ૫૦%-૫૦%) લખવા.
+          </div>
+          <div class="guide-item">
+            <strong>સાક્ષી, કચેરીના વડાની સહી અને અડધા A4 સ્ટીકર પ્રિન્ટ</strong>
+            બે સાક્ષીઓની સહી અને કચેરીના વડાના સહી-સિક્કા કરાવી સર્વિસ બુકમાં ચોંટાડવું. સર્વિસ બુકમાં ઊભા સ્ટીકર (A5 સાઇઝ) તરીકે ચોંટાડવા <em>પેજ લેઆઉટ</em> માંથી <strong>"આડું A4 (અડધો ભાગ – ૧ કે ૨ કોપી)"</strong> પસંદ કરવાથી આડા A4 પેજના ડાબા-જમણા બે ભાગમાં પ્રિન્ટ થશે.
+          </div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-amber btn-sm" onclick="fillIdealSample()">✨ આદર્શ નમૂનાની વિગત તરત ભરો</button>
+          <span style="font-size:0.8rem; color:#92400e;">(ઉપરનું બટન દબાવતા જ સર્વિસ બુક મુજબનો સંપૂર્ણ આદર્શ નમૂનો ભરાઈ જશે)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVED RECORDS MANAGER -->
+    <div id="recordsSection" class="card no-print hidden">
+      <div class="card-title">
+        <span>📂 સેવ કરેલા કર્મચારીઓનું રજિસ્ટર</span>
+        <div style="display:flex; flex-wrap:wrap; gap:7px;">
+          <button class="btn btn-purple btn-sm" onclick="batchPrintAll()">🖨️ બધા ફોર્મ એકસાથે પ્રિન્ટ</button>
+          <button class="btn btn-excel btn-sm" onclick="exportAllRecordsXlsx()">📊 માસ્ટર Excel (.xlsx)</button>
+          <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">⬇️ JSON બેકઅપ</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">⬆️ JSON રિસ્ટોર</button>
+          <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+        </div>
+      </div>
+
+      <div class="records-controls">
+        <input type="text" id="recordSearch" class="form-control" style="max-width:340px;" placeholder="🔍 કર્મચારીનું નામ, હોદ્દો કે કચેરી શોધો..." oninput="renderRecordsList()" />
+        <div style="font-size:0.86rem; color:var(--muted);">
+          કુલ સાચવેલા રેકોર્ડ: <strong id="recordsCountText">0</strong>
+        </div>
+      </div>
+
+      <div class="records-table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th style="width:48px;">ક્રમ</th>
+              <th>કર્મચારીનું નામ</th>
+              <th>હોદ્દો અને કચેરી</th>
+              <th style="width:92px;">ફોર્મ પ્રકાર</th>
+              <th style="width:125px;">નિયુક્ત સભ્યો</th>
+              <th style="width:105px;">તારીખ</th>
+              <th style="width:205px;">કાર્યવાહી</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INPUT SECTION -->
+    <div id="inputSection" class="no-print">
+
+      <div id="editingBanner" class="editing-banner hidden">
+        <span>✏️ હાલમાં સેવ કરેલો રેકોર્ડ એડિટ થઈ રહ્યો છે: <strong id="editingEmpLabel"></strong></span>
+        <button class="btn btn-outline btn-sm" onclick="startNewEntry()">➕ નવા કર્મચારી તરીકે ભરો</button>
+      </div>
+
+      <!-- Card 1: Office & Employee -->
+      <div class="card">
+        <div class="card-title">
+          <span>૧. કચેરી અને કર્મચારીની વિગત</span>
+          <span id="activeFormLabel" style="font-size:0.84rem; color:var(--accent); font-weight:700;">ફોર્મ–૧ (કુટુંબ હોય ત્યારે)</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label>કચેરી / શાળાનું પૂરું નામ</label>
+            <input type="text" id="officeName" class="form-control" placeholder="દા.ત. આદર્શ પ્રાથમિક શાળા, રામપુર, તા. આણંદ, જિ. આણંદ" oninput="updateAll()" />
+          </div>
+          <div class="form-group">
+            <label>કર્મચારીનો હોદ્દો</label>
+            <input type="text" id="designation" class="form-control" list="designationSuggestions" placeholder="દા.ત. પ્રાથમિક શિક્ષક / મુખ્ય શિક્ષક" oninput="updateAll()" />
+          </div>
+          <div class="form-group">
+            <label>કર્મચારીનું પૂરું નામ</label>
+            <input type="text" id="empName" class="form-control" placeholder="દા.ત. શ્રી મહેશકુમાર રમેશભાઈ પટેલ" oninput="updateAll()" />
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 12px;">
+          <div class="form-group">
+            <label>લિંગ (વાક્ય રચના માટે)</label>
+            <select id="gender" class="form-control" onchange="updateAll()">
+              <option value="male">પુરુષ (ફરજ બજાવતો)</option>
+              <option value="female">સ્ત્રી (ફરજ બજાવતી)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ફોર્મની તારીખ</label>
+            <input type="date" id="formDate" class="form-control" onchange="updateAll()" />
+          </div>
+          <div class="form-group">
+            <label>કચેરીના વડાનો હોદ્દો</label>
+            <input type="text" id="hodTitle" class="form-control" value="કચેરીના વડાની સહી અને હોદ્દો" oninput="updateAll()" />
+          </div>
+          <div class="form-group">
+            <label>પેજ લેઆઉટ પસંદ કરો</label>
+            <select id="pageLayout" class="form-control" onchange="updateAll()">
+              <option value="2page">૨ પેજ (પૃષ્ઠ-૧ અને પૃષ્ઠ-૨ આગળ-પાછળ)</option>
+              <option value="1page">૧ પેજ (સિંગલ A4 કોમ્પેક્ટ)</option>
+              <option value="half1">આડું A4 (અડધો ભાગ – ૧ કોપી ડાબી બાજુ, સર્વિસ બુક માટે)</option>
+              <option value="half2">આડું A4 (બંને અડધા ભાગ – ૨ કોપી સામસામે ડાબી-જમણી)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <label class="check-label">
+            <input type="checkbox" id="useGujDigits" checked onchange="updateAll()" />
+            ગુજરાતી અંકો (૧, ૨, ૩...)
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="showEmptyRows" checked onchange="updateAll()" />
+            પત્રકમાં ખાલી હરોળો રાખો
+          </label>
+          <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:240px;">
+            <label style="font-size:0.84rem; font-weight:600; white-space:nowrap;">ઠરાવ ક્રમાંક:</label>
+            <input type="text" id="grRef" class="form-control" style="padding:5px 8px; font-size:0.81rem;" value="(ના.વિ.સ.ઠ.ક્રમાંક: ડીપીપી-૧૦૯૯-૪૯૯-૯૪૫(૪)-પી, તા. ૨૩-૬-૨૦૦૦ નો ફકરો-૩)" oninput="updateAll()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Nominees -->
+      <div class="card">
+        <div class="card-title">
+          <span id="nomineeCardHeading">૨. નિયુક્ત (કુટુંબના સભ્યો / વારસદાર) ની વિગત</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span id="shareStatus" class="share-pill share-warn">કુલ હિસ્સો: 0%</span>
+            <button class="btn btn-primary btn-sm" onclick="addNominee()">+ નવું સભ્ય ઉમેરો</button>
+          </div>
+        </div>
+        <div id="nomineesContainer"></div>
+      </div>
+
+      <!-- Card 3: Witnesses -->
+      <div class="card">
+        <div class="card-title"><span>૩. બે સાક્ષીઓની વિગત</span></div>
+        <div class="grid-2">
+          <div class="nominee-box" style="margin-bottom:0;">
+            <div class="nominee-header" style="margin-bottom:8px;">
+              <span class="nominee-badge" style="background:var(--accent);">સાક્ષી – ૧</span>
+            </div>
+            <div class="form-group" style="margin-bottom:9px;">
+              <label>સાક્ષી (૧) નું પૂરું નામ</label>
+              <input type="text" id="w1Name" class="form-control" placeholder="દા.ત. શ્રી દિનેશભાઈ કેશવભાઈ પ્રજાપતિ" oninput="updateAll()" />
+            </div>
+            <div class="form-group">
+              <label>સાક્ષી (૧) નો હોદ્દો અને પૂરું સરનામું</label>
+              <textarea id="w1Addr" class="form-control" placeholder="દા.ત. પ્રાથમિક શિક્ષક, આદર્શ પ્રા.શાળા, રામપુર, તા. આણંદ, જિ. આણંદ" oninput="updateAll()"></textarea>
+            </div>
+          </div>
+
+          <div class="nominee-box" style="margin-bottom:0;">
+            <div class="nominee-header" style="margin-bottom:8px;">
+              <span class="nominee-badge" style="background:var(--accent);">સાક્ષી – ૨</span>
+            </div>
+            <div class="form-group" style="margin-bottom:9px;">
+              <label>સાક્ષી (૨) નું પૂરું નામ</label>
+              <input type="text" id="w2Name" class="form-control" placeholder="દા.ત. શ્રીમતી ભાવનાબેન આર. ચૌધરી" oninput="updateAll()" />
+            </div>
+            <div class="form-group">
+              <label>સાક્ષી (૨) નો હોદ્દો અને પૂરું સરનામું</label>
+              <textarea id="w2Addr" class="form-control" placeholder="દા.ત. પ્રાથમિક શિક્ષક, આદર્શ પ્રા.શાળા, રામપુર, તા. આણંદ, જિ. આણંદ" oninput="updateAll()"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RESPONSIVE LIVE PREVIEW SECTION -->
+    <div id="previewSection">
+      <div class="preview-bar no-print">
+        <span style="font-weight:700; color:var(--primary); font-size:0.95rem;">📱 લાઇવ A4 પ્રિવ્યૂ (મોબાઇલ ફિટ)</span>
+        <div class="zoom-controls">
+          <button type="button" class="zoom-btn active" id="zoomFitBtn" onclick="setZoomMode('fit')">📱 ફિટ સ્ક્રીન</button>
+          <button type="button" class="zoom-btn" onclick="stepZoom(-0.12)">−</button>
+          <span id="zoomPctLabel" class="zoom-label">100%</span>
+          <button type="button" class="zoom-btn" onclick="stepZoom(0.12)">+</button>
+          <button type="button" class="zoom-btn" id="zoom100Btn" onclick="setZoomMode('full')">૧૦૦%</button>
+        </div>
+      </div>
+
+      <div id="previewViewport" class="preview-viewport">
+        <div id="previewScaleShell" class="preview-scale-shell">
+          <div id="formPreviewArea"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BATCH PRINT CONTAINER -->
+    <div id="batchPrintArea"></div>
+
+  </div>
+
+  <!-- Disclaimer Box (Hidden in Print) -->
+  <section class="disclaimer-box no-print" aria-label="અસ્વીકરણ">
+    <div class="disclaimer-title">⚠️ અસ્વીકરણ (Disclaimer) અને મહત્વની સૂચના</div>
+    <ul class="disclaimer-list">
+      <li><strong>બિન-સત્તાવાર સુવિધા ટૂલ:</strong> આ HTML ટૂલ માત્ર કર્મચારીઓ અને શાળા/કચેરીના વહીવટી કાર્યની સરળતા માટે બનાવેલ સ્વતંત્ર સાધન છે. તે ગુજરાત સરકાર, નાણા વિભાગ કે કોઈપણ સત્તાવાર સરકારી પોર્ટલ સાથે સંકળાયેલ નથી.</li>
+      <li><strong>સત્તાવાર નિયમોની ખરાઈ:</strong> આ ફોર્મ સંદર્ભ પરિપત્ર (ના.વિ.સ.ઠ.ક્રમાંક: ડીપીપી-૧૦૯૯-૪૯૯-૯૪૫(૪)-પી, તા. ૨૩-૬-૨૦૦૦) આધારિત છે. સર્વિસ બુકમાં ફોર્મ જમા કરાવતા કે અડધા A4 સ્ટીકર તરીકે ચોંટાડતા પહેલાં તાજેતરના સરકારી પરિપત્રો તથા સંબંધિત કચેરીના વડા / ઓડિટના નિયમો મુજબ તમામ વિગતોની ખરાઈ કરવાની સંપૂર્ણ જવાબદારી વપરાશકર્તાની રહેશે.</li>
+      <li><strong>ડેટા પ્રાઈવસી અને સુરક્ષા:</strong> આ ટૂલ ૧૦૦% ઓફલાઇન તમારા બ્રાઉઝર (LocalStorage) માં જ કાર્ય કરે છે — તમારો કોઈપણ ડેટા કોઈ બાહ્ય સર્વર પર મોકલવામાં કે સંગ્રહિત કરવામાં આવતો નથી. તેમ છતાં, સહિયારા (Shared/School) કોમ્પ્યુટર પર ઉપયોગ કર્યા બાદ <em>"🗑️ સાફ કરો"</em> અને સેવ કરેલા રેકોર્ડ ડિલીટ કરવા હિતાવહ છે. આ ફોર્મમાં આધાર નંબર, બેંક ખાતા નંબર કે અન્ય બિનજરૂરી ખાનગી ઓળખ વિગતો દાખલ કરવી નહીં.</li>
+      <li><strong>નમૂનાની વિગતો:</strong> ટૂલમાં આપેલ "આદર્શ નમૂનો" ફક્ત સમજૂતી માટેના કાલ્પનિક ઉદાહરણો છે.</li>
+    </ul>
+  </section>
+
+  <!-- Creator Credit Footer -->
+  <footer class="creator-footer no-print">
+    <div class="creator-name">
+      તૈયાર કરનાર: <span>જતીન આર. સુથાર અને દિગ્વિજયસિંહ ઝાલા</span>
+    </div>
+    <div class="social-buttons">
+      <a class="social-btn btn-whatsapp" href="https://whatsapp.com/channel/0029VaAvM8w0rGiLYcQmWx2k" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.078c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.328-1.766-.656-3.109-1.344-5.141-4.484-5.297-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.234.578.359.078.125.078.734-.172 1.438z"/></svg>
+        WhatsApp ચેનલમાં જોડાઓ
+      </a>
+      <a class="social-btn btn-telegram" href="https://t.me/teachingtreks" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        Telegram ચેનલમાં જોડાઓ
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast no-print"></div>
+
+  <!-- Datalists -->
+  <datalist id="designationSuggestions">
+    <option value="પ્રાથમિક શિક્ષક"></option>
+    <option value="ઉચ્ચ પ્રાથમિક શિક્ષક"></option>
+    <option value="મુખ્ય શિક્ષક (HTAT)"></option>
+    <option value="વિદ્યાસહાયક"></option>
+    <option value="સી.આર.સી. કો-ઓર્ડિનેટર"></option>
+    <option value="જુનિયર ક્લાર્ક"></option>
+    <option value="સિનિયર ક્લાર્ક"></option>
+  </datalist>
+
+  <datalist id="relationSuggestions">
+    <option value="પત્ની"></option>
+    <option value="પતિ"></option>
+    <option value="પુત્ર"></option>
+    <option value="પુત્રી"></option>
+    <option value="માતા"></option>
+    <option value="પિતા"></option>
+    <option value="ભાઈ"></option>
+    <option value="બહેન"></option>
+  </datalist>
+
+  <datalist id="casualtySuggestions">
+    <option value="નિયુક્તનું અવસાન થતાં અથવા કાયદેસર છૂટાછેડા થતાં"></option>
+    <option value="નિયુક્તનું અવસાન થતાં"></option>
+    <option value="કર્મચારીને કુટુંબ અસ્તિત્વમાં આવતાં (લગ્ન થતાં) અથવા નિયુક્તનું અવસાન થતાં"></option>
+    <option value="નિયુક્ત પુખ્ત વયનું થતાં અથવા અવસાન થતાં"></option>
+    <option value="નિયુક્તના લગ્ન થતાં અથવા અવસાન થતાં"></option>
+  </datalist>
+
+  <script>
+    const DRAFT_KEY = 'samanya_niyukti_draft_v3';
+    const RECORDS_KEY = 'samanya_niyukti_records_v3';
+    const GUJ_DIGITS = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+    const GUJ_MONTHS = [
+      'જાન્યુઆરી', 'ફેબ્રુઆરી', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન',
+      'જુલાઈ', 'ઓગસ્ટ', 'સપ્ટેમ્બર', 'ઓક્ટોબર', 'નવેમ્બર', 'ડિસેમ્બર'
+    ];
+
+    let formType = 'form1';
+    let nominees = [];
+    let savedRecords = [];
+    let currentEditingId = null;
+
+    // Preview zoom state
+    let zoomMode = 'fit'; // 'fit' | 'manual' | 'full'
+    let currentScale = 1;
+
+    function fmtNum(val, forceGuj = null) {
+      if (val === null || val === undefined) return '';
+      const str = String(val);
+      const useGuj = forceGuj !== null ? forceGuj : document.getElementById('useGujDigits')?.checked;
+      if (!useGuj) return str;
+      return str.replace(/[0-9]/g, d => GUJ_DIGITS[Number(d)]);
+    }
+
+    function esc(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escXml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function escBr(str) { return esc(str).replace(/\n/g, '<br>'); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2900);
+    }
+
+    function formatDateDDMMYYYY(isoDate, forceGuj = null) {
+      if (!isoDate) return '';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return fmtNum(`${parts[2]}-${parts[1]}-${parts[0]}`, forceGuj);
+    }
+
+    function calcAge(dobIso) {
+      if (!dobIso) return '';
+      const dob = new Date(dobIso);
+      if (isNaN(dob.getTime())) return '';
+      const refVal = document.getElementById('formDate').value;
+      const ref = refVal ? new Date(refVal) : new Date();
+      let age = ref.getFullYear() - dob.getFullYear();
+      const m = ref.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && ref.getDate() < dob.getDate())) age--;
+      return age >= 0 ? age : '';
+    }
+
+    function createEmptyNominee(type = formType) {
+      return {
+        name: '',
+        address: '',
+        relation: '',
+        dob: '',
+        age: '',
+        share: '',
+        casualty: type === 'form2'
+          ? 'કર્મચારીને કુટુંબ અસ્તિત્વમાં આવતાં (લગ્ન થતાં) અથવા નિયુક્તનું અવસાન થતાં'
+          : 'નિયુક્તનું અવસાન થતાં અથવા કાયદેસર છૂટાછેડા થતાં',
+        altNominee: '',
+        altShare: ''
+      };
+    }
+
+    function toggleGuide() {
+      const body = document.getElementById('guideBody');
+      const arrow = document.getElementById('guideArrow');
+      const isHidden = body.classList.toggle('hidden');
+      arrow.textContent = isHidden ? '▼ ખોલો' : '▲ બંધ કરો';
+    }
+
+    function setFormType(type) {
+      formType = type;
+      document.getElementById('btnForm1').classList.toggle('active', type === 'form1');
+      document.getElementById('btnForm2').classList.toggle('active', type === 'form2');
+      document.getElementById('activeFormLabel').textContent =
+        type === 'form1' ? 'ફોર્મ–૧ (કુટુંબ હોય ત્યારે)' : 'ફોર્મ–૨ (કુટુંબ ન હોય ત્યારે)';
+      document.getElementById('nomineeCardHeading').textContent =
+        type === 'form1'
+          ? '૨. નિયુક્ત (કુટુંબના સભ્યો / વારસદાર) ની વિગત'
+          : '૨. નિયુક્ત વ્યક્તિ / વ્યક્તિઓની વિગત (કુટુંબ ન હોય ત્યારે)';
+
+      const f1Default = 'નિયુક્તનું અવસાન થતાં અથવા કાયદેસર છૂટાછેડા થતાં';
+      const f2Default = 'કર્મચારીને કુટુંબ અસ્તિત્વમાં આવતાં (લગ્ન થતાં) અથવા નિયુક્તનું અવસાન થતાં';
+
+      nominees.forEach(n => {
+        if (type === 'form2' && n.casualty === f1Default) n.casualty = f2Default;
+        else if (type === 'form1' && n.casualty === f2Default) n.casualty = f1Default;
+      });
+
+      renderNomineeInputs();
+      updateAll();
+    }
+
+    function addNominee(data = null) {
+      nominees.push(data ? { ...createEmptyNominee(), ...data } : createEmptyNominee());
+      renderNomineeInputs();
+      updateAll();
+    }
+
+    function removeNominee(index) {
+      if (nominees.length <= 1) {
+        showToast('ઓછામાં ઓછા એક નિયુક્તની હરોળ જરૂરી છે.');
+        return;
+      }
+      nominees.splice(index, 1);
+      renderNomineeInputs();
+      updateAll();
+    }
+
+    function copyFirstAddress(index) {
+      if (nominees[0] && nominees[0].address) {
+        nominees[index].address = nominees[0].address;
+        renderNomineeInputs();
+        updateAll();
+        showToast('પ્રથમ નિયુક્તનું સરનામું કોપી થયું.');
+      } else {
+        showToast('પહેલા પ્રથમ નિયુક્તનું સરનામું ભરો.');
+      }
+    }
+
+    function setQuickField(index, field, val) {
+      nominees[index][field] = val;
+      renderNomineeInputs();
+      updateAll();
+    }
+
+    function updateNomineeField(index, field, value) {
+      nominees[index][field] = value;
+      if (field === 'dob') {
+        const computedAge = calcAge(value);
+        nominees[index].age = computedAge !== '' ? String(computedAge) : '';
+        const ageInput = document.getElementById(`nom_age_${index}`);
+        if (ageInput) ageInput.value = nominees[index].age;
+      }
+      updateAll();
+    }
+
+    function renderNomineeInputs() {
+      const container = document.getElementById('nomineesContainer');
+      container.innerHTML = '';
+
+      nominees.forEach((n, idx) => {
+        const box = document.createElement('div');
+        box.className = 'nominee-box';
+        box.innerHTML = `
+          <div class="nominee-header">
+            <span class="nominee-badge">નિયુક્ત ક્રમ – ${fmtNum(idx + 1)}</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${idx > 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyFirstAddress(${idx})">📋 પ્રથમ સરનામું કોપી</button>` : ''}
+              <button type="button" class="btn btn-danger-outline btn-sm" onclick="removeNominee(${idx})">✕ દૂર કરો</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label>નિયુક્તનું પૂરું નામ (કોલમ ૨)</label>
+              <input type="text" class="form-control" value="${esc(n.name)}" placeholder="દા.ત. શ્રીમતી સવિતાબેન મહેશકુમાર પટેલ" oninput="updateNomineeField(${idx}, 'name', this.value)" />
+            </div>
+            <div class="form-group">
+              <label>${formType === 'form2' ? 'બચતદાર સાથેનો સંબંધ (કોલમ ૩)' : 'બચતદાર સાથેનું સગપણ (કોલમ ૩)'}</label>
+              <input type="text" list="relationSuggestions" class="form-control" value="${esc(n.relation)}" placeholder="દા.ત. પત્ની, પુત્ર, માતા" oninput="updateNomineeField(${idx}, 'relation', this.value)" />
+            </div>
+            <div class="form-group">
+              <label>આપવાપાત્ર હિસ્સો % (કોલમ ૫)</label>
+              <input type="number" min="0" max="100" step="0.5" class="form-control" value="${esc(n.share)}" placeholder="દા.ત. 100 અથવા 50" oninput="updateNomineeField(${idx}, 'share', this.value)" />
+              <div class="chip-row">
+                <button type="button" class="chip-btn" onclick="setQuickField(${idx}, 'share', '100')">૧૦૦%</button>
+                <button type="button" class="chip-btn" onclick="setQuickField(${idx}, 'share', '50')">૫૦%</button>
+                <button type="button" class="chip-btn" onclick="setQuickField(${idx}, 'share', '25')">૨૫%</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top:10px;">
+            <div class="form-group">
+              <label>જન્મ તારીખ (કોલમ ૪)</label>
+              <input type="date" class="form-control" value="${esc(n.dob)}" onchange="updateNomineeField(${idx}, 'dob', this.value)" />
+            </div>
+            <div class="form-group">
+              <label>ઉંમર - વર્ષ (ઓટો ગણાશે)</label>
+              <input type="text" id="nom_age_${idx}" class="form-control" value="${esc(n.age)}" placeholder="દા.ત. 32" oninput="updateNomineeField(${idx}, 'age', this.value)" />
+            </div>
+            <div class="form-group">
+              <label>અમાન્ય ઠરે તે આકસ્મિક ઘટના (કોલમ ૬)</label>
+              <input type="text" list="casualtySuggestions" class="form-control" value="${esc(n.casualty)}" placeholder="આકસ્મિક ઘટના લખો" oninput="updateNomineeField(${idx}, 'casualty', this.value)" />
+              <div class="chip-row">
+                <button type="button" class="chip-btn" onclick="setQuickField(${idx}, 'casualty', 'નિયુક્તનું અવસાન થતાં અથવા કાયદેસર છૂટાછેડા થતાં')">અવસાન/છૂટાછેડા</button>
+                <button type="button" class="chip-btn" onclick="setQuickField(${idx}, 'casualty', 'નિયુક્તનું અવસાન થતાં')">અવસાન થતાં</button>
+                ${formType === 'form2' ? `<button type="button" class="chip-btn" onclick="setQuickField(${idx}, 'casualty', 'કર્મચારીને કુટુંબ અસ્તિત્વમાં આવતાં (લગ્ન થતાં) અથવા નિયુક્તનું અવસાન થતાં')">કુટુંબ થતાં/અવસાન</button>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:10px;">
+            <label>નિયુક્તનું પૂરું સરનામું (કોલમ ૨)</label>
+            <textarea class="form-control" placeholder="દા.ત. મુ.પો. રામપુર, તા. આણંદ, જિ. આણંદ - ૩૮૮૦૦૧" oninput="updateNomineeField(${idx}, 'address', this.value)">${esc(n.address)}</textarea>
+          </div>
+
+          <div class="sub-section">
+            <div class="sub-section-title">વૈકલ્પિક નિયુક્તિ (બચતદારની પહેલાં નિયુક્તનું મૃત્યુ થાય તેવા પ્રસંગે)</div>
+            <div class="grid-3">
+              <div class="form-group" style="grid-column: span 2;">
+                <label>વૈકલ્પિક વ્યક્તિ/વ્યક્તિઓનું નામ, સગપણ અને સરનામું (કોલમ ૭)</label>
+                <textarea class="form-control" placeholder="દા.ત. ૧. ચિ. આરવ મહેશકુમાર પટેલ (પુત્ર), ૨. ચિ. કાવ્યા મહેશકુમાર પટેલ (પુત્રી) — સરનામું: ઉપર મુજબ" oninput="updateNomineeField(${idx}, 'altNominee', this.value)">${esc(n.altNominee)}</textarea>
+              </div>
+              <div class="form-group">
+                <label>મળવાપાત્ર હિસ્સો % (કોલમ ૮)</label>
+                <input type="text" class="form-control" value="${esc(n.altShare)}" placeholder="દા.ત. ૧૦૦% અથવા ૫૦% - ૫૦%" oninput="updateNomineeField(${idx}, 'altShare', this.value)" />
+                <div class="chip-row">
+                  <button type="button" class="chip-btn" onclick="setQuickField(${idx}, 'altShare', '૧૦૦%')">૧૦૦%</button>
+                  <button type="button" class="chip-btn" onclick="setQuickField(${idx}, 'altShare', 'સરખે ભાગે (૫૦% - ૫૦%)')">૫૦% - ૫૦%</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    function getFormData() {
+      return {
+        id: currentEditingId,
+        formType: formType,
+        officeName: document.getElementById('officeName').value.trim(),
+        designation: document.getElementById('designation').value.trim(),
+        empName: document.getElementById('empName').value.trim(),
+        gender: document.getElementById('gender').value,
+        formDate: document.getElementById('formDate').value,
+        hodTitle: document.getElementById('hodTitle').value.trim() || 'કચેરીના વડાની સહી અને હોદ્દો',
+        pageLayout: document.getElementById('pageLayout').value,
+        useGujDigits: document.getElementById('useGujDigits').checked,
+        showEmptyRows: document.getElementById('showEmptyRows').checked,
+        grRef: document.getElementById('grRef').value.trim(),
+        w1Name: document.getElementById('w1Name').value.trim(),
+        w1Addr: document.getElementById('w1Addr').value.trim(),
+        w2Name: document.getElementById('w2Name').value.trim(),
+        w2Addr: document.getElementById('w2Addr').value.trim(),
+        nominees: JSON.parse(JSON.stringify(nominees))
+      };
+    }
+
+    function loadFormDataIntoUI(d) {
+      formType = d.formType === 'form2' ? 'form2' : 'form1';
+      document.getElementById('btnForm1').classList.toggle('active', formType === 'form1');
+      document.getElementById('btnForm2').classList.toggle('active', formType === 'form2');
+      document.getElementById('activeFormLabel').textContent =
+        formType === 'form1' ? 'ફોર્મ–૧ (કુટુંબ હોય ત્યારે)' : 'ફોર્મ–૨ (કુટુંબ ન હોય ત્યારે)';
+      document.getElementById('nomineeCardHeading').textContent =
+        formType === 'form1'
+          ? '૨. નિયુક્ત (કુટુંબના સભ્યો / વારસદાર) ની વિગત'
+          : '૨. નિયુક્ત વ્યક્તિ / વ્યક્તિઓની વિગત (કુટુંબ ન હોય ત્યારે)';
+
+      document.getElementById('officeName').value = d.officeName || '';
+      document.getElementById('designation').value = d.designation || '';
+      document.getElementById('empName').value = d.empName || '';
+      document.getElementById('gender').value = d.gender || 'male';
+      document.getElementById('formDate').value = d.formDate || new Date().toISOString().split('T')[0];
+      document.getElementById('hodTitle').value = d.hodTitle || 'કચેરીના વડાની સહી અને હોદ્દો';
+      document.getElementById('pageLayout').value = d.pageLayout || '2page';
+      document.getElementById('useGujDigits').checked = d.useGujDigits !== false;
+      document.getElementById('showEmptyRows').checked = d.showEmptyRows !== false;
+      if (d.grRef) document.getElementById('grRef').value = d.grRef;
+      document.getElementById('w1Name').value = d.w1Name || '';
+      document.getElementById('w1Addr').value = d.w1Addr || '';
+      document.getElementById('w2Name').value = d.w2Name || '';
+      document.getElementById('w2Addr').value = d.w2Addr || '';
+      nominees = Array.isArray(d.nominees) && d.nominees.length
+        ? JSON.parse(JSON.stringify(d.nominees))
+        : [createEmptyNominee(formType)];
+
+      updateEditingBanner();
+      renderNomineeInputs();
+      updateAll();
+    }
+
+    function updateEditingBanner() {
+      const banner = document.getElementById('editingBanner');
+      if (currentEditingId) {
+        const rec = savedRecords.find(r => r.id === currentEditingId);
+        document.getElementById('editingEmpLabel').textContent = rec ? (rec.empName || 'નામ વિનાનો રેકોર્ડ') : '';
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function updateShareStatus() {
+      const total = nominees.reduce((sum, n) => sum + (parseFloat(n.share) || 0), 0);
+      const badge = document.getElementById('shareStatus');
+      badge.textContent = `કુલ હિસ્સો: ${fmtNum(total)}%`;
+      badge.className = 'share-pill ' + (total === 100 ? 'share-ok' : (total > 100 ? 'share-err' : 'share-warn'));
+    }
+
+    /* ======================== FORM HTML BUILDERS ======================== */
+    function buildTableHeader(data) {
+      const g = data.useGujDigits !== false;
+      const relLabel = data.formType === 'form2' ? 'બચતદાર સાથેનો સંબંધ (જો હોય તો)' : 'બચતદાર સાથેનું સગપણ';
+      return `
+        <thead>
+          <tr>
+            <th style="width:4.5%;">ક્રમ</th>
+            <th style="width:20%;">નિયુક્ત / નિયુક્તોનું નામ અને પૂરું સરનામું</th>
+            <th style="width:9%;">${relLabel}</th>
+            <th style="width:12%;">નિયુક્તની ઉંમર અને જન્મ તારીખ</th>
+            <th style="width:8.5%;">દરેક નિયુક્તને આપવાપાત્ર હિસ્સો (ટકામાં)</th>
+            <th style="width:13.5%;">જે આકસ્મિક ઘટના બનતાં નિયુક્તિપત્ર અમાન્ય ઠરે તે આકસ્મિક ઘટના</th>
+            <th style="width:23.5%;">બચતદારની પહેલાં નિયુક્તનું મૃત્યુ થાય તેવા પ્રસંગે નિયુક્તિનો હક જે વ્યક્તિ / વ્યક્તિઓને મળે તેમનું નામ, સરનામું અને સગપણ</th>
+            <th style="width:9%;">દરેક નિયુક્તને મળવાપાત્ર હિસ્સો (ટકામાં)</th>
+          </tr>
+          <tr class="col-num-row">
+            <td>${fmtNum(1, g)}</td><td>${fmtNum(2, g)}</td><td>${fmtNum(3, g)}</td><td>${fmtNum(4, g)}</td>
+            <td>${fmtNum(5, g)}</td><td>${fmtNum(6, g)}</td><td>${fmtNum(7, g)}</td><td>${fmtNum(8, g)}</td>
+          </tr>
+        </thead>
+      `;
+    }
+
+    function buildTableRows(startIdx, endIdx, data) {
+      const g = data.useGujDigits !== false;
+      let html = '<tbody>';
+      for (let i = startIdx; i < endIdx; i++) {
+        const n = data.nominees[i];
+        const hasContent = n && (n.name || n.address || n.relation || n.dob || n.age || n.share || n.altNominee);
+
+        if (hasContent) {
+          const nameAddr = [
+            n.name ? `<strong>${esc(n.name)}</strong>` : '',
+            n.address ? escBr(n.address) : ''
+          ].filter(Boolean).join('<br>');
+
+          const ageDobParts = [];
+          if (n.age) ageDobParts.push(`${fmtNum(n.age, g)} વર્ષ`);
+          if (n.dob) ageDobParts.push(`જ.તા. ${formatDateDDMMYYYY(n.dob, g)}`);
+
+          const shareText = n.share ? `${fmtNum(n.share, g)}%` : '';
+          const altShareText = n.altShare ? fmtNum(n.altShare, g) + (String(n.altShare).includes('%') ? '' : '%') : '';
+
+          html += `
+            <tr class="data-row">
+              <td style="text-align:center; font-weight:700;">${fmtNum(i + 1, g)}</td>
+              <td>${nameAddr}</td>
+              <td style="text-align:center;">${esc(n.relation)}</td>
+              <td style="text-align:center;">${ageDobParts.join('<br>')}</td>
+              <td style="text-align:center; font-weight:700;">${shareText}</td>
+              <td style="text-align:center;">${esc(n.casualty)}</td>
+              <td>${escBr(n.altNominee)}</td>
+              <td style="text-align:center; font-weight:700;">${esc(altShareText)}</td>
+            </tr>
+          `;
+        } else {
+          html += `
+            <tr class="data-row">
+              <td style="text-align:center;">${fmtNum(i + 1, g)}</td>
+              <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+          `;
+        }
+      }
+      html += '</tbody>';
+      return html;
+    }
+
+    function buildTopDeclaration(data, isTwoPage) {
+      const g = data.useGujDigits !== false;
+      const isF2 = data.formType === 'form2';
+      const formNumStr = fmtNum(isF2 ? 2 : 1, g);
+      const subtitleStr = isF2 ? '(કર્મચારીને કુટુંબ ન હોય ત્યારે આપવાનું)' : '(કર્મચારીને કુટુંબ હોય ત્યારે આપવાનું)';
+      const verb = data.gender === 'female' ? 'બજાવતી' : 'બજાવતો';
+
+      const declBody = isF2
+        ? `આથી હું જાહેર કરું છું કે મારે કોઈ કુટુંબ નથી અને તેથી નીચે જણાવ્યા પ્રમાણેની રકમ મને ચૂકવવાપાત્ર થાય તે પહેલાં અથવા ચૂકવવાપાત્ર થઈ હોય પણ ચૂકવવામાં આવી ન હોય અને મારું અવસાન થાય તે પ્રસંગે તે રકમ નીચે જણાવેલ વ્યક્તિ / વ્યક્તિઓને મળે તેવી નિયુક્તિ કરું છું :-`
+        : `આથી નીચે જણાવ્યા પ્રમાણેની રકમ મને ચૂકવવાપાત્ર થાય તે પહેલાં અથવા ચૂકવવાપાત્ર થઈ હોય પણ ચૂકવવામાં આવી ન હોય અને મારું અવસાન થાય તે પ્રસંગે તે રકમ મારા કુટુંબના નીચેના સભ્યોને મળે તેવી નિયુક્તિ કરું છું :-`;
+
+      return `
+        <div class="form-title-main">સામાન્ય નિયુક્તિ ફોર્મ – ${formNumStr}</div>
+        <div class="form-subtitle">${esc(data.grRef)}</div>
+        <div class="form-subtitle">${subtitleStr}</div>
+        ${isTwoPage ? `<div class="form-notice">આ ફોર્મનું પૃષ્ઠ-${fmtNum(2, g)} આ પૃષ્ઠની પાછળ જ છાપેલું હોવું જોઈએ.</div>` : `<div class="sticker-divider" style="border-bottom:1.5px solid #000; margin:4px 0 8px 0;"></div>`}
+
+        <div class="declaration-text">
+          <span class="fill-blank" style="min-width:210px;">${esc(data.officeName)}</span> ની કચેરીમાં / શાળામાં
+          <span class="fill-blank" style="min-width:130px;">${esc(data.designation)}</span> ના હોદ્દા ઉપર ફરજ ${verb} હું
+          <span class="fill-blank" style="min-width:185px;">${esc(data.empName)}</span>
+          ${declBody}
+        </div>
+
+        <ol class="points-list">
+          <li>${fmtNum(1, g)}. સામાન્ય ભવિષ્ય નિધિ નિયમો હેઠળના મારા ભવિષ્ય નિધિ ખાતામાં જમા હોય તે રકમ.</li>
+          <li>${fmtNum(2, g)}. જૂથ વીમા યોજના હેઠળ મળવાપાત્ર રકમ.</li>
+          <li>${fmtNum(3, g)}. સુધારેલા પેન્શનના નિયમો હેઠળ મળવાપાત્ર પેન્શન, ગ્રેચ્યુઈટી, મૃત્યુ-સહ-નિવૃત્તિ ગ્રેચ્યુઈટી અને રૂપાંતર પેન્શનની રકમ.</li>
+          <li>${fmtNum(4, g)}. અવસાન સમયે લેણી અને મળવાપાત્ર પગાર અને ભથ્થાની રકમ.</li>
+        </ol>
+
+        <div class="cancel-line">
+          આ નિયુક્તિની તારીખ પહેલાં આપેલી નિયુક્તિ / નિયુક્તિઓ રદ ગણવા વિનંતી.
+        </div>
+      `;
+    }
+
+    function getFormattedDateParts(data) {
+      const g = data.useGujDigits !== false;
+      let yearStr = '________', monthStr = '____________', dayStr = '______';
+      if (data.formDate) {
+        const parts = data.formDate.split('-');
+        if (parts.length === 3) {
+          yearStr = fmtNum(parts[0], g);
+          monthStr = GUJ_MONTHS[parseInt(parts[1], 10) - 1] || fmtNum(parts[1], g);
+          dayStr = fmtNum(parseInt(parts[2], 10), g);
+        }
+      }
+      return { yearStr, monthStr, dayStr };
+    }
+
+    function buildBottomSection(data) {
+      const g = data.useGujDigits !== false;
+      const isF2 = data.formType === 'form2';
+      const { yearStr, monthStr, dayStr } = getFormattedDateParts(data);
+
+      const noteText = isF2
+        ? `કર્મચારીને ભવિષ્યમાં કુટુંબ થાય ત્યારે આ નિયુક્તિ આપોઆપ અમાન્ય ઠરશે અને તે પ્રસંગે કર્મચારીએ ફોર્મ-૧ માં નવી નિયુક્તિ આપવાની રહેશે. ઉપરાંત કર્મચારી નોકરી દરમ્યાન આ નિયુક્તિમાં ફેરફાર કરી શકશે અને આવી નવી નિયુક્તિ કચેરીમાં મળ્યા બાદ તેના ઉપર કચેરીના વડાની સહી થયે તે અમલમાં આવશે તથા ત્યારબાદ તેને સર્વિસ બુકમાં ચોંટાડવાની રહેશે.`
+        : `કર્મચારી નોકરી દરમ્યાન આ નિયુક્તિમાં ફેરફાર કરી શકશે અને તે પ્રસંગે તેને નવી નિયુક્તિ આપવાની રહેશે. આવી નવી નિયુક્તિ કચેરીમાં મળ્યા બાદ તેના ઉપર કચેરીના વડાની સહી થયે તે અમલમાં આવશે અને ત્યારબાદ તેને સર્વિસ બુકમાં ચોંટાડવાની રહેશે.`;
+
+      return `
+        <div class="date-line">
+          સને <span class="fill-blank" style="min-width:65px;">${yearStr}</span> ના
+          <span class="fill-blank" style="min-width:95px;">${monthStr}</span> મહિનાની
+          <span class="fill-blank" style="min-width:55px;">${dayStr}</span> તારીખ.
+        </div>
+
+        <div class="sig-grid">
+          <div class="witness-col">
+            <div class="witness-heading" style="font-weight:700; margin-bottom:8px; text-decoration:underline;">બે સાક્ષીઓની સહી :</div>
+            <div class="witness-item">
+              <div><strong>(${fmtNum(1, g)}) નામ :</strong> ${esc(data.w1Name) || '____________________________'}</div>
+              <div><strong>સરનામું :</strong> ${escBr(data.w1Addr) || '____________________________'}</div>
+              <div class="witness-sign-row" style="margin-top:8px;"><strong>સહી (${fmtNum(1, g)}) :</strong> ___________________</div>
+            </div>
+            <div class="witness-item" style="margin-bottom:0;">
+              <div><strong>(${fmtNum(2, g)}) નામ :</strong> ${esc(data.w2Name) || '____________________________'}</div>
+              <div><strong>સરનામું :</strong> ${escBr(data.w2Addr) || '____________________________'}</div>
+              <div class="witness-sign-row" style="margin-top:8px;"><strong>સહી (${fmtNum(2, g)}) :</strong> ___________________</div>
+            </div>
+          </div>
+
+          <div class="emp-sig-col">
+            <div class="emp-sig-top" style="margin-bottom:26px;">
+              <strong>(${fmtNum(1, g)}) બચતદારની સહી :</strong><br><br>
+              ______________________________
+            </div>
+            <div>
+              <strong>(${fmtNum(2, g)}) બચતદારનું નામ (મોટા અક્ષરોમાં) :</strong><br>
+              <div class="emp-name-box" style="margin-top:6px; font-weight:700; font-size:13.8px; border-bottom:1px solid #000; padding-bottom:2px; min-height:22px;">
+                ${esc(data.empName)}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hod-section">
+          <div class="hod-box" style="text-align:left;">
+            <div class="stamp-box" style="border:1px dashed #64748b; width:130px; height:64px; display:flex; align-items:center; justify-content:center; font-size:11.8px; color:#334155; border-radius:4px;">
+              કચેરીનો સિક્કો
+            </div>
+          </div>
+          <div class="hod-box">
+            <div class="sig-line">${esc(data.hodTitle)}</div>
+          </div>
+        </div>
+
+        <div class="official-note">
+          <strong>નોંધ :-</strong> ${noteText}
+        </div>
+      `;
+    }
+
+    function buildHalfStickerInner(data) {
+      const filledCount = Math.max(1, data.nominees.length);
+      const rowCount = data.showEmptyRows ? Math.max(3, filledCount) : filledCount;
+      const compactClass = rowCount >= 4 ? ' compact-rows' : '';
+      return `
+        <div class="half-sticker-box${compactClass}">
+          ${buildTopDeclaration(data, false)}
+          <table class="official-table">
+            ${buildTableHeader(data)}
+            ${buildTableRows(0, rowCount, data)}
+          </table>
+          <div class="bottom-anchor">
+            ${buildBottomSection(data)}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildCompleteFormHTML(data, forExport = false) {
+      const g = data.useGujDigits !== false;
+      const layout = data.pageLayout || '2page';
+      const isF2 = data.formType === 'form2';
+      const formNumStr = fmtNum(isF2 ? 2 : 1, g);
+      const subtitleStr = isF2 ? '(કર્મચારીને કુટુંબ ન હોય ત્યારે આપવાનું)' : '(કર્મચારીને કુટુંબ હોય ત્યારે આપવાનું)';
+
+      if (layout === 'half1' || layout === 'half2') {
+        const stickerHtml = buildHalfStickerInner(data);
+        const cutLine = `<div class="cut-divider-v"><span>✂️ અહીંથી કાપીને સર્વિસ બુકમાં સ્ટીકર તરીકે ચોંટાડવું</span></div>`;
+        const rightPart = layout === 'half2'
+          ? stickerHtml
+          : (forExport
+              ? `<div style="width:526px; flex-shrink:0;"></div>`
+              : `<div class="half-empty-guide no-print"><strong>આડા A4 પેજનો જમણો અડધો ભાગ (કોરો)</strong><br>પ્રિન્ટ અને PDF માં આ બાજુ કોરી રહેશે.<br>ડાબી બાજુનો A5 સ્ટીકર ભાગ કાપીને સર્વિસ બુકમાં ચોંટાડી શકાય અને જમણો કોરો કાગળ ફરી વાપરી શકાય.</div>`);
+        return `
+          <div class="a4-sheet layout-half-sheet">
+            ${stickerHtml}
+            ${cutLine}
+            ${rightPart}
+          </div>
+        `;
+      } else if (layout === '1page') {
+        const rowCount = data.showEmptyRows ? Math.max(4, data.nominees.length) : Math.max(1, data.nominees.length);
+        return `
+          <div class="a4-sheet layout-1page">
+            ${buildTopDeclaration(data, false)}
+            <table class="official-table">
+              ${buildTableHeader(data)}
+              ${buildTableRows(0, rowCount, data)}
+            </table>
+            <div class="bottom-anchor">
+              ${buildBottomSection(data)}
+            </div>
+          </div>
+        `;
+      } else {
+        const p1Rows = 6;
+        const totalRows = data.showEmptyRows ? Math.max(11, data.nominees.length) : Math.max(p1Rows + 2, data.nominees.length);
+        return `
+          <div class="a4-sheet layout-2p-p1">
+            ${buildTopDeclaration(data, true)}
+            <table class="official-table">
+              ${buildTableHeader(data)}
+              ${buildTableRows(0, p1Rows, data)}
+            </table>
+            <div class="page-cont-note">અનુસંધાન પાછળના પૃષ્ઠ (${fmtNum(2, g)}) ઉપર...</div>
+          </div>
+
+          <div class="a4-sheet layout-2p-p2">
+            <div class="form-title-main" style="font-size:17px;">સામાન્ય નિયુક્તિ ફોર્મ – ${formNumStr} (પૃષ્ઠ – ${fmtNum(2, g)})</div>
+            <div class="form-subtitle" style="margin-bottom:8px;">${subtitleStr}</div>
+            <table class="official-table">
+              ${buildTableHeader(data)}
+              ${buildTableRows(p1Rows, totalRows, data)}
+            </table>
+            <div class="bottom-anchor">
+              ${buildBottomSection(data)}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* ================= DYNAMIC PRINT ORIENTATION & MOBILE-FIT PREVIEW SCALER ================= */
+    function isLandscapeLayout(layoutVal) {
+      return layoutVal === 'half1' || layoutVal === 'half2';
+    }
+
+    function syncPrintOrientation(layoutVal) {
+      const styleEl = document.getElementById('dynamicPageStyle');
+      if (!styleEl) return;
+      if (isLandscapeLayout(layoutVal)) {
+        styleEl.textContent = '@page { size: A4 landscape; margin: 5mm; }';
+      } else {
+        styleEl.textContent = '@page { size: A4 portrait; margin: 7mm; }';
+      }
+    }
+
+    function applyPreviewScale() {
+      const viewport = document.getElementById('previewViewport');
+      const shell = document.getElementById('previewScaleShell');
+      const area = document.getElementById('formPreviewArea');
+      if (!viewport || !shell || !area) return;
+
+      const layout = document.getElementById('pageLayout')?.value || '2page';
+      const isLand = isLandscapeLayout(layout);
+      const sheetWidth = isLand ? 1122 : 794;
+      area.style.width = sheetWidth + 'px';
+
+      const availWidth = Math.max(260, viewport.clientWidth - 16);
+
+      if (zoomMode === 'fit') {
+        currentScale = Math.min(1, availWidth / sheetWidth);
+      } else if (zoomMode === 'full') {
+        currentScale = 1;
+      }
+
+      area.style.transform = `scale(${currentScale})`;
+
+      const unscaledHeight = area.scrollHeight || (isLand ? 794 : 1122);
+      shell.style.width = Math.round(sheetWidth * currentScale) + 'px';
+      shell.style.height = Math.round(unscaledHeight * currentScale) + 'px';
+
+      // Align left when zoomed wider than viewport so user can scroll smoothly
+      viewport.style.justifyContent = (sheetWidth * currentScale > availWidth) ? 'flex-start' : 'center';
+
+      document.getElementById('zoomPctLabel').textContent = Math.round(currentScale * 100) + '%';
+      document.getElementById('zoomFitBtn').classList.toggle('active', zoomMode === 'fit');
+      document.getElementById('zoom100Btn').classList.toggle('active', zoomMode === 'full');
+    }
+
+    function setZoomMode(mode) {
+      zoomMode = mode;
+      applyPreviewScale();
+    }
+
+    function stepZoom(delta) {
+      zoomMode = 'manual';
+      currentScale = Math.max(0.32, Math.min(1.4, currentScale + delta));
+      applyPreviewScale();
+    }
+
+    function renderPreview() {
+      const data = getFormData();
+      syncPrintOrientation(data.pageLayout);
+      document.getElementById('formPreviewArea').innerHTML = buildCompleteFormHTML(data);
+      requestAnimationFrame(applyPreviewScale);
+    }
+
+    function saveDraft() {
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify(getFormData())); } catch (e) {}
+    }
+
+    function updateAll() {
+      updateShareStatus();
+      renderPreview();
+      saveDraft();
+    }
+
+    /* ======================== PURE JS ZIP BUILDER (ZERO DEPENDENCY OOXML) ======================== */
+    const CRC32_TABLE = (function() {
+      const tbl = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        tbl[i] = c >>> 0;
+      }
+      return tbl;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      }
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipUint8(entries) {
+      const encoder = new TextEncoder();
+      const files = entries.map(e => ({
+        nameBytes: encoder.encode(e.name),
+        dataBytes: typeof e.content === 'string' ? encoder.encode(e.content) : e.content
+      }));
+
+      let localSize = 0;
+      let centralSize = 0;
+      files.forEach(f => {
+        f.crc = crc32(f.dataBytes);
+        localSize += 30 + f.nameBytes.length + f.dataBytes.length;
+        centralSize += 46 + f.nameBytes.length;
+      });
+
+      const totalSize = localSize + centralSize + 22;
+      const out = new Uint8Array(totalSize);
+      const view = new DataView(out.buffer);
+      let pos = 0;
+
+      // Local file headers + data
+      files.forEach(f => {
+        f.offset = pos;
+        view.setUint32(pos, 0x04034b50, true); pos += 4;
+        view.setUint16(pos, 20, true); pos += 2;
+        view.setUint16(pos, 0x0800, true); pos += 2; // UTF-8 flag
+        view.setUint16(pos, 0, true); pos += 2;      // STORE (no compression)
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint32(pos, f.crc, true); pos += 4;
+        view.setUint32(pos, f.dataBytes.length, true); pos += 4;
+        view.setUint32(pos, f.dataBytes.length, true); pos += 4;
+        view.setUint16(pos, f.nameBytes.length, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        out.set(f.nameBytes, pos); pos += f.nameBytes.length;
+        out.set(f.dataBytes, pos); pos += f.dataBytes.length;
+      });
+
+      const centralStart = pos;
+
+      // Central directory headers
+      files.forEach(f => {
+        view.setUint32(pos, 0x02014b50, true); pos += 4;
+        view.setUint16(pos, 20, true); pos += 2;
+        view.setUint16(pos, 20, true); pos += 2;
+        view.setUint16(pos, 0x0800, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint32(pos, f.crc, true); pos += 4;
+        view.setUint32(pos, f.dataBytes.length, true); pos += 4;
+        view.setUint32(pos, f.dataBytes.length, true); pos += 4;
+        view.setUint16(pos, f.nameBytes.length, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint16(pos, 0, true); pos += 2;
+        view.setUint32(pos, 0, true); pos += 4;
+        view.setUint32(pos, f.offset, true); pos += 4;
+        out.set(f.nameBytes, pos); pos += f.nameBytes.length;
+      });
+
+      // End of central directory
+      view.setUint32(pos, 0x06054b50, true); pos += 4;
+      view.setUint16(pos, 0, true); pos += 2;
+      view.setUint16(pos, 0, true); pos += 2;
+      view.setUint16(pos, files.length, true); pos += 2;
+      view.setUint16(pos, files.length, true); pos += 2;
+      view.setUint32(pos, centralSize, true); pos += 4;
+      view.setUint32(pos, centralStart, true); pos += 4;
+      view.setUint16(pos, 0, true);
+
+      return out;
+    }
+
+    function downloadBytes(uint8Array, mimeType, filename) {
+      const blob = new Blob([uint8Array], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ======================== 1. CRISP HIGH-DPI LOSSLESS PDF EXPORT ======================== */
+    async function exportHD_PDF() {
+      if (typeof html2canvas === 'undefined' || !window.jspdf) {
+        showToast('ઓફલાઇન મોડમાં પ્રિન્ટ ડાયલોગ દ્વારા Save as PDF કરો.');
+        printSingle();
+        return;
+      }
+
+      const data = getFormData();
+      const suffix = data.formType === 'form2' ? 'Form2' : 'Form1';
+      const safeName = (data.empName || 'Samanya_Niyukti').replace(/\s+/g, '_');
+
+      showToast('ક્રિસ્ટલ-ક્લિયર HD PDF તૈયાર થઈ રહી છે, કૃપા કરી રાહ જુઓ...');
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const isLand = isLandscapeLayout(data.pageLayout);
+        const capW = isLand ? 1122 : 794;
+        const pageWmm = isLand ? 297 : 210;
+        const pageHmm = isLand ? 210 : 297;
+        const orient = isLand ? 'landscape' : 'portrait';
+
+        // Build clean, unscaled offscreen clone at exact A4 px width so mobile zoom NEVER blurs PDF
+        const offscreen = document.createElement('div');
+        offscreen.style.cssText = `position:fixed; left:-14000px; top:0; width:${capW}px; background:#ffffff; z-index:-1;`;
+        offscreen.innerHTML = buildCompleteFormHTML(data, true);
+        document.body.appendChild(offscreen);
+
+        const sheets = offscreen.querySelectorAll('.a4-sheet');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: orient, compress: true });
+
+        for (let i = 0; i < sheets.length; i++) {
+          const sheet = sheets[i];
+          sheet.style.boxShadow = 'none';
+          sheet.style.margin = '0';
+          sheet.style.width = capW + 'px';
+
+          const canvas = await html2canvas(sheet, {
+            scale: 3, // Ultra-crisp 288 DPI
+            useCORS: true,
+            backgroundColor: '#ffffff',
+            width: capW,
+            windowWidth: capW,
+            scrollX: 0,
+            scrollY: 0,
+            logging: false
+          });
+
+          const imgData = canvas.toDataURL('image/png'); // Lossless PNG — zero blur on Gujarati text & borders
+          const imgHeightMm = (canvas.height * pageWmm) / canvas.width;
+          const finalHeight = Math.min(pageHmm, imgHeightMm);
+          const finalWidth = imgHeightMm > pageHmm ? (pageHmm * pageWmm / imgHeightMm) : pageWmm;
+          const xOffset = (pageWmm - finalWidth) / 2;
+
+          if (i > 0) pdf.addPage('a4', orient);
+          pdf.addImage(imgData, 'PNG', xOffset, 0, finalWidth, finalHeight, undefined, 'FAST');
+        }
+
+        document.body.removeChild(offscreen);
+        pdf.save(`${safeName}_${suffix}_HD.pdf`);
+        showToast('HD PDF સફળતાપૂર્વક ડાઉનલોડ થઈ ગઈ!');
+      } catch (err) {
+        console.error(err);
+        showToast('PDF બનાવવામાં ક્ષતિ આવી — પ્રિન્ટ ડાયલોગ ખોલી રહ્યા છીએ.');
+        printSingle();
+      }
+    }
+
+    /* ======================== 2. GENUINE OPENXML WORD (.docx) EXPORT ======================== */
+    function wRun(text, opts = {}) {
+      const lines = String(text || '').split('\n');
+      const rPr = [
+        '<w:rFonts w:ascii="Shruti" w:hAnsi="Shruti" w:cs="Shruti"/>',
+        opts.bold ? '<w:b/><w:bCs/>' : '',
+        opts.underline ? '<w:u w:val="single"/>' : '',
+        opts.size ? `<w:sz w:val="${opts.size}"/><w:szCs w:val="${opts.size}"/>` : '<w:sz w:val="19"/><w:szCs w:val="19"/>'
+      ].join('');
+      const parts = lines.map((line, idx) =>
+        (idx > 0 ? '<w:br/>' : '') + `<w:t xml:space="preserve">${escXml(line)}</w:t>`
+      ).join('');
+      return `<w:r><w:rPr>${rPr}</w:rPr>${parts}</w:r>`;
+    }
+
+    function wPara(runsXml, opts = {}) {
+      const jc = opts.align ? `<w:jc w:val="${opts.align}"/>` : '';
+      const sp = `<w:spacing w:before="${opts.before ?? 20}" w:after="${opts.after ?? 40}" w:line="260" w:lineRule="auto"/>`;
+      const pb = opts.pageBreakBefore ? '<w:pageBreakBefore/>' : '';
+      return `<w:p><w:pPr>${jc}${sp}${pb}</w:pPr>${runsXml}</w:p>`;
+    }
+
+    function buildDocxTable(startIdx, endIdx, data, rowHeightDxa = 960, totalWidthDxa = 10466, fontSizeHalfPt = 16) {
+      const g = data.useGujDigits !== false;
+      const relLabel = data.formType === 'form2' ? 'બચતદાર સાથેનો સંબંધ (જો હોય તો)' : 'બચતદાર સાથેનું સગપણ';
+      const baseWidths = [470, 2100, 960, 1250, 880, 1420, 2446, 940];
+      const scaleW = totalWidthDxa / 10466;
+      const widths = baseWidths.map(w => Math.round(w * scaleW));
+      const tblSumW = widths.reduce((a, b) => a + b, 0);
+      const gridCols = widths.map(w => `<w:gridCol w:w="${w}"/>`).join('');
+
+      const headers = [
+        'ક્રમ',
+        'નિયુક્ત / નિયુક્તોનું નામ અને પૂરું સરનામું',
+        relLabel,
+        'નિયુક્તની ઉંમર અને જન્મ તારીખ',
+        'દરેક નિયુક્તને આપવાપાત્ર હિસ્સો (ટકામાં)',
+        'જે આકસ્મિક ઘટના બનતાં નિયુક્તિપત્ર અમાન્ય ઠરે તે આકસ્મિક ઘટના',
+        'બચતદારની પહેલાં નિયુક્તનું મૃત્યુ થાય તેવા પ્રસંગે નિયુક્તિનો હક જે વ્યક્તિ / વ્યક્તિઓને મળે તેમનું નામ, સરનામું અને સગપણ',
+        'દરેક નિયુક્તને મળવાપાત્ર હિસ્સો (ટકામાં)'
+      ];
+
+      function cell(text, w, opts = {}) {
+        const shd = opts.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${opts.fill}"/>` : '';
+        const runs = opts.rawRuns || wRun(text, { bold: opts.bold, size: opts.size || fontSizeHalfPt });
+        return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${shd}</w:tcPr>${wPara(runs, { align: opts.align || 'left', before: 20, after: 20 })}</w:tc>`;
+      }
+
+      const hdrSz = Math.max(11, fontSizeHalfPt - 1);
+      const headerRow = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${headers.map((h, i) => cell(h, widths[i], { bold: true, align: 'center', fill: 'F1F5F9', size: hdrSz })).join('')}</w:tr>`;
+      const numRow = `<w:tr>${widths.map((w, i) => cell(fmtNum(i + 1, g), w, { bold: true, align: 'center', fill: 'E2E8F0', size: hdrSz })).join('')}</w:tr>`;
+
+      let dataRows = '';
+      for (let i = startIdx; i < endIdx; i++) {
+        const n = data.nominees[i];
+        const hasContent = n && (n.name || n.address || n.relation || n.dob || n.age || n.share || n.altNominee);
+        let c2Runs = wRun('', { size: fontSizeHalfPt });
+        let c3 = '', c4 = '', c5 = '', c6 = '', c7 = '', c8 = '';
+
+        if (hasContent) {
+          c2Runs = (n.name ? wRun(n.name, { bold: true, size: fontSizeHalfPt }) : '') +
+                   (n.name && n.address ? wRun('\n', { size: fontSizeHalfPt }) : '') +
+                   (n.address ? wRun(n.address, { size: fontSizeHalfPt }) : '');
+          c3 = n.relation || '';
+          const ad = [];
+          if (n.age) ad.push(`${fmtNum(n.age, g)} વર્ષ`);
+          if (n.dob) ad.push(`જ.તા. ${formatDateDDMMYYYY(n.dob, g)}`);
+          c4 = ad.join('\n');
+          c5 = n.share ? `${fmtNum(n.share, g)}%` : '';
+          c6 = n.casualty || '';
+          c7 = n.altNominee || '';
+          c8 = n.altShare ? fmtNum(n.altShare, g) + (String(n.altShare).includes('%') ? '' : '%') : '';
+        }
+
+        dataRows += `
+          <w:tr>
+            <w:trPr><w:trHeight w:val="${rowHeightDxa}" w:hRule="atLeast"/></w:trPr>
+            ${cell(fmtNum(i + 1, g), widths[0], { bold: hasContent, align: 'center' })}
+            ${cell('', widths[1], { rawRuns: c2Runs })}
+            ${cell(c3, widths[2], { align: 'center' })}
+            ${cell(c4, widths[3], { align: 'center' })}
+            ${cell(c5, widths[4], { bold: true, align: 'center' })}
+            ${cell(c6, widths[5], { align: 'center' })}
+            ${cell(c7, widths[6], { align: 'left' })}
+            ${cell(c8, widths[7], { bold: true, align: 'center' })}
+          </w:tr>
+        `;
+      }
+
+      return `
+        <w:tbl>
+          <w:tblPr>
+            <w:tblW w:w="${tblSumW}" w:type="dxa"/>
+            <w:tblLayout w:type="fixed"/>
+            <w:tblBorders>
+              <w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+              <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+              <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+              <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+              <w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+              <w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+            </w:tblBorders>
+            <w:tblCellMar>
+              <w:top w:w="50" w:type="dxa"/><w:left w:w="60" w:type="dxa"/>
+              <w:bottom w:w="50" w:type="dxa"/><w:right w:w="60" w:type="dxa"/>
+            </w:tblCellMar>
+          </w:tblPr>
+          <w:tblGrid>${gridCols}</w:tblGrid>
+          ${headerRow}${numRow}${dataRows}
+        </w:tbl>
+      `;
+    }
+
+    function buildDocxHalfStickerBlock(data, g, isF2, formNumStr, subtitleStr, verb, declBody, noteText, yearStr, monthStr, dayStr) {
+      const rowCount = data.showEmptyRows ? Math.max(3, data.nominees.length) : Math.max(1, data.nominees.length);
+      const innerW = 7460; // Fits cleanly inside 7780 dxa left/right A5 Landscape half cell
+      let block = '';
+      block += wPara(wRun(`સામાન્ય નિયુક્તિ ફોર્મ – ${formNumStr}`, { bold: true, underline: true, size: 22 }), { align: 'center', before: 10, after: 10 });
+      block += wPara(wRun(data.grRef, { bold: true, size: 13 }), { align: 'center', before: 0, after: 10 });
+      block += wPara(wRun(subtitleStr, { bold: true, size: 14 }), { align: 'center', before: 0, after: 30 });
+      block += wPara(
+        wRun(data.officeName || '____________________', { bold: true, underline: true, size: 15 }) +
+        wRun(' ની કચેરીમાં / શાળામાં ', { size: 15 }) +
+        wRun(data.designation || '______________', { bold: true, underline: true, size: 15 }) +
+        wRun(` ના હોદ્દા ઉપર ફરજ ${verb} હું `, { size: 15 }) +
+        wRun(data.empName || '____________________', { bold: true, underline: true, size: 15 }) +
+        wRun(declBody, { size: 15 }),
+        { align: 'both', before: 10, after: 30 }
+      );
+      [
+        `${fmtNum(1, g)}. સામાન્ય ભવિષ્ય નિધિ નિયમો હેઠળના મારા ભવિષ્ય નિધિ ખાતામાં જમા હોય તે રકમ.`,
+        `${fmtNum(2, g)}. જૂથ વીમા યોજના હેઠળ મળવાપાત્ર રકમ.`,
+        `${fmtNum(3, g)}. સુધારેલા પેન્શનના નિયમો હેઠળ મળવાપાત્ર પેન્શન, ગ્રેચ્યુઈટી, મૃત્યુ-સહ-નિવૃત્તિ ગ્રેચ્યુઈટી અને રૂપાંતર પેન્શનની રકમ.`,
+        `${fmtNum(4, g)}. અવસાન સમયે લેણી અને મળવાપાત્ર પગાર અને ભથ્થાની રકમ.`
+      ].forEach(pt => {
+        block += wPara(wRun(pt, { size: 14 }), { before: 5, after: 10 });
+      });
+      block += wPara(wRun('આ નિયુક્તિની તારીખ પહેલાં આપેલી નિયુક્તિ / નિયુક્તિઓ રદ ગણવા વિનંતી.', { bold: true, size: 14 }), { before: 15, after: 35 });
+
+      block += buildDocxTable(0, rowCount, data, rowCount >= 4 ? 480 : 640, innerW, 12);
+
+      block += wPara(
+        wRun('સને ', { size: 15 }) + wRun(yearStr, { bold: true, underline: true, size: 15 }) +
+        wRun(' ના ', { size: 15 }) + wRun(monthStr, { bold: true, underline: true, size: 15 }) +
+        wRun(' મહિનાની ', { size: 15 }) + wRun(dayStr, { bold: true, underline: true, size: 15 }) +
+        wRun(' તારીખ.', { size: 15 }),
+        { before: 60, after: 50 }
+      );
+      const lSig = [
+        wPara(wRun('બે સાક્ષીઓની સહી :', { bold: true, underline: true, size: 14 }), { before: 0, after: 25 }),
+        wPara(wRun(`(${fmtNum(1, g)}) નામ : `, { bold: true, size: 13 }) + wRun(data.w1Name || '________________', { size: 13 }), { before: 0, after: 10 }),
+        wPara(wRun('સરનામું : ', { bold: true, size: 13 }) + wRun(data.w1Addr || '________________', { size: 13 }), { before: 0, after: 10 }),
+        wPara(wRun(`સહી (${fmtNum(1, g)}) : ____________`, { bold: true, size: 13 }), { before: 0, after: 45 }),
+        wPara(wRun(`(${fmtNum(2, g)}) નામ : `, { bold: true, size: 13 }) + wRun(data.w2Name || '________________', { size: 13 }), { before: 0, after: 10 }),
+        wPara(wRun('સરનામું : ', { bold: true, size: 13 }) + wRun(data.w2Addr || '________________', { size: 13 }), { before: 0, after: 10 }),
+        wPara(wRun(`સહી (${fmtNum(2, g)}) : ____________`, { bold: true, size: 13 }), { before: 0, after: 10 })
+      ].join('');
+      const rSig = [
+        wPara(wRun(`(${fmtNum(1, g)}) બચતદારની સહી :`, { bold: true, size: 14 }), { before: 10, after: 70 }),
+        wPara(wRun('______________________', { size: 13 }), { before: 0, after: 70 }),
+        wPara(wRun(`(${fmtNum(2, g)}) બચતદારનું નામ :`, { bold: true, size: 14 }), { before: 0, after: 20 }),
+        wPara(wRun(data.empName || '______________________', { bold: true, underline: true, size: 14 }), { before: 0, after: 20 })
+      ].join('');
+      block += `
+        <w:tbl>
+          <w:tblPr><w:tblW w:w="${innerW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>
+            <w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>
+          </w:tblPr>
+          <w:tblGrid><w:gridCol w:w="4360"/><w:gridCol w:w="3100"/></w:tblGrid>
+          <w:tr>
+            <w:tc><w:tcPr><w:tcW w:w="4360" w:type="dxa"/></w:tcPr>${lSig}</w:tc>
+            <w:tc><w:tcPr><w:tcW w:w="3100" w:type="dxa"/></w:tcPr>${rSig}</w:tc>
+          </w:tr>
+          <w:tr>
+            <w:tc><w:tcPr><w:tcW w:w="4360" w:type="dxa"/></w:tcPr>${wPara(wRun('કચેરીનો સિક્કો', { bold: true, size: 13 }), { before: 160, after: 10 })}</w:tc>
+            <w:tc><w:tcPr><w:tcW w:w="3100" w:type="dxa"/></w:tcPr>${wPara(wRun('____________________', { size: 13 }), { align: 'right', before: 140, after: 5 })}${wPara(wRun(data.hodTitle, { bold: true, size: 13 }), { align: 'right', before: 0, after: 10 })}</w:tc>
+          </w:tr>
+        </w:tbl>
+      `;
+      block += wPara(wRun('નોંધ :- ', { bold: true, size: 12 }) + wRun(noteText, { size: 12 }), { align: 'both', before: 40, after: 10 });
+      return block;
+    }
+
+    function exportDocx() {
+      const data = getFormData();
+      const g = data.useGujDigits !== false;
+      const isF2 = data.formType === 'form2';
+      const layout = data.pageLayout || '2page';
+      const isHalf = layout === 'half1' || layout === 'half2';
+      const isTwoPage = layout === '2page';
+      const formNumStr = fmtNum(isF2 ? 2 : 1, g);
+      const subtitleStr = isF2 ? '(કર્મચારીને કુટુંબ ન હોય ત્યારે આપવાનું)' : '(કર્મચારીને કુટુંબ હોય ત્યારે આપવાનું)';
+      const verb = data.gender === 'female' ? 'બજાવતી' : 'બજાવતો';
+      const { yearStr, monthStr, dayStr } = getFormattedDateParts(data);
+
+      const declBody = isF2
+        ? ' આથી હું જાહેર કરું છું કે મારે કોઈ કુટુંબ નથી અને તેથી નીચે જણાવ્યા પ્રમાણેની રકમ મને ચૂકવવાપાત્ર થાય તે પહેલાં અથવા ચૂકવવાપાત્ર થઈ હોય પણ ચૂકવવામાં આવી ન હોય અને મારું અવસાન થાય તે પ્રસંગે તે રકમ નીચે જણાવેલ વ્યક્તિ / વ્યક્તિઓને મળે તેવી નિયુક્તિ કરું છું :-'
+        : ' આથી નીચે જણાવ્યા પ્રમાણેની રકમ મને ચૂકવવાપાત્ર થાય તે પહેલાં અથવા ચૂકવવાપાત્ર થઈ હોય પણ ચૂકવવામાં આવી ન હોય અને મારું અવસાન થાય તે પ્રસંગે તે રકમ મારા કુટુંબના નીચેના સભ્યોને મળે તેવી નિયુક્તિ કરું છું :-';
+
+      const noteText = isF2
+        ? 'કર્મચારીને ભવિષ્યમાં કુટુંબ થાય ત્યારે આ નિયુક્તિ આપોઆપ અમાન્ય ઠરશે અને તે પ્રસંગે કર્મચારીએ ફોર્મ-૧ માં નવી નિયુક્તિ આપવાની રહેશે. ઉપરાંત કર્મચારી નોકરી દરમ્યાન આ નિયુક્તિમાં ફેરફાર કરી શકશે અને આવી નવી નિયુક્તિ કચેરીમાં મળ્યા બાદ તેના ઉપર કચેરીના વડાની સહી થયે તે અમલમાં આવશે તથા ત્યારબાદ તેને સર્વિસ બુકમાં ચોંટાડવાની રહેશે.'
+        : 'કર્મચારી નોકરી દરમ્યાન આ નિયુક્તિમાં ફેરફાર કરી શકશે અને તે પ્રસંગે તેને નવી નિયુક્તિ આપવાની રહેશે. આવી નવી નિયુક્તિ કચેરીમાં મળ્યા બાદ તેના ઉપર કચેરીના વડાની સહી થયે તે અમલમાં આવશે અને ત્યારબાદ તેને સર્વિસ બુકમાં ચોંટાડવાની રહેશે.';
+
+      let bodyXml = '';
+      if (isHalf) {
+        const stickerXml = buildDocxHalfStickerBlock(data, g, isF2, formNumStr, subtitleStr, verb, declBody, noteText, yearStr, monthStr, dayStr);
+        const boxBorders = `<w:tcBorders>
+          <w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+          <w:left w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+          <w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+          <w:right w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+        </w:tcBorders>`;
+        const noBorders = `<w:tcBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/></w:tcBorders>`;
+        const midCutBorders = `<w:tcBorders><w:top w:val="none"/><w:bottom w:val="none"/><w:left w:val="none"/><w:right w:val="dashed" w:sz="6" w:space="0" w:color="64748B"/></w:tcBorders>`;
+        const cellPad = `<w:tcMar><w:top w:w="120" w:type="dxa"/><w:bottom w:w="120" w:type="dxa"/><w:left w:w="140" w:type="dxa"/><w:right w:w="140" w:type="dxa"/></w:tcMar>`;
+
+        const rightCell = layout === 'half2'
+          ? `<w:tc><w:tcPr><w:tcW w:w="7780" w:type="dxa"/>${boxBorders}${cellPad}</w:tcPr>${stickerXml}</w:tc>`
+          : `<w:tc><w:tcPr><w:tcW w:w="7780" w:type="dxa"/>${noBorders}</w:tcPr>${wPara(wRun('', { size: 12 }), {})}</w:tc>`;
+
+        bodyXml += `
+          <w:tbl>
+            <w:tblPr>
+              <w:tblW w:w="16038" w:type="dxa"/>
+              <w:tblLayout w:type="fixed"/>
+              <w:tblBorders>
+                <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/>
+                <w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>
+              </w:tblBorders>
+            </w:tblPr>
+            <w:tblGrid><w:gridCol w:w="7780"/><w:gridCol w:w="239"/><w:gridCol w:w="239"/><w:gridCol w:w="7780"/></w:tblGrid>
+            <w:tr>
+              <w:trPr><w:trHeight w:val="10850" w:hRule="atLeast"/></w:trPr>
+              <w:tc><w:tcPr><w:tcW w:w="7780" w:type="dxa"/>${boxBorders}${cellPad}</w:tcPr>${stickerXml}</w:tc>
+              <w:tc><w:tcPr><w:tcW w:w="239" w:type="dxa"/>${midCutBorders}</w:tcPr>${wPara(wRun('✂', { size: 14 }), { align: 'right' })}</w:tc>
+              <w:tc><w:tcPr><w:tcW w:w="239" w:type="dxa"/>${noBorders}</w:tcPr>${wPara(wRun('', { size: 12 }), {})}</w:tc>
+              ${rightCell}
+            </w:tr>
+          </w:tbl>
+        `;
+      } else {
+      bodyXml += wPara(wRun(`સામાન્ય નિયુક્તિ ફોર્મ – ${formNumStr}`, { bold: true, underline: true, size: 28 }), { align: 'center', after: 20 });
+      bodyXml += wPara(wRun(data.grRef, { bold: true, size: 17 }), { align: 'center', before: 0, after: 20 });
+      bodyXml += wPara(wRun(subtitleStr, { bold: true, size: 18 }), { align: 'center', before: 0, after: 20 });
+      if (isTwoPage) {
+        bodyXml += wPara(wRun(`આ ફોર્મનું પૃષ્ઠ-${fmtNum(2, g)} આ પૃષ્ઠની પાછળ જ છાપેલું હોવું જોઈએ.`, { bold: true, size: 17 }), { align: 'center', before: 0, after: 60 });
+      }
+
+      bodyXml += wPara(
+        wRun(data.officeName || '______________________________', { bold: true, underline: true, size: 19 }) +
+        wRun(' ની કચેરીમાં / શાળામાં ', { size: 19 }) +
+        wRun(data.designation || '____________________', { bold: true, underline: true, size: 19 }) +
+        wRun(` ના હોદ્દા ઉપર ફરજ ${verb} હું `, { size: 19 }) +
+        wRun(data.empName || '______________________________', { bold: true, underline: true, size: 19 }) +
+        wRun(declBody, { size: 19 }),
+        { align: 'both', before: 40, after: 50 }
+      );
+
+      [
+        `${fmtNum(1, g)}. સામાન્ય ભવિષ્ય નિધિ નિયમો હેઠળના મારા ભવિષ્ય નિધિ ખાતામાં જમા હોય તે રકમ.`,
+        `${fmtNum(2, g)}. જૂથ વીમા યોજના હેઠળ મળવાપાત્ર રકમ.`,
+        `${fmtNum(3, g)}. સુધારેલા પેન્શનના નિયમો હેઠળ મળવાપાત્ર પેન્શન, ગ્રેચ્યુઈટી, મૃત્યુ-સહ-નિવૃત્તિ ગ્રેચ્યુઈટી અને રૂપાંતર પેન્શનની રકમ.`,
+        `${fmtNum(4, g)}. અવસાન સમયે લેણી અને મળવાપાત્ર પગાર અને ભથ્થાની રકમ.`
+      ].forEach(pt => {
+        bodyXml += wPara(wRun(pt, { size: 18 }), { before: 10, after: 20 });
+      });
+
+      bodyXml += wPara(wRun('આ નિયુક્તિની તારીખ પહેલાં આપેલી નિયુક્તિ / નિયુક્તિઓ રદ ગણવા વિનંતી.', { bold: true, size: 18 }), { before: 30, after: 60 });
+
+      if (!isTwoPage) {
+        const rowCount = data.showEmptyRows ? Math.max(4, data.nominees.length) : Math.max(1, data.nominees.length);
+        bodyXml += buildDocxTable(0, rowCount, data, 860);
+      } else {
+        const p1Rows = 6;
+        const totalRows = data.showEmptyRows ? Math.max(11, data.nominees.length) : Math.max(p1Rows + 2, data.nominees.length);
+        bodyXml += buildDocxTable(0, p1Rows, data, 1220);
+        bodyXml += wPara(wRun(`અનુસંધાન પાછળના પૃષ્ઠ (${fmtNum(2, g)}) ઉપર...`, { bold: true, size: 18 }), { align: 'right', before: 100, after: 40 });
+
+        // Page 2
+        bodyXml += wPara(wRun(`સામાન્ય નિયુક્તિ ફોર્મ – ${formNumStr} (પૃષ્ઠ – ${fmtNum(2, g)})`, { bold: true, underline: true, size: 24 }), { align: 'center', pageBreakBefore: true, after: 20 });
+        bodyXml += wPara(wRun(subtitleStr, { bold: true, size: 18 }), { align: 'center', before: 0, after: 60 });
+        bodyXml += buildDocxTable(p1Rows, totalRows, data, 1020);
+      }
+
+      // Date line
+      bodyXml += wPara(
+        wRun('સને ', { size: 19 }) + wRun(yearStr, { bold: true, underline: true, size: 19 }) +
+        wRun(' ના ', { size: 19 }) + wRun(monthStr, { bold: true, underline: true, size: 19 }) +
+        wRun(' મહિનાની ', { size: 19 }) + wRun(dayStr, { bold: true, underline: true, size: 19 }) +
+        wRun(' તારીખ.', { size: 19 }),
+        { before: 140, after: 120 }
+      );
+
+      // Borderless Signature Grid Table (2 columns)
+      const leftSig = [
+        wPara(wRun('બે સાક્ષીઓની સહી :', { bold: true, underline: true, size: 19 }), { after: 60 }),
+        wPara(wRun(`(${fmtNum(1, g)}) નામ : `, { bold: true, size: 18 }) + wRun(data.w1Name || '____________________________', { size: 18 }), { after: 20 }),
+        wPara(wRun('સરનામું : ', { bold: true, size: 18 }) + wRun(data.w1Addr || '____________________________', { size: 18 }), { after: 20 }),
+        wPara(wRun(`સહી (${fmtNum(1, g)}) : _____________________`, { bold: true, size: 18 }), { after: 90 }),
+        wPara(wRun(`(${fmtNum(2, g)}) નામ : `, { bold: true, size: 18 }) + wRun(data.w2Name || '____________________________', { size: 18 }), { after: 20 }),
+        wPara(wRun('સરનામું : ', { bold: true, size: 18 }) + wRun(data.w2Addr || '____________________________', { size: 18 }), { after: 20 }),
+        wPara(wRun(`સહી (${fmtNum(2, g)}) : _____________________`, { bold: true, size: 18 }), { after: 20 })
+      ].join('');
+
+      const rightSig = [
+        wPara(wRun(`(${fmtNum(1, g)}) બચતદારની સહી :`, { bold: true, size: 19 }), { before: 40, after: 140 }),
+        wPara(wRun('________________________________', { size: 18 }), { after: 140 }),
+        wPara(wRun(`(${fmtNum(2, g)}) બચતદારનું નામ (મોટા અક્ષરોમાં) :`, { bold: true, size: 19 }), { after: 40 }),
+        wPara(wRun(data.empName || '________________________________', { bold: true, underline: true, size: 20 }), { after: 40 })
+      ].join('');
+
+      bodyXml += `
+        <w:tbl>
+          <w:tblPr>
+            <w:tblW w:w="10466" w:type="dxa"/><w:tblLayout w:type="fixed"/>
+            <w:tblBorders>
+              <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/>
+              <w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>
+            </w:tblBorders>
+          </w:tblPr>
+          <w:tblGrid><w:gridCol w:w="5866"/><w:gridCol w:w="4600"/></w:tblGrid>
+          <w:tr>
+            <w:tc><w:tcPr><w:tcW w:w="5866" w:type="dxa"/></w:tcPr>${leftSig}</w:tc>
+            <w:tc><w:tcPr><w:tcW w:w="4600" w:type="dxa"/></w:tcPr>${rightSig}</w:tc>
+          </w:tr>
+        </w:tbl>
+      `;
+
+      // HoD & Stamp Table
+      bodyXml += `
+        <w:tbl>
+          <w:tblPr>
+            <w:tblW w:w="10466" w:type="dxa"/><w:tblLayout w:type="fixed"/>
+            <w:tblBorders>
+              <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/>
+              <w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>
+            </w:tblBorders>
+          </w:tblPr>
+          <w:tblGrid><w:gridCol w:w="5233"/><w:gridCol w:w="5233"/></w:tblGrid>
+          <w:tr>
+            <w:tc><w:tcPr><w:tcW w:w="5233" w:type="dxa"/></w:tcPr>${wPara(wRun('કચેરીનો સિક્કો', { bold: true, size: 18 }), { before: 320, after: 40 })}</w:tc>
+            <w:tc><w:tcPr><w:tcW w:w="5233" w:type="dxa"/></w:tcPr>${wPara(wRun('___________________________', { size: 18 }), { align: 'right', before: 280, after: 10 })}${wPara(wRun(data.hodTitle, { bold: true, size: 18 }), { align: 'right', before: 0, after: 40 })}</w:tc>
+          </w:tr>
+        </w:tbl>
+      `;
+
+      bodyXml += wPara(wRun('નોંધ :- ', { bold: true, size: 17 }) + wRun(noteText, { size: 17 }), { align: 'both', before: 140, after: 20 });
+      }
+
+      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${bodyXml}
+    <w:sectPr>
+      ${isHalf
+        ? '<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="400" w:right="400" w:bottom="400" w:left="400" w:header="200" w:footer="200" w:gutter="0"/>'
+        : '<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/>'}
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults>
+    <w:rPrDefault>
+      <w:rPr>
+        <w:rFonts w:ascii="Shruti" w:hAnsi="Shruti" w:cs="Shruti"/>
+        <w:sz w:val="19"/><w:szCs w:val="19"/>
+      </w:rPr>
+    </w:rPrDefault>
+  </w:docDefaults>
+</w:styles>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+      const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const zipBytes = buildZipUint8([
+        { name: '[Content_Types].xml', content: contentTypesXml },
+        { name: '_rels/.rels', content: rootRelsXml },
+        { name: 'word/_rels/document.xml.rels', content: docRelsXml },
+        { name: 'word/styles.xml', content: stylesXml },
+        { name: 'word/document.xml', content: documentXml }
+      ]);
+
+      const suffix = isF2 ? 'Form2' : 'Form1';
+      const safeName = (data.empName || 'Samanya_Niyukti').replace(/\s+/g, '_');
+      downloadBytes(zipBytes, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', `${safeName}_${suffix}.docx`);
+      showToast('સાચી Word (.docx) ફાઇલ સફળતાપૂર્વક ડાઉનલોડ થઈ ગઈ!');
+    }
+
+    /* ======================== 3. GENUINE OPENXML EXCEL (.xlsx) EXPORT ======================== */
+    function colLetter(colIdx) {
+      let s = '', n = colIdx + 1;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        s = String.fromCharCode(65 + rem) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function buildXlsxBytes(sheetName, colWidths, rowsData, merges) {
+      // rowsData: array of { height?: number, cells: [{ v: string, s: styleIdx }] }
+      const colsXml = colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
+
+      const sheetDataXml = rowsData.map((row, rIdx) => {
+        const rNum = rIdx + 1;
+        const htAttr = row.height ? ` ht="${row.height}" customHeight="1"` : '';
+        const cellsXml = row.cells.map((c, cIdx) => {
+          const ref = `${colLetter(cIdx)}${rNum}`;
+          const styleAttr = c.s ? ` s="${c.s}"` : '';
+          return `<c r="${ref}" t="inlineStr"${styleAttr}><is><t xml:space="preserve">${escXml(c.v || '')}</t></is></c>`;
+        }).join('');
+        return `<row r="${rNum}"${htAttr}>${cellsXml}</row>`;
+      }).join('');
+
+      const mergeXml = merges && merges.length
+        ? `<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>`
+        : '';
+
+      const worksheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>${colsXml}</cols>
+  <sheetData>${sheetDataXml}</sheetData>
+  ${mergeXml}
+  <pageSetup paperSize="9" orientation="landscape"/>
+</worksheet>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="3">
+    <font><sz val="11"/><name val="Shruti"/></font>
+    <font><b/><sz val="13"/><name val="Shruti"/></font>
+    <font><b/><sz val="11"/><name val="Shruti"/></font>
+  </fonts>
+  <fills count="4">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEFF6FF"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDBEAFE"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FF000000"/></left>
+      <right style="thin"><color rgb="FF000000"/></right>
+      <top style="thin"><color rgb="FF000000"/></top>
+      <bottom style="thin"><color rgb="FF000000"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="8">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top" wrapText="1"/></xf>
+  </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+
+      const safeSheetName = sheetName.replace(/[\\/?*[\]:]/g, '').slice(0, 31) || 'Sheet1';
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets><sheet name="${escXml(safeSheetName)}" sheetId="1" r:id="rId1"/></sheets>
+</workbook>`;
+
+      const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+</Types>`;
+
+      return buildZipUint8([
+        { name: '[Content_Types].xml', content: contentTypesXml },
+        { name: '_rels/.rels', content: rootRelsXml },
+        { name: 'xl/_rels/workbook.xml.rels', content: wbRelsXml },
+        { name: 'xl/workbook.xml', content: workbookXml },
+        { name: 'xl/styles.xml', content: stylesXml },
+        { name: 'xl/worksheets/sheet1.xml', content: worksheetXml }
+      ]);
+    }
+
+    function padRow(cells, totalCols, defaultStyle = 0) {
+      const out = cells.slice();
+      while (out.length < totalCols) out.push({ v: '', s: defaultStyle });
+      return out;
+    }
+
+    function exportXlsx() {
+      const data = getFormData();
+      const g = data.useGujDigits !== false;
+      const isF2 = data.formType === 'form2';
+      const titleStr = isF2
+        ? 'સામાન્ય નિયુક્તિ ફોર્મ – ૨ (કર્મચારીને કુટુંબ ન હોય ત્યારે આપવાનું)'
+        : 'સામાન્ય નિયુક્તિ ફોર્મ – ૧ (કર્મચારીને કુટુંબ હોય ત્યારે આપવાનું)';
+
+      const rows = [
+        { height: 28, cells: padRow([{ v: titleStr, s: 1 }], 8, 1) },
+        { height: 22, cells: padRow([{ v: data.grRef, s: 2 }], 8, 2) },
+        { height: 24, cells: [{ v: 'કચેરી / શાળાનું નામ:', s: 3 }, { v: '', s: 3 }, { v: data.officeName, s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }] },
+        { height: 24, cells: [{ v: 'કર્મચારીનું નામ:', s: 3 }, { v: '', s: 3 }, { v: data.empName, s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: 'હોદ્દો:', s: 3 }, { v: data.designation, s: 4 }, { v: '', s: 4 }] },
+        { height: 22, cells: [{ v: 'તારીખ:', s: 3 }, { v: '', s: 3 }, { v: formatDateDDMMYYYY(data.formDate, g), s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: 'કચેરીના વડા:', s: 3 }, { v: data.hodTitle, s: 4 }, { v: '', s: 4 }] },
+        { height: 10, cells: padRow([], 8, 0) },
+        {
+          height: 44,
+          cells: [
+            { v: 'ક્રમ', s: 5 },
+            { v: 'નિયુક્તનું નામ અને પૂરું સરનામું', s: 5 },
+            { v: isF2 ? 'બચતદાર સાથેનો સંબંધ' : 'બચતદાર સાથેનું સગપણ', s: 5 },
+            { v: 'ઉંમર અને જન્મ તારીખ', s: 5 },
+            { v: 'આપવાપાત્ર હિસ્સો (%)', s: 5 },
+            { v: 'નિયુક્તિ અમાન્ય ઠરે તે આકસ્મિક ઘટના', s: 5 },
+            { v: 'વૈકલ્પિક નિયુક્તનું નામ, સરનામું અને સગપણ', s: 5 },
+            { v: 'વૈકલ્પિક હિસ્સો (%)', s: 5 }
+          ]
+        }
+      ];
+
+      const merges = ['A1:H1', 'A2:H2', 'A3:B3', 'C3:H3', 'A4:B4', 'C4:E4', 'G4:H4', 'A5:B5', 'C5:E5', 'G5:H5'];
+
+      data.nominees.forEach((n, idx) => {
+        const nameAddr = [n.name, n.address].filter(Boolean).join('\n');
+        const ageDob = [n.age ? `${fmtNum(n.age, g)} વર્ષ` : '', n.dob ? `જ.તા. ${formatDateDDMMYYYY(n.dob, g)}` : ''].filter(Boolean).join('\n');
+        rows.push({
+          height: 54,
+          cells: [
+            { v: fmtNum(idx + 1, g), s: 7 },
+            { v: nameAddr, s: 6 },
+            { v: n.relation, s: 7 },
+            { v: ageDob, s: 7 },
+            { v: n.share ? `${fmtNum(n.share, g)}%` : '', s: 7 },
+            { v: n.casualty, s: 6 },
+            { v: n.altNominee, s: 6 },
+            { v: n.altShare ? fmtNum(n.altShare, g) + (String(n.altShare).includes('%') ? '' : '%') : '', s: 7 }
+          ]
+        });
+      });
+
+      const wRow1 = rows.length + 2;
+      const wRow2 = rows.length + 3;
+      rows.push({ height: 10, cells: padRow([], 8, 0) });
+      rows.push({ height: 24, cells: [{ v: 'સાક્ષી (૧):', s: 3 }, { v: '', s: 3 }, { v: [data.w1Name, data.w1Addr].filter(Boolean).join(' — '), s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }] });
+      rows.push({ height: 24, cells: [{ v: 'સાક્ષી (૨):', s: 3 }, { v: '', s: 3 }, { v: [data.w2Name, data.w2Addr].filter(Boolean).join(' — '), s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }] });
+      merges.push(`A${wRow1}:B${wRow1}`, `C${wRow1}:H${wRow1}`, `A${wRow2}:B${wRow2}`, `C${wRow2}:H${wRow2}`);
+
+      const colWidths = [8, 34, 16, 20, 14, 28, 38, 16];
+      const xlsxBytes = buildXlsxBytes(isF2 ? 'નિયુક્તિ ફોર્મ-૨' : 'નિયુક્તિ ફોર્મ-૧', colWidths, rows, merges);
+
+      const suffix = isF2 ? 'Form2' : 'Form1';
+      const safeName = (data.empName || 'Samanya_Niyukti').replace(/\s+/g, '_');
+      downloadBytes(xlsxBytes, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', `${safeName}_${suffix}.xlsx`);
+      showToast('સાચી Excel (.xlsx) ફાઇલ સફળતાપૂર્વક ડાઉનલોડ થઈ ગઈ!');
+    }
+
+    function exportAllRecordsXlsx() {
+      if (!savedRecords.length) {
+        showToast('એક્સપોર્ટ કરવા માટે પહેલા ઓછામાં ઓછો એક રેકોર્ડ સેવ કરો.');
+        return;
+      }
+
+      const rows = [
+        { height: 28, cells: padRow([{ v: 'સામાન્ય નિયુક્તિ ફોર્મ (૧ અને ૨) – માસ્ટર સ્ટાફ રજિસ્ટર', s: 1 }], 13, 1) },
+        {
+          height: 38,
+          cells: [
+            { v: 'ક્રમ', s: 5 }, { v: 'કચેરી / શાળા', s: 5 }, { v: 'કર્મચારીનું નામ', s: 5 },
+            { v: 'હોદ્દો', s: 5 }, { v: 'ફોર્મ', s: 5 }, { v: 'તારીખ', s: 5 },
+            { v: 'નિયુક્તનું નામ અને સરનામું', s: 5 }, { v: 'સગપણ', s: 5 }, { v: 'ઉંમર / જન્મ તારીખ', s: 5 },
+            { v: 'હિસ્સો (%)', s: 5 }, { v: 'આકસ્મિક ઘટના', s: 5 }, { v: 'વૈકલ્પિક નિયુક્ત', s: 5 },
+            { v: 'વૈકલ્પિક હિસ્સો', s: 5 }
+          ]
+        }
+      ];
+
+      let sr = 1;
+      savedRecords.forEach(r => {
+        const g = r.useGujDigits !== false;
+        const nomList = (r.nominees && r.nominees.length) ? r.nominees : [createEmptyNominee(r.formType)];
+        nomList.forEach(n => {
+          rows.push({
+            height: 48,
+            cells: [
+              { v: fmtNum(sr++, g), s: 7 },
+              { v: r.officeName || '', s: 6 },
+              { v: r.empName || '', s: 6 },
+              { v: r.designation || '', s: 6 },
+              { v: r.formType === 'form2' ? 'ફોર્મ–૨' : 'ફોર્મ–૧', s: 7 },
+              { v: formatDateDDMMYYYY(r.formDate, g), s: 7 },
+              { v: [n.name, n.address].filter(Boolean).join('\n'), s: 6 },
+              { v: n.relation || '', s: 7 },
+              { v: [n.age ? `${fmtNum(n.age, g)} વર્ષ` : '', n.dob ? formatDateDDMMYYYY(n.dob, g) : ''].filter(Boolean).join('\n'), s: 7 },
+              { v: n.share ? `${fmtNum(n.share, g)}%` : '', s: 7 },
+              { v: n.casualty || '', s: 6 },
+              { v: n.altNominee || '', s: 6 },
+              { v: n.altShare ? fmtNum(n.altShare, g) : '', s: 7 }
+            ]
+          });
+        });
+      });
+
+      const colWidths = [7, 28, 24, 18, 11, 14, 30, 14, 18, 12, 24, 30, 14];
+      const xlsxBytes = buildXlsxBytes('માસ્ટર સ્ટાફ રજિસ્ટર', colWidths, rows, ['A1:M1']);
+      downloadBytes(xlsxBytes, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Samanya_Niyukti_Master_Register.xlsx');
+      showToast('માસ્ટર Excel (.xlsx) રજિસ્ટર ડાઉનલોડ થઈ ગયું!');
+    }
+
+    /* ======================== SAVED RECORDS MANAGER ======================== */
+    function persistRecords() {
+      try { localStorage.setItem(RECORDS_KEY, JSON.stringify(savedRecords)); } catch (e) {}
+      document.getElementById('recordsCountBadge').textContent = savedRecords.length;
+      document.getElementById('recordsCountText').textContent = fmtNum(savedRecords.length);
+      renderRecordsList();
+    }
+
+    function saveCurrentRecord() {
+      const data = getFormData();
+      if (!data.empName) {
+        showToast('કૃપા કરી પહેલા કર્મચારીનું નામ લખો!');
+        document.getElementById('empName').focus();
+        return;
+      }
+
+      const now = new Date().toISOString();
+      if (currentEditingId) {
+        const idx = savedRecords.findIndex(r => r.id === currentEditingId);
+        if (idx !== -1) {
+          savedRecords[idx] = { ...data, id: currentEditingId, updatedAt: now };
+          showToast(`"${data.empName}" નો રેકોર્ડ અપડેટ થઈ ગયો!`);
+        } else {
+          data.id = 'rec_' + Date.now();
+          data.updatedAt = now;
+          currentEditingId = data.id;
+          savedRecords.unshift(data);
+          showToast(`"${data.empName}" નો રેકોર્ડ સેવ થઈ ગયો!`);
+        }
+      } else {
+        data.id = 'rec_' + Date.now();
+        data.updatedAt = now;
+        currentEditingId = data.id;
+        savedRecords.unshift(data);
+        showToast(`"${data.empName}" નો રેકોર્ડ રજિસ્ટરમાં સેવ થઈ ગયો!`);
+      }
+
+      updateEditingBanner();
+      persistRecords();
+    }
+
+    function startNewEntry() {
+      currentEditingId = null;
+      const keepOffice = document.getElementById('officeName').value;
+      const keepHod = document.getElementById('hodTitle').value;
+      const keepW1Name = document.getElementById('w1Name').value;
+      const keepW1Addr = document.getElementById('w1Addr').value;
+      const keepW2Name = document.getElementById('w2Name').value;
+      const keepW2Addr = document.getElementById('w2Addr').value;
+
+      document.getElementById('empName').value = '';
+      document.getElementById('designation').value = '';
+      document.getElementById('officeName').value = keepOffice;
+      document.getElementById('hodTitle').value = keepHod;
+      document.getElementById('w1Name').value = keepW1Name;
+      document.getElementById('w1Addr').value = keepW1Addr;
+      document.getElementById('w2Name').value = keepW2Name;
+      document.getElementById('w2Addr').value = keepW2Addr;
+      document.getElementById('formDate').value = new Date().toISOString().split('T')[0];
+
+      nominees = [createEmptyNominee(formType)];
+      updateEditingBanner();
+      renderNomineeInputs();
+      updateAll();
+      switchView('both');
+      showToast('નવા કર્મચારી માટે ફોર્મ તૈયાર છે (શાળા/સાક્ષીની વિગત જળવાઈ રહી છે).');
+    }
+
+    function loadRecord(id) {
+      const rec = savedRecords.find(r => r.id === id);
+      if (!rec) return;
+      currentEditingId = rec.id;
+      loadFormDataIntoUI(rec);
+      switchView('both');
+      showToast(`"${rec.empName}" નો રેકોર્ડ લોડ થયો.`);
+    }
+
+    function duplicateRecord(id) {
+      const rec = savedRecords.find(r => r.id === id);
+      if (!rec) return;
+      const copy = JSON.parse(JSON.stringify(rec));
+      copy.id = 'rec_' + Date.now();
+      copy.empName = (copy.empName || 'કર્મચારી') + ' (કોપી)';
+      copy.updatedAt = new Date().toISOString();
+      savedRecords.unshift(copy);
+      persistRecords();
+      showToast('રેકોર્ડની કોપી તૈયાર થઈ.');
+    }
+
+    function deleteRecord(id) {
+      const rec = savedRecords.find(r => r.id === id);
+      if (!rec) return;
+      if (!confirm(`શું તમે "${rec.empName}" નો રેકોર્ડ કાયમ માટે ડિલીટ કરવા માંગો છો?`)) return;
+      savedRecords = savedRecords.filter(r => r.id !== id);
+      if (currentEditingId === id) {
+        currentEditingId = null;
+        updateEditingBanner();
+      }
+      persistRecords();
+      showToast('રેકોર્ડ ડિલીટ થઈ ગયો.');
+    }
+
+    function renderRecordsList() {
+      const tbody = document.getElementById('recordsTableBody');
+      const q = (document.getElementById('recordSearch')?.value || '').trim().toLowerCase();
+
+      const filtered = savedRecords.filter(r => {
+        if (!q) return true;
+        return (
+          (r.empName || '').toLowerCase().includes(q) ||
+          (r.designation || '').toLowerCase().includes(q) ||
+          (r.officeName || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; padding:24px; color:var(--muted);">
+              ${savedRecords.length ? 'શોધ મુજબ કોઈ રેકોર્ડ મળ્યો નથી.' : 'હજી સુધી કોઈ કર્મચારીનો રેકોર્ડ સેવ કરેલ નથી. વિગત ભરી "💾 રેકોર્ડ સેવ" બટન દબાવો.'}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, i) => {
+        const nomCount = (r.nominees || []).filter(n => n.name).length;
+        const firstNom = (r.nominees || []).find(n => n.name)?.name || '-';
+        const typeTag = r.formType === 'form2'
+          ? '<span class="tag-f2">ફોર્મ – ૨</span>'
+          : '<span class="tag-f1">ફોર્મ – ૧</span>';
+
+        return `
+          <tr>
+            <td style="text-align:center; font-weight:700;">${fmtNum(i + 1)}</td>
+            <td><strong>${esc(r.empName)}</strong></td>
+            <td>
+              <div>${esc(r.designation) || '-'}</div>
+              <div style="font-size:0.78rem; color:var(--muted);">${esc(r.officeName)}</div>
+            </td>
+            <td style="text-align:center;">${typeTag}</td>
+            <td>
+              <strong>${fmtNum(nomCount)} સભ્ય</strong>
+              <div style="font-size:0.76rem; color:var(--muted);">${esc(firstNom)}</div>
+            </td>
+            <td>${formatDateDDMMYYYY(r.formDate)}</td>
+            <td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="loadRecord('${r.id}')">✏️ ખોલો</button>
+                <button class="btn btn-outline btn-sm" onclick="duplicateRecord('${r.id}')">📋 કોપી</button>
+                <button class="btn btn-danger-outline btn-sm" onclick="deleteRecord('${r.id}')">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportBackupJSON() {
+      if (!savedRecords.length) {
+        showToast('બેકઅપ લેવા માટે કોઈ સેવ કરેલો રેકોર્ડ નથી.');
+        return;
+      }
+      const payload = JSON.stringify({ version: 3, exportedAt: new Date().toISOString(), records: savedRecords }, null, 2);
+      downloadBytes(new TextEncoder().encode(payload), 'application/json;charset=utf-8', `Samanya_Niyukti_Backup_${new Date().toISOString().split('T')[0]}.json`);
+      showToast('JSON બેકઅપ ફાઇલ ડાઉનલોડ થઈ ગઈ!');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : parsed.records;
+          if (!Array.isArray(list)) throw new Error('Invalid');
+          let added = 0;
+          list.forEach(item => {
+            if (!item.id) item.id = 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            if (!savedRecords.some(r => r.id === item.id)) {
+              savedRecords.push(item);
+              added++;
+            }
+          });
+          persistRecords();
+          showToast(`${fmtNum(added)} નવા રેકોર્ડ સફળતાપૂર્વક રિસ્ટોર થયા!`);
+        } catch (err) {
+          showToast('અમાન્ય JSON બેકઅપ ફાઇલ!');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* ======================== VIEW SWITCHING & PRINT ======================== */
+    function switchView(mode) {
+      const inp = document.getElementById('inputSection');
+      const prev = document.getElementById('previewSection');
+      const recs = document.getElementById('recordsSection');
+
+      document.getElementById('tabBoth').classList.toggle('active', mode === 'both');
+      document.getElementById('tabPreview').classList.toggle('active', mode === 'preview');
+      document.getElementById('tabRecords').classList.toggle('active', mode === 'records');
+
+      if (mode === 'both') {
+        inp.classList.remove('hidden');
+        prev.classList.remove('hidden');
+        recs.classList.add('hidden');
+        requestAnimationFrame(applyPreviewScale);
+      } else if (mode === 'preview') {
+        inp.classList.add('hidden');
+        prev.classList.remove('hidden');
+        recs.classList.add('hidden');
+        zoomMode = 'fit';
+        requestAnimationFrame(applyPreviewScale);
+      } else {
+        inp.classList.add('hidden');
+        prev.classList.add('hidden');
+        recs.classList.remove('hidden');
+        renderRecordsList();
+      }
+    }
+
+    function printSingle() {
+      syncPrintOrientation(document.getElementById('pageLayout')?.value || '2page');
+      document.body.classList.remove('batch-printing');
+      window.print();
+    }
+
+    function batchPrintAll() {
+      if (!savedRecords.length) {
+        showToast('પ્રિન્ટ કરવા માટે પહેલા કર્મચારીઓના રેકોર્ડ સેવ કરો.');
+        return;
+      }
+      const anyLand = savedRecords.length && isLandscapeLayout(savedRecords[0].pageLayout);
+      syncPrintOrientation(anyLand ? 'half1' : '2page');
+      const batchArea = document.getElementById('batchPrintArea');
+      batchArea.innerHTML = savedRecords.map(rec => buildCompleteFormHTML(rec, true)).join('');
+      document.body.classList.add('batch-printing');
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('batch-printing');
+          batchArea.innerHTML = '';
+        }, 400);
+      }, 150);
+    }
+
+    /* ======================== IDEAL SAMPLE SPECIMEN ======================== */
+    function fillIdealSample() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('officeName').value = 'આદર્શ પ્રાથમિક શાળા, રામપુર, તા. આણંદ, જિ. આણંદ';
+      document.getElementById('designation').value = 'પ્રાથમિક શિક્ષક';
+      document.getElementById('gender').value = 'male';
+      document.getElementById('formDate').value = today;
+      document.getElementById('hodTitle').value = 'આચાર્યશ્રીની સહી અને હોદ્દો';
+      document.getElementById('w1Name').value = 'શ્રી દિનેશભાઈ કેશવભાઈ પ્રજાપતિ';
+      document.getElementById('w1Addr').value = 'પ્રાથમિક શિક્ષક, આદર્શ પ્રાથમિક શાળા, રામપુર, તા. આણંદ, જિ. આણંદ';
+      document.getElementById('w2Name').value = 'શ્રીમતી ભાવનાબેન રમેશભાઈ ચૌધરી';
+      document.getElementById('w2Addr').value = 'પ્રાથમિક શિક્ષક, આદર્શ પ્રાથમિક શાળા, રામપુર, તા. આણંદ, જિ. આણંદ';
+
+      if (formType === 'form2') {
+        document.getElementById('empName').value = 'શ્રી કેતનકુમાર મહેશભાઈ પટેલ';
+        nominees = [
+          {
+            name: 'શ્રી નરેશભાઈ મહેશભાઈ પટેલ',
+            address: 'મુ.પો. રામપુર, તા. આણંદ, જિ. આણંદ - ૩૮૮૦૦૧',
+            relation: 'ભાઈ',
+            dob: '1991-08-14',
+            age: String(calcAge('1991-08-14')),
+            share: '50',
+            casualty: 'કર્મચારીને કુટુંબ અસ્તિત્વમાં આવતાં (લગ્ન થતાં) અથવા નિયુક્તનું અવસાન થતાં',
+            altNominee: 'શ્રીમતી હંસાબેન મહેશભાઈ પટેલ (બહેન)\nસરનામું: મુ.પો. રામપુર, તા. આણંદ, જિ. આણંદ',
+            altShare: '૧૦૦%'
+          },
+          {
+            name: 'શ્રીમતી હંસાબેન મહેશભાઈ પટેલ',
+            address: 'મુ.પો. રામપુર, તા. આણંદ, જિ. આણંદ - ૩૮૮૦૦૧',
+            relation: 'બહેન',
+            dob: '1995-03-22',
+            age: String(calcAge('1995-03-22')),
+            share: '50',
+            casualty: 'કર્મચારીને કુટુંબ અસ્તિત્વમાં આવતાં (લગ્ન થતાં) અથવા નિયુક્તનું અવસાન થતાં',
+            altNominee: 'શ્રી નરેશભાઈ મહેશભાઈ પટેલ (ભાઈ)\nસરનામું: મુ.પો. રામપુર, તા. આણંદ, જિ. આણંદ',
+            altShare: '૧૦૦%'
+          }
+        ];
+      } else {
+        document.getElementById('empName').value = 'શ્રી મહેશકુમાર રમેશભાઈ પટેલ';
+        nominees = [
+          {
+            name: 'શ્રીમતી સવિતાબેન મહેશકુમાર પટેલ',
+            address: 'મુ.પો. રામપુર, તા. આણંદ, જિ. આણંદ - ૩૮૮૦૦૧',
+            relation: 'પત્ની',
+            dob: '1994-05-15',
+            age: String(calcAge('1994-05-15')),
+            share: '50',
+            casualty: 'નિયુક્તનું અવસાન થતાં અથવા કાયદેસર છૂટાછેડા થતાં',
+            altNominee: '૧. ચિ. આરવ મહેશકુમાર પટેલ (પુત્ર)\n૨. ચિ. કાવ્યા મહેશકુમાર પટેલ (પુત્રી)\nસરનામું: ઉપર મુજબ',
+            altShare: 'સરખે ભાગે (૫૦% - ૫૦%)'
+          },
+          {
+            name: 'શ્રીમતી શાંતાબેન રમેશભાઈ પટેલ',
+            address: 'મુ.પો. રામપુર, તા. આણંદ, જિ. આણંદ - ૩૮૮૦૦૧',
+            relation: 'માતા',
+            dob: '1967-11-08',
+            age: String(calcAge('1967-11-08')),
+            share: '50',
+            casualty: 'નિયુક્તનું અવસાન થતાં',
+            altNominee: 'શ્રીમતી સવિતાબેન મહેશકુમાર પટેલ (પત્ની)\nસરનામું: ઉપર મુજબ',
+            altShare: '૧૦૦%'
+          }
+        ];
+      }
+
+      renderNomineeInputs();
+      updateAll();
+      showToast(`સર્વિસ બુક મુજબ ${formType === 'form2' ? 'ફોર્મ–૨' : 'ફોર્મ–૧'} નો આદર્શ નમૂનો ભરાઈ ગયો!`);
+    }
+
+    function resetForm() {
+      if (!confirm('શું તમે હાલના ફોર્મની વિગતો સાફ કરવા માંગો છો? (સેવ કરેલા રેકોર્ડ સુરક્ષિત રહેશે)')) return;
+      currentEditingId = null;
+      localStorage.removeItem(DRAFT_KEY);
+      document.getElementById('officeName').value = '';
+      document.getElementById('designation').value = '';
+      document.getElementById('empName').value = '';
+      document.getElementById('gender').value = 'male';
+      document.getElementById('formDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('hodTitle').value = 'કચેરીના વડાની સહી અને હોદ્દો';
+      document.getElementById('w1Name').value = '';
+      document.getElementById('w1Addr').value = '';
+      document.getElementById('w2Name').value = '';
+      document.getElementById('w2Addr').value = '';
+      nominees = [createEmptyNominee(formType)];
+      updateEditingBanner();
+      renderNomineeInputs();
+      updateAll();
+      showToast('ફોર્મ સાફ થઈ ગયું.');
+    }
+
+    /* ======================== INIT ======================== */
+    function initApp() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('formDate').value = today;
+
+      try {
+        const rawRecs = localStorage.getItem(RECORDS_KEY);
+        savedRecords = rawRecs ? JSON.parse(rawRecs) : [];
+        if (!Array.isArray(savedRecords)) savedRecords = [];
+      } catch (e) { savedRecords = []; }
+
+      document.getElementById('recordsCountBadge').textContent = savedRecords.length;
+      document.getElementById('recordsCountText').textContent = fmtNum(savedRecords.length);
+
+      const savedDraft = localStorage.getItem(DRAFT_KEY);
+      if (savedDraft) {
+        try {
+          const d = JSON.parse(savedDraft);
+          currentEditingId = d.id || null;
+          loadFormDataIntoUI(d);
+          return;
+        } catch (e) {}
+      }
+
+      // First time load: start with clean ideal placeholders & 1 ready row
+      nominees = [createEmptyNominee(formType)];
+      renderNomineeInputs();
+      updateAll();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('resize', () => {
+      if (zoomMode === 'fit') applyPreviewScale();
+    });
+  </script>
+</body>
+</html>
